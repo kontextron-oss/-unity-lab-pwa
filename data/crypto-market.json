@@ -1,25 +1,20 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-28T23:39:31Z",
+  "generatedAt": "2026-11-29T07:24:35Z",
   "refresh": "GitHub Actions · alle 2 Stunden",
   "source": "Kraken · USD-Spotmarkt",
   "assets": {
     "ADA": {
       "ticker": "ADA",
       "currency": "USD",
-      "price": 0.145816,
-      "volume24": 11204869.56503046,
+      "price": 0.143445,
+      "volume24": 11350124.00308943,
       "marketCap": 0,
-      "date": "2026-11-28",
-      "fetchedAt": "2026-11-28T23:39:31Z",
+      "date": "2026-11-29",
+      "fetchedAt": "2026-11-29T07:24:35Z",
       "source": "Kraken · USD-Spotmarkt",
       "venue": "Kraken Spot",
       "points": [
-        {
-          "date": "2024-12-08",
-          "close": 1.194605,
-          "volume": 10004544.52490892
-        },
         {
           "date": "2024-12-09",
           "close": 1.004785,
@@ -3617,27 +3612,27 @@
         },
         {
           "date": "2026-11-28",
-          "close": 0.145816,
-          "volume": 10957184.56965479
+          "close": 0.145578,
+          "volume": 11022368.78329127
+        },
+        {
+          "date": "2026-11-29",
+          "close": 0.143445,
+          "volume": 4213100.79315089
         }
       ]
     },
     "SOL": {
       "ticker": "SOL",
       "currency": "USD",
-      "price": 70.64,
-      "volume24": 138746.09466384,
+      "price": 70.87,
+      "volume24": 127614.55250692,
       "marketCap": 0,
-      "date": "2026-11-28",
-      "fetchedAt": "2026-11-28T23:39:31Z",
+      "date": "2026-11-29",
+      "fetchedAt": "2026-11-29T07:24:35Z",
       "source": "Kraken · USD-Spotmarkt",
       "venue": "Kraken Spot",
       "points": [
-        {
-          "date": "2024-12-08",
-          "close": 237.24,
-          "volume": 98028.80985102
-        },
         {
           "date": "2024-12-09",
           "close": 216.93,
@@ -7235,27 +7230,27 @@
         },
         {
           "date": "2026-11-28",
-          "close": 70.64,
-          "volume": 137359.71810398
+          "close": 70.48,
+          "volume": 138672.73046905
+        },
+        {
+          "date": "2026-11-29",
+          "close": 70.87,
+          "volume": 28895.49431247
         }
       ]
     },
     "ETC": {
       "ticker": "ETC",
       "currency": "USD",
-      "price": 5.717,
-      "volume24": 18564.89135522,
+      "price": 5.658,
+      "volume24": 24321.05726587,
       "marketCap": 0,
-      "date": "2026-11-28",
-      "fetchedAt": "2026-11-28T23:39:31Z",
+      "date": "2026-11-29",
+      "fetchedAt": "2026-11-29T07:24:35Z",
       "source": "Kraken · USD-Spotmarkt",
       "venue": "Kraken Spot",
       "points": [
-        {
-          "date": "2024-12-08",
-          "close": 37.165,
-          "volume": 6983.44993513
-        },
         {
           "date": "2024-12-09",
           "close": 31.453,
@@ -10855,6 +10850,11 @@
           "date": "2026-11-28",
           "close": 5.717,
           "volume": 18557.74353525
+        },
+        {
+          "date": "2026-11-29",
+          "close": 5.658,
+          "volume": 7381.97866825
         }
       ]
     }

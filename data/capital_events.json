@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T08:14:11+00:00",
+  "generatedAt": "2026-12-04T15:21:08+00:00",
   "source": "Amtliche EU-Veröffentlichungen · TED Search API v3",
   "sourceUrl": "https://docs.ted.europa.eu/api/latest/search.html",
   "sourceFailures": 0,
@@ -13,12 +13,12 @@
       "cpv": "31170000",
       "context": "Europäische Netztechnik und Transformatoren",
       "status": "available",
-      "checkedAt": "2026-12-03T08:14:11+00:00",
-      "querySince": "20261019",
+      "checkedAt": "2026-12-04T15:21:08+00:00",
+      "querySince": "20261020",
       "noticeType": "award-notice",
       "sampleSize": 38,
-      "newSincePreviousScan": 3,
-      "totalMatchingNotices": 77,
+      "newSincePreviousScan": 0,
+      "totalMatchingNotices": 76,
       "isComplete": false,
       "events": [
         {
@@ -40,7 +40,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/842491-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-03T08:14:11+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "840930-2026",
@@ -61,7 +61,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/840930-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-03T08:14:11+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "839950-2026",
@@ -82,7 +82,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/839950-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-03T08:14:11+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "837546-2026",
@@ -554,12 +554,12 @@
       "cpv": "31320000",
       "context": "Europäische Kabel- und Netzbeschaffung",
       "status": "available",
-      "checkedAt": "2026-12-03T08:14:11+00:00",
-      "querySince": "20261019",
+      "checkedAt": "2026-12-04T15:21:08+00:00",
+      "querySince": "20261020",
       "noticeType": "award-notice",
-      "sampleSize": 36,
-      "newSincePreviousScan": 1,
-      "totalMatchingNotices": 92,
+      "sampleSize": 35,
+      "newSincePreviousScan": 0,
+      "totalMatchingNotices": 89,
       "isComplete": false,
       "events": [
         {
@@ -581,7 +581,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/839195-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-03T08:14:11+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "832928-2026",
@@ -1095,14 +1095,35 @@
       "cpv": "42510000",
       "context": "Gebäude- und technische Kühl-/Wärmetechnik; nicht automatisch Rechenzentren",
       "status": "available",
-      "checkedAt": "2026-12-03T08:14:11+00:00",
-      "querySince": "20261019",
+      "checkedAt": "2026-12-04T15:21:08+00:00",
+      "querySince": "20261020",
       "noticeType": "award-notice",
-      "sampleSize": 4,
+      "sampleSize": 5,
       "newSincePreviousScan": 1,
-      "totalMatchingNotices": 177,
+      "totalMatchingNotices": 175,
       "isComplete": false,
       "events": [
+        {
+          "id": "845891-2026",
+          "publishedAt": "2026-12-04",
+          "title": "България – Топлообменници, оборудване за климатизиране и охлаждане и оборудване за филтриране – Доставка, монтаж, въвеждане в експлоатация, обучение за работа и гаранционна поддръжка на отоплителна, вентилационна и климатична инсталация (ОВКИ) за Лаб",
+          "titleLanguage": "bul",
+          "buyer": "ИНСТИТУТ ПО ЕЛЕКТРОХИМИЯ И ЕНЕРГИЙНИ СИСТЕМИ",
+          "buyerCountry": "BGR",
+          "winner": "СИКРА ГЛОБЪЛ ЕООД",
+          "winnerIdentityVerified": false,
+          "noticeType": "award-notice",
+          "winnerSelectedForAtLeastOneLot": true,
+          "lotResultCode": "selec-w",
+          "cpv": "42510000",
+          "publishedValue": 80560.25,
+          "currency": "EUR",
+          "source": "EU TED · amtliche Bekanntmachung",
+          "url": "https://ted.europa.eu/en/notice/-/detail/845891-2026",
+          "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
+          "firstSeenAt": "2026-12-04T15:21:08+00:00",
+          "newSincePreviousScan": true
+        },
         {
           "id": "840488-2026",
           "publishedAt": "2026-12-03",
@@ -1122,7 +1143,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/840488-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-03T08:14:11+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "837150-2026",

@@ -34,6 +34,9 @@ ISSUERS["ABBN"]["url"]="https://www.abb.com/global/en/company/investors/events/c
 ISSUERS["ABBN"]["profile"]="abb"
 ISSUERS["SU"]["url"]="https://www.se.com/ww/en/about-us/investor-relations/financial-results//"
 ISSUERS["SU"]["profile"]="schneider"
+ISSUERS["SIE"]["url"]="https://www.siemens.com/en-us/company/investor-relations/financial-calendar/"
+ISSUERS["SIE"]["profile"]="siemens"
+ISSUERS["JEN"]["profile"]="jenoptik"
 ISSUERS.update({
  "ENR":{"name":"Siemens Energy","url":"https://www.omterra.com/content/omterra/de/de/home/investor-relations/financial-calendar-events.html","annualReportUrl":"https://www.omterra.com/de/de/home/investor-relations.html","profile":"energy"},
  "IFX":{"name":"Infineon","url":"https://www.infineon.com/about/events","annualReportUrl":"https://www.infineon.com/about/investor/reports-presentations/financial-results","profile":"infineon"},
@@ -97,12 +100,15 @@ DE_MONTHS={"januar":1,"februar":2,"märz":3,"april":4,"mai":5,"juni":6,"juli":7,
 DATE_MONTH_DE=re.compile(r"(?<![\d.-])(\d{1,2})\.\s+("+"|".join(DE_MONTHS)+r")\s+(20\d{2})\b",re.I)
 DATE_MONTH_REVERSE=re.compile(r"\b(\d{1,2})\s+("+"|".join(MONTHS)+r")\s+(20\d{2})\b",re.I)
 DATE_EN=re.compile(r"\b("+"|".join(MONTHS)+r")\s+(\d{1,2}),?\s+(20\d{2})\b",re.I)
-RESULT_RE=re.compile(r"\b(?:earnings(?: release| webcast| conference call)?|financial results|(?:full[- ]year|half[- ]year|annual|quarterly|[1-4](?:st|nd|rd|th) quarter) results|quarterly statement|quartalsmitteilung|geschäftszahlen|finanzergebnisse|ergebnisveröffentlichung|Q[1-4](?:\s+and\s+FY)?\s*(?:FY\s*)?20\d{2}\s+(?:results|revenues)|Q[1-4]\s+revenues|interim report)\b",re.I)
+SHORT_MONTHS={"jan":1,"feb":2,"mar":3,"apr":4,"may":5,"jun":6,"jul":7,"aug":8,"sep":9,"sept":9,"oct":10,"nov":11,"dec":12}
+DATE_EN_SHORT=re.compile(r"\b("+"|".join(SHORT_MONTHS)+r")\.?\s+(\d{1,2}),?\s+(20\d{2})\b",re.I)
+RESULT_RE=re.compile(r"\b(?:earnings(?: release| webcast| conference call)?|financial results|preliminary results|publication of financial statements|(?:full[- ]year|half[- ]year|annual|quarterly|[1-4](?:st|nd|rd|th) quarter) results|quarterly statement|quartalsmitteilung|geschäftszahlen|finanzergebnisse|ergebnisveröffentlichung|Q[1-4](?:\s+and\s+FY)?\s*(?:FY\s*)?20\d{2}\s+(?:results|revenues)|Q[1-4]\s+revenues|interim report)\b",re.I)
 PRELIMINARY=re.compile(r"\b(?:preliminary|tentative|provisional|vorläufig|voraussichtlich|subject to change)\b|^\s*\*",re.I)
 NON_RESULT=re.compile(r"\b(?:roadshow|capital markets day|investor day|annual general meeting|hauptversammlung|seminar|industrial[s]? conference|quiet period)\b",re.I)
 def dated_matches(body):
  for pattern,convert in (
   (DATE_EN,lambda m:dt.date(int(m[3]),MONTHS[m[1].lower()],int(m[2]))),
+  (DATE_EN_SHORT,lambda m:dt.date(int(m[3]),SHORT_MONTHS[m[1].lower()],int(m[2]))),
   (DATE_DE,lambda m:dt.date(int(m[3]),int(m[2]),int(m[1]))),
   (DATE_MONTH_DE,lambda m:dt.date(int(m[3]),DE_MONTHS[m[2].lower()],int(m[1]))),
   (DATE_MONTH_REVERSE,lambda m:dt.date(int(m[3]),MONTHS[m[2].lower()],int(m[1])))):
@@ -116,11 +122,12 @@ def event_candidates(raw,today,profile="generic"):
  def add(day,label,force_tentative=False):
   if not today<day<=today+dt.timedelta(days=400):return
   label=normalize(label)
+  if profile=="siemens":label=re.split(r"\bAnnual General Meeting\b",label,flags=re.I)[0].strip()
   if NON_RESULT.search(label):return
   is_result=bool(RESULT_RE.search(label))
   if profile=="energy" and re.match(r"^Q[1-4]\s+FY\s*20\d{2}\b",label,re.I):is_result=True
   if not is_result:return
-  candidates.append({"date":day.isoformat(),"tentative":bool(force_tentative or PRELIMINARY.search(label)),"label":label[:140]})
+  candidates.append({"date":day.isoformat(),"tentative":bool(force_tentative or PRELIMINARY.search(re.sub(r"\bpreliminary results\b","",label,flags=re.I))),"label":label[:140]})
  # ABB uses year headings with year-less dates. Restrict to actual h2/h3,
  # never borrow a year from historical tables or the next section.
  if profile=="abb":
@@ -141,7 +148,7 @@ def event_candidates(raw,today,profile="generic"):
  # row is the only allowed reverse-direction scope.
  for row in doc.rows:
   row=normalize(row)
-  matches=list(dated_matches(row))
+  matches=sorted(set(dated_matches(row)))
   if len(matches)!=1:continue
   start,end,day=matches[0]
   after=row[end:].strip()
@@ -151,7 +158,7 @@ def event_candidates(raw,today,profile="generic"):
    add(day,before+" "+after)
   else:add(day,after,profile=="infineon")
  # Do not let a label-first table leak to the next date via flat fallback.
- if profile in ("schneider","energy"):return sorted(candidates,key=lambda x:x["date"])
+ if profile in ("schneider","energy","siemens"):return sorted(candidates,key=lambda x:x["date"])
  matches=sorted(set(dated_matches(flat)))
  for i,(start,end,day) in enumerate(matches):
   stop=matches[i+1][0] if i+1<len(matches) else min(len(flat),end+130)
@@ -197,6 +204,16 @@ def main():
    elif old.get("isin")==item["isin"] and old.get("sourceUrl")==item["sourceUrl"] and old.get("lastKnownEarnings","")>=today.isoformat():
     item["lastKnownEarnings"]=old.get("lastKnownEarnings");item["lastKnownCheckedAt"]=old.get("lastKnownCheckedAt")
    item["earnings"]={"confirmed":False,"date":"","sourceUrl":issuer["url"]}
+  # A parser finding a later date is not evidence that an earlier known
+  # release was cancelled. Preserve the earlier risk date until it passes
+  # or an explicitly verified revision is supplied.
+  old=previous.get(ticker,{})
+  old_date=old.get("nextEarnings") or old.get("lastKnownEarnings") or ""
+  if old.get("isin")==item["isin"] and item.get("nextEarnings") and today.isoformat()<=old_date<item["nextEarnings"]:
+   item["laterCandidate"]=item["nextEarnings"];item["lastKnownEarnings"]=old_date
+   item["lastKnownCheckedAt"]=old.get("lastKnownCheckedAt") or old.get("checkedAt")
+   item["nextEarnings"]="";item["status"]="conflicting-future-earnings"
+   item["earnings"]={"confirmed":False,"date":"","sourceUrl":item["sourceUrl"]}
   items[ticker]=item;print(ticker,item["status"],item.get("nextEarnings"),flush=True)
  data={"schemaVersion":1,"generatedAt":checked,"source":"Offizielle IR-Kalenderseiten","scope":"ISIN-gebundene bestätigte und vorläufige Ergebnistermine; keine Schätzung; letzte bekannte Termine nur als Warnhinweis.","items":items}
  tmp=DEST.with_suffix(".tmp");tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(DEST)

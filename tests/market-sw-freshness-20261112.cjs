@@ -23,7 +23,7 @@ function get(map,req,opts){
 }
 const caches={
  async open(cacheName){
-  assert.equal(cacheName,'unity-lab-v0.22.0-rc1-learning-20261207');
+  assert.equal(cacheName,'unity-lab-v0.23.0-rc1-public-20261207');
   return {
    match:async(req,opts)=>get(active,req,opts),
    put:async(req,response)=>{cacheWrites++;active.set(urlOf(req).href,response.clone())},

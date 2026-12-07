@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "coverage": "partial",
+  "scope": "Manual source-verified December seed; no automated run yet",
+  "sources": {
+    "fed": {
+      "status": "seed",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    "ecb": {
+      "status": "seed",
+      "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    },
+    "bls-2026-12": {
+      "status": "seed",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  },
+  "events": [
+    {
+      "id": "fed-2026-12-09",
+      "label": "Fed · Zinsentscheidung / Pressekonferenz",
+      "at": "2026-12-09T19:00:00Z",
+      "end": "2026-12-09T21:00:00Z",
+      "scope": "global",
+      "kind": "rate",
+      "sourceKey": "fed",
+      "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+      "id": "bls-cpi-2026-12-10",
+      "label": "US-Verbraucherpreise (CPI)",
+      "at": "2026-12-10T13:30:00Z",
+      "end": "2026-12-10T14:30:00Z",
+      "scope": "global",
+      "sourceKey": "bls-2026-12",
+      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "id": "bls-ppi-2026-12-15",
+      "label": "US-Erzeugerpreise (PPI)",
+      "at": "2026-12-15T13:30:00Z",
+      "end": "2026-12-15T14:30:00Z",
+      "scope": "global",
+      "sourceKey": "bls-2026-12",
+      "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "id": "ecb-2026-12-17",
+      "label": "EZB · Zinsentscheidung / Pressekonferenz",
+      "at": "2026-12-17T13:15:00Z",
+      "end": "2026-12-17T15:15:00Z",
+      "scope": "global",
+      "kind": "rate",
+      "sourceKey": "ecb",
+      "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    }
+  ],
+  "health": {}
+}

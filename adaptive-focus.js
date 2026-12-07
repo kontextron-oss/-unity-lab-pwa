@@ -11,7 +11,8 @@ const UNITY_MACRO_SEED=Object.freeze({
   {id:'ecb-20261217',label:'EZB · Zinsentscheid und Pressekonferenz',at:'2026-12-17T13:15:00Z',end:'2026-12-17T15:15:00Z',scope:'global',source:'https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html'}
  ]
 });
-function unityFocusMacro(stock,now=Date.now(),security=85,calendar=UNITY_MACRO_SEED){
+function unityFocusMacro(stock,now=Date.now(),security=85,calendar=null){
+ if(!calendar)calendar=typeof unityPublicMacroCalendar==='function'?unityPublicMacroCalendar(now):UNITY_MACRO_SEED;
  const coverage=Date.parse(calendar?.coverageThrough||''),verified=Date.parse(calendar?.verifiedAt||'');
  if(!Number.isFinite(now)||!Number.isFinite(coverage)||!Number.isFinite(verified)||now<verified||now>coverage)
   return {state:'uncovered',cap:1,active:[],note:'Makrokalender nicht aktuell abgedeckt; keine Aussage über Ereignisfreiheit.'};
@@ -29,7 +30,7 @@ function unityFocusMacro(stock,now=Date.now(),security=85,calendar=UNITY_MACRO_S
  }
  active.sort((a,b)=>a.cap-b.cap||Date.parse(a.at)-Date.parse(b.at));
  return {state:active.length?'event':'covered-limited',cap:active.length?active[0].cap:1,active,
-  note:active.length?active[0].label+' · '+active[0].phase+'; '+(active[0].cap===0?'Neuer Einstieg vorübergehend gesperrt.':'Neue Testposition auf höchstens '+Math.round(active[0].cap*100)+' % der eingestellten Größe begrenzt.'):'Geprüfter Teilkalender; keine vollständige Makroabdeckung.'};
+  note:active.length?active.map(e=>e.label).join(' · ')+' · '+active[0].phase+'; '+(active[0].cap===0?'Neuer Einstieg vorübergehend gesperrt.':'Neue Testposition auf höchstens '+Math.round(active[0].cap*100)+' % der eingestellten Größe begrenzt.'):'Geprüfter Teilkalender; keine vollständige Makroabdeckung.'};
 }
 // Optional messages expire; unresolved structural risk is never silently erased.
 function unityFocusSignalWeight(signal,now=Date.now()){

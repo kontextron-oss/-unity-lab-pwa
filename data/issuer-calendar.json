@@ -1,202 +1,214 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:05:36Z",
+  "generatedAt": "2026-12-07T18:27:33Z",
   "source": "Offizielle IR-Kalenderseiten",
-  "scope": "Nur explizit auf der Emittentenseite erkennbare zukünftige Ergebnis- oder Financial-Results-Termine; keine Schätzung. Deutsche und englische Datumsformate, keine Konferenz- oder Roadshow-Termine.",
+  "scope": "ISIN-gebundene bestätigte und vorläufige Ergebnistermine; keine Schätzung; letzte bekannte Termine nur als Warnhinweis.",
   "items": {
     "MSFT": {
       "ticker": "MSFT",
+      "isin": "US5949181045",
       "name": "Microsoft",
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.microsoft.com/en-us/Investor/",
       "annualReportUrl": "https://www.microsoft.com/en-us/Investor/annual-reports.aspx",
-      "checkedAt": "2026-12-07T08:05:36Z",
+      "checkedAt": "2026-12-07T18:27:33Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
-        "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
       "status": "no-confirmed-future-earnings",
       "earnings": {
         "confirmed": false,
         "date": "",
         "sourceUrl": "https://www.microsoft.com/en-us/Investor/"
-      },
-      "isin": "US5949181045"
+      }
     },
     "AAPL": {
       "ticker": "AAPL",
+      "isin": "US0378331005",
       "name": "Apple",
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://investor.apple.com/investor-relations/default.aspx",
       "annualReportUrl": "https://investor.apple.com/sec-filings/default.aspx",
-      "checkedAt": "2026-12-07T08:05:36Z",
+      "checkedAt": "2026-12-07T18:27:33Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
-        "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
       "status": "no-confirmed-future-earnings",
       "earnings": {
         "confirmed": false,
         "date": "",
         "sourceUrl": "https://investor.apple.com/investor-relations/default.aspx"
-      },
-      "isin": "US0378331005"
+      }
     },
     "AMD": {
       "ticker": "AMD",
+      "isin": "US0079031078",
       "name": "AMD",
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://ir.amd.com/news-events/ir-calendar",
       "annualReportUrl": "https://ir.amd.com/financial-information/sec-filings",
-      "checkedAt": "2026-12-07T08:05:36Z",
+      "checkedAt": "2026-12-07T18:27:33Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
-        "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
       "status": "no-confirmed-future-earnings",
       "earnings": {
         "confirmed": false,
         "date": "",
         "sourceUrl": "https://ir.amd.com/news-events/ir-calendar"
-      },
-      "isin": "US0079031078"
+      }
     },
     "ADBE": {
       "ticker": "ADBE",
+      "isin": "US00724F1012",
       "name": "Adobe",
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.adobe.com/investor-relations.html",
       "annualReportUrl": "https://www.adobe.com/investor-relations/sec-filings.html",
-      "checkedAt": "2026-12-07T08:05:36Z",
+      "checkedAt": "2026-12-07T18:27:33Z",
       "nextEarnings": "2026-12-09",
       "guidance": {
         "verified": false,
-        "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
       "status": "confirmed-future-earnings",
+      "eventLabel": "Q4 & FY2026 earnings call 2:00pm Pacific Time See all upcoming events Latest quarterly results",
       "earnings": {
         "confirmed": true,
+        "tentative": false,
         "date": "2026-12-09",
         "sourceUrl": "https://www.adobe.com/investor-relations.html"
-      },
-      "isin": "US00724F1012"
+      }
     },
     "PWR": {
       "ticker": "PWR",
+      "isin": "US74762E1029",
       "name": "Quanta Services",
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://investors.quantaservices.com/news-events/ir-calendar",
       "annualReportUrl": "https://investors.quantaservices.com/financial-information/sec-filings",
-      "checkedAt": "2026-12-07T08:05:36Z",
+      "checkedAt": "2026-12-07T18:27:33Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
-        "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
       "status": "no-confirmed-future-earnings",
       "earnings": {
         "confirmed": false,
         "date": "",
         "sourceUrl": "https://investors.quantaservices.com/news-events/ir-calendar"
-      },
-      "isin": "US74762E1029"
+      }
     },
     "ABBN": {
       "ticker": "ABBN",
+      "isin": "CH0012221716",
       "name": "ABB",
-      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
+      "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.abb.com/global/en/company/investors/events/calendar",
       "annualReportUrl": "https://global.abb/group/en/investors/results-and-reports/annual-reports",
-      "checkedAt": "2026-12-07",
-      "nextEarnings": "2027-01-28",
+      "checkedAt": "2026-12-07T18:27:33Z",
+      "nextEarnings": "",
       "guidance": {
         "verified": false,
-        "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
-      "status": "confirmed-future-earnings",
+      "status": "source-unavailable",
+      "error": "The read operation timed out",
+      "lastKnownEarnings": "2027-01-28",
+      "lastKnownCheckedAt": "2026-12-07",
       "earnings": {
-        "confirmed": true,
-        "tentative": false,
-        "date": "2027-01-28",
+        "confirmed": false,
+        "date": "",
         "sourceUrl": "https://www.abb.com/global/en/company/investors/events/calendar"
-      },
-      "isin": "CH0012221716",
-      "eventLabel": "Q4 and FY 2026 results"
+      }
     },
     "SIE": {
       "ticker": "SIE",
+      "isin": "DE0007236101",
       "name": "Siemens",
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.siemens.com/de-de/company/investor-relations/financial-calendar/",
       "annualReportUrl": "https://www.siemens.com/de-de/company/investor-relations/annual-reports/",
-      "checkedAt": "2026-12-07T08:05:36Z",
-      "nextEarnings": "2027-02-11",
+      "checkedAt": "2026-12-07T18:27:33Z",
+      "nextEarnings": "2027-05-13",
       "guidance": {
         "verified": false,
-        "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
       "status": "confirmed-future-earnings",
+      "eventLabel": "München Geschäftszahlen für das 2. Quartal GJ27",
       "earnings": {
         "confirmed": true,
-        "date": "2027-02-11",
+        "tentative": false,
+        "date": "2027-05-13",
         "sourceUrl": "https://www.siemens.com/de-de/company/investor-relations/financial-calendar/"
-      },
-      "isin": "DE0007236101"
+      }
     },
     "JEN": {
       "ticker": "JEN",
+      "isin": "DE000A2NB601",
       "name": "Jenoptik AG",
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.jenoptik.com/investors/events",
       "annualReportUrl": "https://www.jenoptik.com/investors/annual-report-2025",
-      "checkedAt": "2026-12-07T08:05:36Z",
-      "nextEarnings": "2027-02-11",
+      "checkedAt": "2026-12-07T18:27:33Z",
+      "nextEarnings": "",
       "guidance": {
         "verified": false,
-        "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
-      "status": "confirmed-future-earnings",
+      "status": "no-confirmed-future-earnings",
+      "lastKnownEarnings": "2027-02-11",
+      "lastKnownCheckedAt": "2026-12-07T08:05:36Z",
       "earnings": {
-        "confirmed": true,
-        "date": "2027-02-11",
+        "confirmed": false,
+        "date": "",
         "sourceUrl": "https://www.jenoptik.com/investors/events"
-      },
-      "isin": "DE000A2NB601"
+      }
     },
     "SU": {
       "ticker": "SU",
+      "isin": "FR0000121972",
       "name": "Schneider Electric",
-      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
+      "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.se.com/ww/en/about-us/investor-relations/financial-results//",
       "annualReportUrl": "https://www.se.com/ww/en/about-us/investor-relations/regulatory-information/annual-reports/",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T18:27:33Z",
       "nextEarnings": "2027-02-18",
       "guidance": {
         "verified": false,
-        "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
       "status": "confirmed-future-earnings",
+      "eventLabel": "Full-Year Results NA NA NA NA NA",
       "earnings": {
         "confirmed": true,
         "tentative": false,
         "date": "2027-02-18",
         "sourceUrl": "https://www.se.com/ww/en/about-us/investor-relations/financial-results//"
-      },
-      "isin": "FR0000121972",
-      "eventLabel": "Full-Year Results"
+      }
     },
     "ENR": {
       "ticker": "ENR",
       "isin": "DE000ENER6Y0",
       "name": "Siemens Energy",
+      "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.omterra.com/content/omterra/de/de/home/investor-relations/financial-calendar-events.html",
-      "checkedAt": "2026-12-07",
-      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
-      "status": "confirmed-future-earnings",
+      "annualReportUrl": "https://www.omterra.com/de/de/home/investor-relations.html",
+      "checkedAt": "2026-12-07T18:27:33Z",
       "nextEarnings": "2027-02-11",
+      "guidance": {
+        "verified": false,
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
+      },
+      "status": "confirmed-future-earnings",
       "eventLabel": "Q1 FY2027",
       "earnings": {
         "confirmed": true,
@@ -205,16 +217,43 @@
         "sourceUrl": "https://www.omterra.com/content/omterra/de/de/home/investor-relations/financial-calendar-events.html"
       }
     },
+    "IFX": {
+      "ticker": "IFX",
+      "isin": "DE0006231004",
+      "name": "Infineon",
+      "source": "Offizielle Investor-Relations-Kalenderseite",
+      "sourceUrl": "https://www.infineon.com/about/events",
+      "annualReportUrl": "https://www.infineon.com/about/investor/reports-presentations/financial-results",
+      "checkedAt": "2026-12-07T18:27:33Z",
+      "nextEarnings": "",
+      "guidance": {
+        "verified": false,
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
+      },
+      "status": "no-confirmed-future-earnings",
+      "lastKnownEarnings": "2027-02-03",
+      "lastKnownCheckedAt": "2026-12-07",
+      "earnings": {
+        "confirmed": false,
+        "date": "",
+        "sourceUrl": "https://www.infineon.com/about/events"
+      }
+    },
     "GEV": {
       "ticker": "GEV",
       "isin": "US36828A1016",
       "name": "GE Vernova",
+      "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.gevernova.com/investors/events",
-      "checkedAt": "2026-12-07",
-      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
-      "status": "confirmed-future-earnings",
+      "annualReportUrl": "https://www.gevernova.com/investors",
+      "checkedAt": "2026-12-07T18:27:33Z",
       "nextEarnings": "2027-01-27",
-      "eventLabel": "4th Quarter 2026 Earnings Webcast",
+      "guidance": {
+        "verified": false,
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
+      },
+      "status": "confirmed-future-earnings",
+      "eventLabel": "4th Quarter 2026 Earnings Webcast GE Vernova leadership team will present. Learn More Investor Events and U",
       "earnings": {
         "confirmed": true,
         "tentative": false,
@@ -222,21 +261,45 @@
         "sourceUrl": "https://www.gevernova.com/investors/events"
       }
     },
-    "IFX": {
-      "ticker": "IFX",
-      "isin": "DE0006231004",
-      "name": "Infineon",
-      "sourceUrl": "https://www.infineon.com/about/events",
-      "checkedAt": "2026-12-07",
-      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
-      "status": "tentative-future-earnings",
-      "nextEarnings": "2027-02-03",
-      "eventLabel": "Vorläufiger Q1-FY2027-Termin",
+    "ETN": {
+      "ticker": "ETN",
+      "isin": "IE00B8KQN827",
+      "name": "Eaton",
+      "source": "Offizielle Investor-Relations-Kalenderseite",
+      "sourceUrl": "https://www.eaton.com/us/en-us/company/investor-relations/financial-presentations-webcasts.html",
+      "annualReportUrl": "https://www.eaton.com/us/en-us/company/investor-relations.html",
+      "checkedAt": "2026-12-07T18:27:33Z",
+      "nextEarnings": "",
+      "guidance": {
+        "verified": false,
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
+      },
+      "status": "source-unavailable",
+      "error": "HTTP Error 403: Forbidden",
       "earnings": {
         "confirmed": false,
-        "tentative": true,
-        "date": "2027-02-03",
-        "sourceUrl": "https://www.infineon.com/about/events"
+        "date": "",
+        "sourceUrl": "https://www.eaton.com/us/en-us/company/investor-relations/financial-presentations-webcasts.html"
+      }
+    },
+    "VRT": {
+      "ticker": "VRT",
+      "isin": "US92537N1081",
+      "name": "Vertiv",
+      "source": "Offizielle Investor-Relations-Kalenderseite",
+      "sourceUrl": "https://investors.vertiv.com/events-presentations/events-presentations/default.aspx",
+      "annualReportUrl": "https://investors.vertiv.com/",
+      "checkedAt": "2026-12-07T18:27:33Z",
+      "nextEarnings": "",
+      "guidance": {
+        "verified": false,
+        "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
+      },
+      "status": "no-confirmed-future-earnings",
+      "earnings": {
+        "confirmed": false,
+        "date": "",
+        "sourceUrl": "https://investors.vertiv.com/events-presentations/events-presentations/default.aspx"
       }
     }
   }

@@ -39,4 +39,30 @@ class TestMacro(unittest.TestCase):
   x=m.daily_reaction(e,market,{},m.instant("2026-12-11T01:00:00Z"))
   self.assertEqual(x["X"]["returnPct"],5)
   self.assertEqual(m.daily_reaction(e,market,{},m.instant("2026-12-10T21:00:00Z")),{})
+
+ def test_ecb_direct_and_dated_press_page(self):
+  e=m.seed_events()[1];d=m.instant("2026-12-07T18:55:00Z")
+  body="<p>29 October 2026 Monetary policy decisions The interest rates on the deposit facility, the main refinancing operations and the marginal lending facility will remain unchanged at 2.50%, 2.65% and 2.90% respectively.</p>"
+  self.assertEqual(m.actual(e,d,lambda url:body)["metrics"],{"ecbDeposit":2.5})
+  e={**e,"source":m.ECB_LIST}
+  def fetch(url):
+   if "press_conference" in url:return '<a href="/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html">Press release</a>'
+   if "ecb.mp261029" in url:return body
+   raise RuntimeError("offline")
+  self.assertEqual(m.actual(e,d,fetch)["metrics"]["ecbDeposit"],2.5)
+ def test_bls_summary_date_and_series_not_release(self):
+  e=m.seed_events()[2];d=m.instant("2026-12-07T18:55:00Z")
+  body="November 10, 2026 Consumer Price Index The Consumer Price Index for All Urban Consumers (CPI-U) increased 0.4 percent on a seasonally adjusted basis in October after rising 0.6 percent in September, the U.S. Bureau of Labor Statistics reported today. The index for all items less food and energy rose 0.3 percent in October."
+  def fetch(url):
+   if url.endswith(".nr0.htm"):return body
+   raise RuntimeError("archive unavailable")
+  self.assertEqual(m.actual(e,d,fetch)["metrics"]["cpiMoM"],.4)
+  def row(month,v):return {"year":"2026","period":month,"value":str(v)}
+  series={"status":"REQUEST_SUCCEEDED","Results":{"series":[{"seriesID":"CUSR0000SA0","data":[row("M09",100),row("M10",100.4)]},{"seriesID":"CUSR0000SA0L1E","data":[row("M09",100),row("M10",100.3)]}]}}
+  x=m.series_crosscheck(e,d,series)
+  self.assertEqual(x["metrics"],{"cpiMoM":.4,"coreCpiMoM":.3})
+  self.assertFalse(x["initialRelease"])
+  self.assertEqual(m.surprise(e,[],x),[])
+  self.assertIsNone(m.series_crosscheck(e,m.instant("2026-11-10T13:29:00Z"),series))
+
 if __name__=="__main__":unittest.main()

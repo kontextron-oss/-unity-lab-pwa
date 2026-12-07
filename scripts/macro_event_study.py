@@ -5,6 +5,8 @@ import datetime as dt
 import math
 import re
 from fractions import Fraction
+from email.utils import parsedate_to_datetime
+import xml.etree.ElementTree as ET
 from urllib.parse import urljoin,urlparse
 from urllib.request import Request,urlopen
 from html.parser import HTMLParser
@@ -41,7 +43,7 @@ def document(raw):
     p=Text();p.feed(raw);return re.sub(r"\s+"," ","".join(p.parts)).strip(),p.links
 def fetch(url):
     if urlparse(url).scheme!="https" or urlparse(url).hostname not in ALLOWED:raise ValueError("unapproved official source")
-    req=Request(url,headers={"User-Agent":"UNITY-Lab public economic research","Accept":"text/html"})
+    req=Request(url,headers={"User-Agent":"UNITY-Lab public economic research","Accept":"text/html, application/rss+xml, application/xml, text/xml"})
     with urlopen(req,timeout=18) as r:
         if r.status!=200 or urlparse(r.geturl()).hostname not in ALLOWED:raise ValueError("unexpected source")
         return r.read(5_000_000).decode("utf-8","replace")
@@ -107,23 +109,110 @@ def parse_jobs(text,day):
         v=int(next(x for x in p.groups() if x is not None).replace(",",""));out["payrolls"]=-v if p[3] else v
     if not out:raise ValueError("jobs figures not verified")
     return out
+
+def rss_links(raw):
+    root=ET.fromstring(raw)
+    return [x.text.strip() for x in root.iter() if x.tag.split("}")[-1]=="link" and x.text and x.text.strip()]
+def ecb_urls(day,source,fetcher):
+    code=day.strftime("%y%m%d")
+    pattern=r"^https://www\.ecb\.europa\.eu/press/pr/date/"+str(day.year)+r"/html/ecb\.mp"+code+r"~[a-z0-9]+\.en\.html$"
+    if re.fullmatch(pattern,source or ""):yield source
+    for page in ("https://www.ecb.europa.eu/press/press_conference/html/index.en.html?date="+day.isoformat(),
+                 "https://www.ecb.europa.eu/rss/press.html",ECB_LIST):
+        try:
+            raw=fetcher(page)
+            links=rss_links(raw) if "/rss/" in page else document(raw)[1]
+            candidates=sorted({urljoin(page,h) for h in links if re.fullmatch(pattern,urljoin(page,h))})
+            if len(candidates)==1:yield candidates[0]
+        except Exception:continue
+def bls_rss(kind,day,fetcher):
+    url="https://www.bls.gov/feed/"+("cpi" if kind=="cpi" else "empsit")+".rss"
+    root=ET.fromstring(fetcher(url))
+    expected="Consumer Price Index" if kind=="cpi" else "Employment Situation"
+    for item in root.iter("item"):
+        try:pub=parsedate_to_datetime(item.findtext("pubDate",""))
+        except (ValueError,TypeError):continue
+        if pub.tzinfo is None or pub.astimezone(UTC).date()!=day:continue
+        title=item.findtext("title","")
+        if expected.lower() not in title.lower():continue
+        desc=document(item.findtext("description",""))[0]
+        # Date and release identity from this exact official RSS item.
+        parser=parse_cpi if kind=="cpi" else parse_jobs
+        return url,parser(date_text(day)+" "+title+" "+desc,day)
+    raise ValueError("No matching official RSS release")
 def actual(e,now,fetcher):
     kind=metric_for(e);at=instant(e["at"])
     if not kind or not at or now<at:return None
-    day=at.date()
+    day=at.date();errors=[]
     if kind=="fed":
-        url="https://www.federalreserve.gov/newsevents/pressreleases/monetary"+day.strftime("%Y%m%d")+"a.htm";parser=parse_fed
+        urls=["https://www.federalreserve.gov/newsevents/pressreleases/monetary"+day.strftime("%Y%m%d")+"a.htm"];parser=parse_fed
     elif kind=="ecb":
-        _,links=document(fetcher(ECB_LIST));code=day.strftime("%y%m%d")
-        candidates=[urljoin(ECB_LIST,h) for h in links if re.search(r"/ecb\.mp"+code+r"~[a-z0-9]+\.en\.html$",h)]
-        if len(set(candidates))!=1:raise ValueError("ECB exact-date release not listed")
-        url=candidates[0];parser=parse_ecb
+        urls=ecb_urls(day,e.get("source",""),fetcher);parser=parse_ecb
     else:
-        url="https://www.bls.gov/news.release/archives/"+("cpi" if kind=="cpi" else "empsit")+"_"+day.strftime("%m%d%Y")+".htm"
+        stem="cpi" if kind=="cpi" else "empsit"
+        urls=["https://www.bls.gov/news.release/archives/"+stem+"_"+day.strftime("%m%d%Y")+".htm",
+              "https://www.bls.gov/news.release/"+stem+".nr0.htm"]
         parser=parse_cpi if kind=="cpi" else parse_jobs
-    text,_=document(fetcher(url))
-    vals=parser(text,day)
-    return {"observedAt":stamp(now),"source":url,"releaseDay":day.isoformat(),"metrics":vals,"kind":"official-release-observed","scheduledAt":e["at"]}
+    def result(url,vals):
+        return {"observedAt":stamp(now),"source":url,"releaseDay":day.isoformat(),"metrics":vals,"kind":"official-release-observed","scheduledAt":e["at"]}
+    seen=set()
+    for url in urls:
+        if url in seen:continue
+        seen.add(url)
+        try:
+            text,_=document(fetcher(url))
+            # Current-summary page must identify the embargo date BEFORE the
+            # headline. Otherwise a mention of an upcoming release is unsafe.
+            if url.endswith(".nr0.htm"):
+                pre=text.split("The Consumer Price Index for All Urban Consumers" if kind=="cpi" else "Total nonfarm payroll employment",1)[0]
+                if date_text(day) not in pre:raise ValueError("Summary is not the scheduled release")
+            return result(url,parser(text,day))
+        except Exception as exc:errors.append(str(exc)[:65])
+    if kind in ("cpi","jobs"):
+        try:
+            url,vals=bls_rss(kind,day,fetcher);return result(url,vals)
+        except Exception as exc:errors.append(str(exc)[:65])
+    raise ValueError("; ".join(errors)[:160] or "No exact-date official release found")
+
+BLS_API="https://api.bls.gov/publicAPI/v1/timeseries/data/"
+BLS_SERIES={"cpiMoM":"CUSR0000SA0","coreCpiMoM":"CUSR0000SA0L1E","unemployment":"LNS14000000","payrolls":"CES0000000001"}
+def fetch_series():
+    req=Request(BLS_API,data=json.dumps({"seriesid":list(BLS_SERIES.values())}).encode("utf-8"),headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"UNITY-Lab public economic research"},method="POST")
+    with urlopen(req,timeout=18) as r:
+        if r.status!=200 or urlparse(r.geturl()).hostname!="api.bls.gov":raise ValueError("BLS API source")
+        data=json.load(r)
+    if data.get("status")!="REQUEST_SUCCEEDED":raise ValueError("BLS API unavailable")
+    return data
+def series_crosscheck(e,now,payload):
+    # Raw official time series are revisable. This is a separate calculation,
+    # NEVER the initial news release and never used for surprise or a risk cap.
+    at=instant(e["at"]);kind=metric_for(e)
+    if not at or now<at or kind not in ("cpi","jobs") or payload.get("status")!="REQUEST_SUCCEEDED":return None
+    period=at.date().replace(day=1)-dt.timedelta(days=1)
+    prior=period.replace(day=1)-dt.timedelta(days=1)
+    results=payload.get("Results",{})
+    if isinstance(results,list):results=results[0] if len(results)==1 else {}
+    series=results.get("series",[]) if isinstance(results,dict) else []
+    def observation(s,d):
+        rows=[r for r in s.get("data",[]) if r.get("year")==str(d.year) and r.get("period")==f"M{d.month:02d}"]
+        if len(rows)!=1:return None
+        try:v=float(rows[0]["value"])
+        except (ValueError,TypeError,KeyError):return None
+        return v if math.isfinite(v) and v>0 else None
+    out={}
+    for metric,sid in BLS_SERIES.items():
+        if (kind=="cpi")!=(metric in ("cpiMoM","coreCpiMoM")):continue
+        found=[s for s in series if s.get("seriesID")==sid]
+        if len(found)!=1:continue
+        a,b=observation(found[0],period),observation(found[0],prior)
+        if a is None:continue
+        if metric=="unemployment":
+            if a<=35:out[metric]=a
+        elif b is not None:
+            v=(a/b-1)*100 if kind=="cpi" else (a-b)*1000
+            if abs(v)<=(10 if kind=="cpi" else 2e6):out[metric]=round(v,1 if kind=="cpi" else 0)
+    if not out:return None
+    return {"observedAt":stamp(now),"referenceMonth":period.strftime("%Y-%m"),"metrics":out,"source":BLS_API,"kind":"official-revisable-series-calculation","initialRelease":False}
 def seed_events():
     # Historical official releases only, not a reconstruction of past trading decisions.
     return [
@@ -192,13 +281,13 @@ def fx_reaction(e,fx,now):
     if not before or not after:return None
     a=max(before);b=min(after)
     return {"from":a[0].isoformat(),"to":b[0].isoformat(),"before":a[1],"after":b[1],"returnPct":round((b[1]/a[1]-1)*100,4),"unit":"EUR per USD","source":fx["sourceUrl"]}
-def build_study(now,events,previous,registry,market,fx,fetcher=fetch):
+def build_study(now,events,previous,registry,market,fx,fetcher=fetch,series_fetcher=fetch_series):
     old=previous.get("items",{});all_events={e["id"]:e for e in seed_events()}
     for key,r in old.items():
         if isinstance(r,dict) and isinstance(r.get("event"),dict):all_events[key]=r["event"]
     for e in events:
         if metric_for(e):all_events[e["id"]]=e
-    items={}
+    items={};series_payload=None;series_attempted=False
     for key,e in sorted(all_events.items(),key=lambda x:x[1]["at"]):
         at=instant(e["at"])
         if not at or (now-at).days< -400:continue
@@ -214,10 +303,17 @@ def build_study(now,events,previous,registry,market,fx,fetcher=fetch):
             try:observed=actual(e,now,fetcher)
             except Exception as exc:err=str(exc)[:160]
         elif not observed and now>=at:err=prior.get("sourceError","No verified result")
+        check=prior.get("seriesCrossCheck")
+        if not observed and not check and metric_for(e) in ("cpi","jobs") and now>=at and ((now-at).days<=7 or key in {x["id"] for x in seed_events()} and (now-at).days<=60):
+            if not series_attempted:
+                series_attempted=True
+                try:series_payload=series_fetcher()
+                except Exception:series_payload={}
+            check=series_crosscheck(e,now,series_payload or {})
         reaction=prior.get("dailyReaction") or daily_reaction(e,market,fx,now)
         # Extend missing securities later without overwriting existing observations.
         if now>=at and (now-at).days<=8:reaction={**daily_reaction(e,market,fx,now),**reaction}
         currency=prior.get("fxReaction") or fx_reaction(e,fx,now)
         items[key]={"event":e,"expectations":expected,"actual":observed,"surprises":surprise(e,expected,observed),
-                    "dailyReaction":reaction,"fxReaction":currency,"sourceError":err,"tradeApproved":False}
+                    "dailyReaction":reaction,"fxReaction":currency,"seriesCrossCheck":check,"sourceError":err,"tradeApproved":False}
     return {"schemaVersion":1,"generatedAt":stamp(now),"coverage":"partial","scope":"Fed, ECB, CPI and US jobs first observed releases; frozen dated expectations; noncausal price observation; no private data","items":items}

@@ -1,4 +1,4 @@
-name: Pilot European 15m chart bars (unofficial)
+name: Core Europe/US 15m chart bars (unofficial)
 on:
   push:
     branches: [main]
@@ -6,7 +6,7 @@ on:
       - scripts/refresh_intraday.py
       - .github/workflows/intraday-pilot.yml
   schedule:
-    - cron: '7,27,47 7-17 * * 1-5'
+    - cron: '7,27,47 7-22 * * 1-5'
   workflow_dispatch:
 concurrency:
   group: unity-intraday-pilot

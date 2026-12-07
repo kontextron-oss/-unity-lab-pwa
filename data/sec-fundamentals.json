@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T17:03:13Z",
+  "generatedAt": "2026-12-07T18:41:50Z",
   "source": "SEC EDGAR Company Facts · XBRL",
   "scope": "US/SEC issuer universe; annual XBRL facts only, no estimated valuation",
   "items": {
@@ -214,6 +214,124 @@
           "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
         }
       },
+      "rollingCashFlow": {
+        "status": "reported-ttm",
+        "isin": "US5949181045",
+        "currency": "USD",
+        "annualEnd": "2026-06-30",
+        "periodEnd": "2026-09-30",
+        "filedAt": "2026-10-28",
+        "accession": "0001193125-26-436133",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "audited": false,
+        "basis": "FY minus prior fiscal YTD plus current fiscal YTD",
+        "currentYTD": {
+          "operatingCashFlow": {
+            "start": "2026-07-01",
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001193125-26-436133",
+            "value": 58000000000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q1"
+          },
+          "capitalExpenditure": {
+            "start": "2026-07-01",
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001193125-26-436133",
+            "value": 39367000000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q1"
+          }
+        },
+        "priorYTD": {
+          "operatingCashFlow": {
+            "start": "2025-07-01",
+            "end": "2025-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001193125-26-436133",
+            "value": 45057000000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q1"
+          },
+          "capitalExpenditure": {
+            "start": "2025-07-01",
+            "end": "2025-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001193125-26-436133",
+            "value": 19394000000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q1"
+          }
+        },
+        "annualBase": {
+          "operatingCashFlow": 182935000000.0,
+          "capitalExpenditure": 115948000000.0
+        },
+        "operatingCashFlow": 195878000000.0,
+        "capitalExpenditure": 135921000000.0,
+        "freeCashFlow": 59957000000.0,
+        "balanceSheet": {
+          "sharesOutstanding": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001193125-26-436133",
+            "value": 7427000000.0,
+            "concept": "us-gaap:CommonStockSharesOutstanding",
+            "unit": "shares",
+            "fiscalQuarter": "Q1"
+          },
+          "cash": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001193125-26-436133",
+            "value": 20281000000.0,
+            "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "fiscalQuarter": "Q1"
+          },
+          "equity": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001193125-26-436133",
+            "value": 470509000000.0,
+            "concept": "us-gaap:StockholdersEquity",
+            "unit": "USD",
+            "fiscalQuarter": "Q1"
+          },
+          "assets": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001193125-26-436133",
+            "value": 779403000000.0,
+            "concept": "us-gaap:Assets",
+            "unit": "USD",
+            "fiscalQuarter": "Q1"
+          },
+          "longDebtNoncurrent": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001193125-26-436133",
+            "value": 31090000000.0,
+            "concept": "us-gaap:LongTermDebtNoncurrent",
+            "unit": "USD",
+            "fiscalQuarter": "Q1"
+          }
+        },
+        "debtCoverage": "components-only",
+        "normalized": false,
+        "tradeApproved": false
+      },
       "derived": {
         "freeCashFlow": {
           "value": 66987000000.0,
@@ -273,7 +391,7 @@
       },
       "periodQuality": {
         "status": "current",
-        "ageDays": 157,
+        "ageDays": 160,
         "maxAgeDays": 540
       },
       "valuationInputs": {
@@ -292,7 +410,7 @@
       "priorFiling": {
         "periodEnd": "2025-06-30"
       },
-      "checkedAt": "2026-12-04T17:03:13Z",
+      "checkedAt": "2026-12-07T18:41:50Z",
       "source": "SEC EDGAR Company Facts · annual XBRL",
       "errors": []
     },
@@ -506,6 +624,13 @@
           "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json"
         }
       },
+      "rollingCashFlow": {
+        "status": "unavailable",
+        "isin": "US0378331005",
+        "currency": "USD",
+        "annualEnd": "2026-09-26",
+        "reason": "No newer 10-Q available"
+      },
       "derived": {
         "freeCashFlow": {
           "value": 136056000000.0,
@@ -565,7 +690,7 @@
       },
       "periodQuality": {
         "status": "current",
-        "ageDays": 69,
+        "ageDays": 72,
         "maxAgeDays": 540
       },
       "valuationInputs": {
@@ -584,7 +709,7 @@
       "priorFiling": {
         "periodEnd": "2025-09-27"
       },
-      "checkedAt": "2026-12-04T17:03:13Z",
+      "checkedAt": "2026-12-07T18:41:50Z",
       "source": "SEC EDGAR Company Facts · annual XBRL",
       "errors": []
     },
@@ -780,6 +905,114 @@
           "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json"
         }
       },
+      "rollingCashFlow": {
+        "status": "reported-ttm",
+        "isin": "US00724F1012",
+        "currency": "USD",
+        "annualEnd": "2025-11-28",
+        "periodEnd": "2026-08-28",
+        "filedAt": "2026-09-22",
+        "accession": "0000796343-26-000156",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+        "audited": false,
+        "basis": "FY minus prior fiscal YTD plus current fiscal YTD",
+        "currentYTD": {
+          "operatingCashFlow": {
+            "start": "2025-11-29",
+            "end": "2026-08-28",
+            "filed": "2026-09-22",
+            "accession": "0000796343-26-000156",
+            "value": 7646000000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "capitalExpenditure": {
+            "start": "2025-11-29",
+            "end": "2026-08-28",
+            "filed": "2026-09-22",
+            "accession": "0000796343-26-000156",
+            "value": 180000000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "priorYTD": {
+          "operatingCashFlow": {
+            "start": "2024-11-30",
+            "end": "2025-08-29",
+            "filed": "2026-09-22",
+            "accession": "0000796343-26-000156",
+            "value": 6871000000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "capitalExpenditure": {
+            "start": "2024-11-30",
+            "end": "2025-08-29",
+            "filed": "2026-09-22",
+            "accession": "0000796343-26-000156",
+            "value": 145000000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "annualBase": {
+          "operatingCashFlow": 10031000000.0,
+          "capitalExpenditure": 179000000.0
+        },
+        "operatingCashFlow": 10806000000.0,
+        "capitalExpenditure": 214000000.0,
+        "freeCashFlow": 10592000000.0,
+        "balanceSheet": {
+          "sharesOutstanding": {
+            "start": null,
+            "end": "2026-08-28",
+            "filed": "2026-09-22",
+            "accession": "0000796343-26-000156",
+            "value": 391000000.0,
+            "concept": "us-gaap:CommonStockSharesOutstanding",
+            "unit": "shares",
+            "fiscalQuarter": "Q3"
+          },
+          "cash": {
+            "start": null,
+            "end": "2026-08-28",
+            "filed": "2026-09-22",
+            "accession": "0000796343-26-000156",
+            "value": 4359000000.0,
+            "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "equity": {
+            "start": null,
+            "end": "2026-08-28",
+            "filed": "2026-09-22",
+            "accession": "0000796343-26-000156",
+            "value": 11764000000.0,
+            "concept": "us-gaap:StockholdersEquity",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "assets": {
+            "start": null,
+            "end": "2026-08-28",
+            "filed": "2026-09-22",
+            "accession": "0000796343-26-000156",
+            "value": 29981000000.0,
+            "concept": "us-gaap:Assets",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "debtCoverage": "components-only",
+        "normalized": false,
+        "tradeApproved": false
+      },
       "derived": {
         "freeCashFlow": {
           "value": 9852000000.0,
@@ -839,7 +1072,7 @@
       },
       "periodQuality": {
         "status": "current",
-        "ageDays": 371,
+        "ageDays": 374,
         "maxAgeDays": 540
       },
       "valuationInputs": {
@@ -858,7 +1091,7 @@
       "priorFiling": {
         "periodEnd": "2024-11-29"
       },
-      "checkedAt": "2026-12-04T17:03:13Z",
+      "checkedAt": "2026-12-07T18:41:50Z",
       "source": "SEC EDGAR Company Facts · annual XBRL",
       "errors": []
     },
@@ -1090,6 +1323,124 @@
           "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json"
         }
       },
+      "rollingCashFlow": {
+        "status": "reported-ttm",
+        "isin": "US0079031078",
+        "currency": "USD",
+        "annualEnd": "2025-12-27",
+        "periodEnd": "2026-09-26",
+        "filedAt": "2026-11-04",
+        "accession": "0000002488-26-000191",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+        "audited": false,
+        "basis": "FY minus prior fiscal YTD plus current fiscal YTD",
+        "currentYTD": {
+          "operatingCashFlow": {
+            "start": "2025-12-28",
+            "end": "2026-09-26",
+            "filed": "2026-11-04",
+            "accession": "0000002488-26-000191",
+            "value": 6523000000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "capitalExpenditure": {
+            "start": "2025-12-28",
+            "end": "2026-09-26",
+            "filed": "2026-11-04",
+            "accession": "0000002488-26-000191",
+            "value": 1845000000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "priorYTD": {
+          "operatingCashFlow": {
+            "start": "2024-12-29",
+            "end": "2025-09-27",
+            "filed": "2026-11-04",
+            "accession": "0000002488-26-000191",
+            "value": 5109000000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "capitalExpenditure": {
+            "start": "2024-12-29",
+            "end": "2025-09-27",
+            "filed": "2026-11-04",
+            "accession": "0000002488-26-000191",
+            "value": 752000000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "annualBase": {
+          "operatingCashFlow": 7709000000.0,
+          "capitalExpenditure": 974000000.0
+        },
+        "operatingCashFlow": 9123000000.0,
+        "capitalExpenditure": 2067000000.0,
+        "freeCashFlow": 7056000000.0,
+        "balanceSheet": {
+          "sharesOutstanding": {
+            "start": null,
+            "end": "2026-09-26",
+            "filed": "2026-11-04",
+            "accession": "0000002488-26-000191",
+            "value": 1640000000.0,
+            "concept": "us-gaap:CommonStockSharesOutstanding",
+            "unit": "shares",
+            "fiscalQuarter": "Q3"
+          },
+          "cash": {
+            "start": null,
+            "end": "2026-09-26",
+            "filed": "2026-11-04",
+            "accession": "0000002488-26-000191",
+            "value": 7404000000.0,
+            "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "equity": {
+            "start": null,
+            "end": "2026-09-26",
+            "filed": "2026-11-04",
+            "accession": "0000002488-26-000191",
+            "value": 68389000000.0,
+            "concept": "us-gaap:StockholdersEquity",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "assets": {
+            "start": null,
+            "end": "2026-09-26",
+            "filed": "2026-11-04",
+            "accession": "0000002488-26-000191",
+            "value": 94812000000.0,
+            "concept": "us-gaap:Assets",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "longDebtNoncurrent": {
+            "start": null,
+            "end": "2026-09-26",
+            "filed": "2026-11-04",
+            "accession": "0000002488-26-000191",
+            "value": 7079000000.0,
+            "concept": "us-gaap:LongTermDebtNoncurrent",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "debtCoverage": "components-only",
+        "normalized": false,
+        "tradeApproved": false
+      },
       "derived": {
         "freeCashFlow": {
           "value": 6735000000.0,
@@ -1149,7 +1500,7 @@
       },
       "periodQuality": {
         "status": "current",
-        "ageDays": 342,
+        "ageDays": 345,
         "maxAgeDays": 540
       },
       "valuationInputs": {
@@ -1168,7 +1519,7 @@
       "priorFiling": {
         "periodEnd": "2024-12-28"
       },
-      "checkedAt": "2026-12-04T17:03:13Z",
+      "checkedAt": "2026-12-07T18:41:50Z",
       "source": "SEC EDGAR Company Facts · annual XBRL",
       "errors": []
     },
@@ -1382,6 +1733,114 @@
           "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001050915.json"
         }
       },
+      "rollingCashFlow": {
+        "status": "reported-ttm",
+        "isin": "US74762E1029",
+        "currency": "USD",
+        "annualEnd": "2025-12-31",
+        "periodEnd": "2026-09-30",
+        "filedAt": "2026-10-29",
+        "accession": "0001050915-26-000041",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001050915.json",
+        "audited": false,
+        "basis": "FY minus prior fiscal YTD plus current fiscal YTD",
+        "currentYTD": {
+          "operatingCashFlow": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "filed": "2026-10-29",
+            "accession": "0001050915-26-000041",
+            "value": 2940929000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "capitalExpenditure": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "filed": "2026-10-29",
+            "accession": "0001050915-26-000041",
+            "value": 719005000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "priorYTD": {
+          "operatingCashFlow": {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "filed": "2026-10-29",
+            "accession": "0001050915-26-000041",
+            "value": 1102405000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "capitalExpenditure": {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "filed": "2026-10-29",
+            "accession": "0001050915-26-000041",
+            "value": 415560000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "annualBase": {
+          "operatingCashFlow": 2229970000.0,
+          "capitalExpenditure": 609154000.0
+        },
+        "operatingCashFlow": 4068494000.0,
+        "capitalExpenditure": 912599000.0,
+        "freeCashFlow": 3155895000.0,
+        "balanceSheet": {
+          "sharesOutstanding": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-29",
+            "accession": "0001050915-26-000041",
+            "value": 150632207.0,
+            "concept": "us-gaap:CommonStockSharesOutstanding",
+            "unit": "shares",
+            "fiscalQuarter": "Q3"
+          },
+          "cash": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-29",
+            "accession": "0001050915-26-000041",
+            "value": 2315271000.0,
+            "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "equity": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-29",
+            "accession": "0001050915-26-000041",
+            "value": 10535611000.0,
+            "concept": "us-gaap:StockholdersEquity",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "assets": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-29",
+            "accession": "0001050915-26-000041",
+            "value": 32749431000.0,
+            "concept": "us-gaap:Assets",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "debtCoverage": "components-only",
+        "normalized": false,
+        "tradeApproved": false
+      },
       "derived": {
         "freeCashFlow": {
           "value": 1620816000.0,
@@ -1441,7 +1900,7 @@
       },
       "periodQuality": {
         "status": "current",
-        "ageDays": 338,
+        "ageDays": 341,
         "maxAgeDays": 540
       },
       "valuationInputs": {
@@ -1460,7 +1919,7 @@
       "priorFiling": {
         "periodEnd": "2024-12-31"
       },
-      "checkedAt": "2026-12-04T17:03:13Z",
+      "checkedAt": "2026-12-07T18:41:50Z",
       "source": "SEC EDGAR Company Facts · annual XBRL",
       "errors": []
     },
@@ -1638,6 +2097,18 @@
           "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001996810.json"
         }
       },
+      "rollingCashFlow": {
+        "status": "unavailable",
+        "isin": "US36828A1016",
+        "currency": "USD",
+        "annualEnd": "2025-12-31",
+        "periodEnd": "2026-09-30",
+        "filedAt": "2026-10-28",
+        "accession": "0001996810-26-000163",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001996810.json",
+        "audited": false,
+        "reason": "Missing matched prior YTD or capital expenditures"
+      },
       "derived": {
         "netMargin": {
           "value": 12.83,
@@ -1687,7 +2158,7 @@
       },
       "periodQuality": {
         "status": "current",
-        "ageDays": 338,
+        "ageDays": 341,
         "maxAgeDays": 540
       },
       "valuationInputs": {
@@ -1706,7 +2177,7 @@
       "priorFiling": {
         "periodEnd": "2024-12-31"
       },
-      "checkedAt": "2026-12-04T17:03:13Z",
+      "checkedAt": "2026-12-07T18:41:50Z",
       "source": "SEC EDGAR Company Facts · annual XBRL",
       "errors": []
     },
@@ -1920,6 +2391,124 @@
           "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001674101.json"
         }
       },
+      "rollingCashFlow": {
+        "status": "reported-ttm",
+        "isin": "US92537N1081",
+        "currency": "USD",
+        "annualEnd": "2025-12-31",
+        "periodEnd": "2026-09-30",
+        "filedAt": "2026-10-28",
+        "accession": "0001628280-26-067893",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001674101.json",
+        "audited": false,
+        "basis": "FY minus prior fiscal YTD plus current fiscal YTD",
+        "currentYTD": {
+          "operatingCashFlow": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001628280-26-067893",
+            "value": 2660600000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "capitalExpenditure": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001628280-26-067893",
+            "value": 425000000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "priorYTD": {
+          "operatingCashFlow": {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001628280-26-067893",
+            "value": 1108900000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "capitalExpenditure": {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001628280-26-067893",
+            "value": 126700000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "annualBase": {
+          "operatingCashFlow": 2113800000.0,
+          "capitalExpenditure": 220000000.0
+        },
+        "operatingCashFlow": 3665500000.0,
+        "capitalExpenditure": 518300000.0,
+        "freeCashFlow": 3147200000.0,
+        "balanceSheet": {
+          "sharesOutstanding": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001628280-26-067893",
+            "value": 385027873.0,
+            "concept": "us-gaap:CommonStockSharesOutstanding",
+            "unit": "shares",
+            "fiscalQuarter": "Q3"
+          },
+          "cash": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001628280-26-067893",
+            "value": 3512900000.0,
+            "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "equity": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001628280-26-067893",
+            "value": 5502000000.0,
+            "concept": "us-gaap:StockholdersEquity",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "assets": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001628280-26-067893",
+            "value": 18174500000.0,
+            "concept": "us-gaap:Assets",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "longDebtNoncurrent": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-10-28",
+            "accession": "0001628280-26-067893",
+            "value": 2925100000.0,
+            "concept": "us-gaap:LongTermDebtNoncurrent",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "debtCoverage": "components-only",
+        "normalized": false,
+        "tradeApproved": false
+      },
       "derived": {
         "freeCashFlow": {
           "value": 1893800000.0,
@@ -1979,7 +2568,7 @@
       },
       "periodQuality": {
         "status": "current",
-        "ageDays": 338,
+        "ageDays": 341,
         "maxAgeDays": 540
       },
       "valuationInputs": {
@@ -1998,7 +2587,7 @@
       "priorFiling": {
         "periodEnd": "2024-12-31"
       },
-      "checkedAt": "2026-12-04T17:03:13Z",
+      "checkedAt": "2026-12-07T18:41:50Z",
       "source": "SEC EDGAR Company Facts · annual XBRL",
       "errors": []
     },
@@ -2230,6 +2819,124 @@
           "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551182.json"
         }
       },
+      "rollingCashFlow": {
+        "status": "reported-ttm",
+        "isin": "IE00B8KQN827",
+        "currency": "USD",
+        "annualEnd": "2025-12-31",
+        "periodEnd": "2026-09-30",
+        "filedAt": "2026-11-03",
+        "accession": "0001551182-26-000040",
+        "sourceUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551182.json",
+        "audited": false,
+        "basis": "FY minus prior fiscal YTD plus current fiscal YTD",
+        "currentYTD": {
+          "operatingCashFlow": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "filed": "2026-11-03",
+            "accession": "0001551182-26-000040",
+            "value": 2943000000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "capitalExpenditure": {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "filed": "2026-11-03",
+            "accession": "0001551182-26-000040",
+            "value": 721000000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "priorYTD": {
+          "operatingCashFlow": {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "filed": "2026-11-03",
+            "accession": "0001551182-26-000040",
+            "value": 2507000000.0,
+            "concept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "capitalExpenditure": {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "filed": "2026-11-03",
+            "accession": "0001551182-26-000040",
+            "value": 527000000.0,
+            "concept": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "annualBase": {
+          "operatingCashFlow": 4472000000.0,
+          "capitalExpenditure": 919000000.0
+        },
+        "operatingCashFlow": 4908000000.0,
+        "capitalExpenditure": 1113000000.0,
+        "freeCashFlow": 3795000000.0,
+        "balanceSheet": {
+          "sharesOutstanding": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-11-03",
+            "accession": "0001551182-26-000040",
+            "value": 388500000.0,
+            "concept": "us-gaap:CommonStockSharesOutstanding",
+            "unit": "shares",
+            "fiscalQuarter": "Q3"
+          },
+          "cash": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-11-03",
+            "accession": "0001551182-26-000040",
+            "value": 528000000.0,
+            "concept": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "equity": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-11-03",
+            "accession": "0001551182-26-000040",
+            "value": 20976000000.0,
+            "concept": "us-gaap:StockholdersEquity",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "assets": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-11-03",
+            "accession": "0001551182-26-000040",
+            "value": 57452000000.0,
+            "concept": "us-gaap:Assets",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          },
+          "shortTermBorrowings": {
+            "start": null,
+            "end": "2026-09-30",
+            "filed": "2026-11-03",
+            "accession": "0001551182-26-000040",
+            "value": 1594000000.0,
+            "concept": "us-gaap:ShortTermBorrowings",
+            "unit": "USD",
+            "fiscalQuarter": "Q3"
+          }
+        },
+        "debtCoverage": "components-only",
+        "normalized": false,
+        "tradeApproved": false
+      },
       "derived": {
         "freeCashFlow": {
           "value": 3553000000.0,
@@ -2289,7 +2996,7 @@
       },
       "periodQuality": {
         "status": "current",
-        "ageDays": 338,
+        "ageDays": 341,
         "maxAgeDays": 540
       },
       "valuationInputs": {
@@ -2308,7 +3015,7 @@
       "priorFiling": {
         "periodEnd": "2024-12-31"
       },
-      "checkedAt": "2026-12-04T17:03:13Z",
+      "checkedAt": "2026-12-07T18:41:50Z",
       "source": "SEC EDGAR Company Facts · annual XBRL",
       "errors": []
     }

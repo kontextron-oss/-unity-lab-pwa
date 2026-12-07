@@ -15,9 +15,9 @@ function unityHistoricalFreeze(stock,actual){
  const chosen=actual.security;
  if(!UNITY_HIST_LEVELS.includes(chosen))return null;
  // Both common analytical objects are computed once; the setting is not written.
- const shared={policyContext:{},base:typeof unityCalc==='function'?unityCalc(stock):null,candidate:typeof unityCandidate==='function'?unityCandidate(stock):null};
+ const shared={disableOptimizer:true,policyContext:{},base:typeof unityCalc==='function'?unityCalc(stock):null,candidate:typeof unityCandidate==='function'?unityCandidate(stock):null};
  const variants=UNITY_HIST_LEVELS.map(security=>{
-  const d=security===chosen?actual:unityDecisionForStock(stock,'strict',security,shared);
+  const d=security===chosen&&!actual.learningPolicy?actual:unityDecisionForStock(stock,'strict',security,shared);
   if(!d||!d.priceRef||d.priceRef.price!==actual.priceRef.price||d.priceRef.date!==actual.priceRef.date||
      d.priceRef.currency!==actual.priceRef.currency||d.priceRef.exchange!==actual.priceRef.exchange||d.positionQty>0)return null;
   return {security,action:d.action,reason:d.reasonCode,limit:Number.isFinite(d.entryLimit)?d.entryLimit:null,

@@ -758,6 +758,7 @@ function unityHome(){
     '<p class="home-feed-note">'+(pilotCount?'Pilot: '+pilotCount+' zeitgestempelte 15-Minuten-Kursbalken · ':'')+'Automatische Tageskurse · <b>keine garantierten Echtzeitkurse</b> · Quellenstand '+esc(unityMarket?.generatedAt?new Date(unityMarket.generatedAt).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'noch nicht geladen')+' · '+esc(unityMarket?.generatedAt?Math.max(0,Math.floor((Date.now()-Date.parse(unityMarket.generatedAt))/60000))+' Min. alt':'–')+'</p><details class="home-status-fold"><summary>Kursdaten & Analysefortschritt anzeigen</summary>'+unityHomeAnalysisStatus(selected)+'</details>'+
     (capital?'<details class="home-capital-fold"><summary>'+(capital.configured?'Startkapital ändern':'Startkapital festlegen')+'</summary><form class="home-capital-entry" id="home-capital-form"><label for="home-capital-input">Fiktives Grundkapital in EUR<input id="home-capital-input" name="capital" type="number" min="0" step="0.01" inputmode="decimal" placeholder="z. B. 10.000" value="'+(capital.configured?String(Number(capital.opening).toFixed(2)):'')+'"></label><button type="submit">Speichern</button></form><small>Ändert nur das fiktive Startkapital, nicht deine bisherigen Käufe und Verkäufe.</small></details>':'')+'</section>';
   h+=unityAutoOrdersSummary();
+  if(typeof unityLearningOverview==='function')h+=unityLearningOverview();
   if(typeof unityHistoricalOverview==='function')h+=unityHistoricalOverview(typeof stocks==='function'?stocks():selected);
   if(typeof unityReadinessOverview==='function')h+=unityReadinessOverview(typeof stocks==='function'?stocks():selected);
   if(typeof unityResearchLifecyclePanel==='function')h+=unityResearchLifecyclePanel();
@@ -1146,6 +1147,7 @@ async function unityAutoAnalyseWatchlist(){
         await unityDecisionLedgerCapture(stock,'technical',technical);
       }catch(error){console.warn('UNITY automatic analysis for '+stock.id,error);}
     }
+    if(typeof unityLearningUpdate==='function')try{await unityLearningUpdate(typeof stockRecords==='function'?stockRecords():stocks());}catch(error){console.warn('UNITY learning:',error);}
     // The existing paper engine still validates dated closes, budget and the
     // next-session rule; this can never create a real broker order.
     if(typeof unityRunAutoTestBuys==='function')await unityRunAutoTestBuys();

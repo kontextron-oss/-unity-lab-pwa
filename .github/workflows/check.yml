@@ -46,6 +46,8 @@ jobs:
           node --check historical-intelligence.js
           node --check controlled-learning.js
           node --check public-intelligence.js
+          node --check professional-intelligence.js
+          node --check portfolio-performance.js
           node --check paper-order-engine.js
           node --check worker/core.cjs
           node --check worker/demo-fixture.cjs
@@ -114,6 +116,8 @@ jobs:
       - name: Test macro feed freshness, historical publication timing and source heartbeat
         run: |
           node tests/public-intelligence.cjs
+          node tests/professional-intelligence.cjs
+          python3 -m unittest discover -s tests -p 'test_professional_feeds.py' -v
           python3 -m unittest discover -s tests -p 'test_public_intelligence.py' -v
       - name: Test staged paper-order fills, atomic crash rollback and idempotent ledger
         run: node tests/paper-order-engine.cjs

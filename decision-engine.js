@@ -179,7 +179,7 @@ function unityDecisionForStock(s,mode='strict',securityOverride=null,shared=null
   const technicalLimit=Number(technicalSignal?.high),exitLimit=typeof unityAutoExitZone==='function'?unityAutoExitZone(s):NaN;
   const technicalExit=valid&&qty>0&&Number.isFinite(Number(exitLimit))&&Number(exitLimit)>0&&
     Number(x.price)<=Number(exitLimit);
-  const userFund=typeof cache!=='undefined'?(cache.fundamentals||[]).find(f=>f.id===s.id)||null:null;
+  const userFund=typeof unityDecisionFundamentals==='function'?unityDecisionFundamentals(s):typeof cache!=='undefined'?(cache.fundamentals||[]).find(f=>f.id===s.id)||null:null;
   const fair=unityDecisionSafeNum(userFund?.fairValue);
   const upper=unityDecisionSafeNum(deep?.entryUpper),lower=unityDecisionSafeNum(deep?.entryLower);
   const requiredDiscount=Number.isFinite(Number(deep?.minValueDiscount))?Number(deep.minValueDiscount):10;

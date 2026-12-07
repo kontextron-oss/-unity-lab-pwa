@@ -13,6 +13,11 @@ function unityCheckGroups(veto){const data=[],warning=[],hard=[];for(const item 
 // writing to the manual record or inventing valuation, debt, thesis or risk data.
 function unityDecisionFundamentals(s){
   const f={...uf(s.id)};
+  if(typeof unityAutomaticFundamentals==='function'){
+    const auto=unityAutomaticFundamentals(s);
+    for(const [k,v] of Object.entries(auto.fields||{}))if(f[k]===undefined||f[k]===null||f[k]==='')f[k]=v;
+    if(auto.source)f.automaticSource=auto.source;
+  }
   if(typeof unityIssuerDecisionEvidence!=='function')return f;
   let e=null;try{e=unityIssuerDecisionEvidence(s)}catch(_){}
   if(e?.earnings?.confirmed===true&&Date.parse(e.earnings.date)>=Date.now()-86400000){

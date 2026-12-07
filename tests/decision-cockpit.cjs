@@ -80,6 +80,22 @@ const core={
  assert.ok(stats&&Number.isFinite(stats.rsi));
  assert.equal(stats.volumeOk,false);
  assert.ok(Number.isNaN(stats.volumeRatio));
+ // Real complete-session volumes are contextual evidence, never proof of flows.
+ box.item={...quote,completedSessionOnly:true,points:p.map((x,i)=>({...x,volume:i===259?2000:1000}))};
+ const withVolume=run('unityCockpitMarket(item)');
+ assert.equal(withVolume.volumeOk,true);
+ assert.equal(withVolume.volumeRatio,2);
+ box.input={...core,market:withVolume};
+ const described=run('unityCockpitClassify(input)');
+ assert.match(described.short,/2\.00×/);
+ assert.match(described.short,/kein Nachweis institutioneller Käufe/);
+ assert.equal(described.gates.flows,false);
+ assert.equal(described.institutionalFlowsMeasured,false);
+ box.item.points[250].volume=null;
+ assert.equal(run('unityCockpitMarket(item)').volumeOk,false);
+ box.item.points[250].volume=1000;
+ box.item.completedSessionOnly=false;
+ assert.equal(run('unityCockpitMarket(item)').volumeOk,false);
  const list=run('unityCockpitSorted()');
  assert.equal(list.length,3); // entire active master list, even missing quotes
  assert.equal(list.find(x=>x.stock.id==='c').kind,'data');

@@ -8,6 +8,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import math
+import re
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -157,8 +158,99 @@ def derived(current, prior, end_current, end_prior):
             result[key] = {"value": round(100*(n/p-1), 2), "unit": "percent", "periodEnd": end_current, "priorPeriodEnd": end_prior, "basis": [metric]}
     return result
 
+
+def rolling_cashflow(payload, issuer, annual_end, annual, now_day):
+    """Same 10-Q accession, current and prior fiscal YTD; no annualizing 9M.
+    The latest available fiscal quarter must itself be usable. No silently
+    substituting an older complete quarter or treating missing amounts as zero.
+    """
+    base = {"status":"unavailable","isin":issuer["isin"],"currency":"USD","annualEnd":annual_end}
+    try:
+        fy = dt.date.fromisoformat(annual_end)
+    except (ValueError,TypeError):
+        return base
+    if str(payload.get("cik","")).lstrip("0") != issuer["cik"].lstrip("0"):
+        return {**base,"reason":"CIK not confirmed"}
+    gaap=payload.get("facts",{}).get("us-gaap",{})
+    fy_start=fy+dt.timedelta(days=1)
+    def rows(concept,unit="USD",instant=False):
+        result=[]
+        for r in gaap.get(concept,{}).get("units",{}).get(unit,[]):
+            if r.get("form")!="10-Q" or r.get("fp") not in {"Q1","Q2","Q3"}:continue
+            try:
+                e=dt.date.fromisoformat(r["end"]); filed=dt.date.fromisoformat(r["filed"])
+                st=dt.date.fromisoformat(r["start"]) if r.get("start") else None
+                v=float(r["val"]); acc=r["accn"]
+                if not re.fullmatch(r"\d{10}-\d{2}-\d{6}",acc) or not math.isfinite(v) or abs(v)>=1e15:continue
+                if not e<=filed<=now_day:continue
+                if instant!=(st is None):continue
+                if st is not None and not 65<=(e-st).days<=295:continue
+                result.append({"start":st.isoformat() if st else None,"end":e.isoformat(),"filed":filed.isoformat(),"accession":acc,"value":v,"concept":"us-gaap:"+concept,"unit":unit,"fiscalQuarter":r["fp"]})
+            except (KeyError,ValueError,TypeError):continue
+        return result
+    ocf=rows("NetCashProvidedByUsedInOperatingActivities")
+    capex=rows("PaymentsToAcquirePropertyPlantAndEquipment")
+    def current(r):
+        start=dt.date.fromisoformat(r["start"]); end=dt.date.fromisoformat(r["end"])
+        return abs((start-fy_start).days)<=7 and fy<end<=fy+dt.timedelta(days=295)
+    # Detect a new quarterly filing from core balance-sheet data even if its
+    # cash flow facts are incomplete. Do not select an older quarter instead.
+    balance=rows("Assets",instant=True)
+    filings=[r for r in ocf if current(r)]+[r for r in balance if fy<dt.date.fromisoformat(r["end"])<=fy+dt.timedelta(days=295)]
+    if not filings:return {**base,"reason":"No newer 10-Q available"}
+    latest=max(filings,key=lambda r:(r["end"],r["filed"],r["accession"]))
+    end=latest["end"]; filed=latest["filed"]; acc=latest["accession"]
+    base.update({"periodEnd":end,"filedAt":filed,"accession":acc,"sourceUrl":f"{BASE}/CIK{issuer['cik']}.json","audited":False})
+    if (now_day-dt.date.fromisoformat(end)).days>160:return {**base,"reason":"Quarter too old"}
+    def unique(rs):
+        if not rs:return None
+        values={(r["value"],r["start"],r["end"]) for r in rs}
+        return rs[0] if len(values)==1 else None
+    def in_filing(r):return r["accession"]==acc and r["filed"]==filed
+    co=unique([r for r in ocf if in_filing(r) and r["end"]==end and current(r)])
+    if not co:return {**base,"reason":"Missing or conflicting fiscal YTD operating cash flow"}
+    def prior(r):
+        if not in_filing(r) or r["start"] is None:return False
+        ds=(dt.date.fromisoformat(co["start"])-dt.date.fromisoformat(r["start"])).days
+        de=(dt.date.fromisoformat(co["end"])-dt.date.fromisoformat(r["end"])).days
+        return 358<=ds<=372 and 358<=de<=372 and abs(ds-de)<=7
+    po=unique([r for r in ocf if prior(r)])
+    cc=unique([r for r in capex if in_filing(r) and r["start"]==co["start"] and r["end"]==co["end"]])
+    pc=unique([r for r in capex if po and in_filing(r) and r["start"]==po["start"] and r["end"]==po["end"]])
+    if not all((po,cc,pc)) or cc["value"]<0 or pc["value"]<0:
+        return {**base,"reason":"Missing matched prior YTD or capital expenditures"}
+    ao=annual.get("operatingCashFlow",{}); ac=annual.get("capitalExpenditure",{})
+    if any(x.get("periodEnd")!=annual_end or x.get("unit")!="USD" or not isinstance(x.get("value"),(int,float)) or not math.isfinite(x["value"]) or not x.get("filed") or x["filed"]>filed for x in (ao,ac)) or ac["value"]<0:
+        return {**base,"reason":"Missing valid annual cash flow base"}
+    # Exact same period and accession for supplemental balance-sheet data;
+    # absence is not zero, and separate debt components are not a total.
+    def instant(concept,unit="USD"):
+        return unique([r for r in rows(concept,unit,True) if in_filing(r) and r["end"]==end])
+    extras={}
+    for key,concept,unit in (
+        ("sharesOutstanding","CommonStockSharesOutstanding","shares"),
+        ("cash","CashAndCashEquivalentsAtCarryingValue","USD"),
+        ("equity","StockholdersEquity","USD"),
+        ("assets","Assets","USD"),
+        ("longDebtIncludingCurrent","LongTermDebtAndFinanceLeaseObligationsIncludingCurrentMaturities","USD"),
+        ("longDebtNoncurrent","LongTermDebtNoncurrent","USD"),
+        ("shortTermBorrowings","ShortTermBorrowings","USD")):
+        v=instant(concept,unit)
+        if v and v["value"]>=0:extras[key]=v
+    ocf12=ao["value"]-po["value"]+co["value"]
+    capex12=ac["value"]-pc["value"]+cc["value"]
+    if capex12<0:return {**base,"reason":"Inconsistent rolling capital expenditures"}
+    return {**base,"status":"reported-ttm","basis":"FY minus prior fiscal YTD plus current fiscal YTD",
+            "currentYTD":{"operatingCashFlow":co,"capitalExpenditure":cc},
+            "priorYTD":{"operatingCashFlow":po,"capitalExpenditure":pc},
+            "annualBase":{"operatingCashFlow":ao["value"],"capitalExpenditure":ac["value"]},
+            "operatingCashFlow":ocf12,"capitalExpenditure":capex12,"freeCashFlow":ocf12-capex12,
+            "balanceSheet":extras,"debtCoverage":"components-only","normalized":False,"tradeApproved":False}
+
 def build_issuer(ticker, issuer, now):
     payload = get_json(f"{BASE}/CIK{issuer['cik']}.json")
+    if payload.get("cik") is not None and str(payload["cik"]).lstrip("0")!=issuer["cik"].lstrip("0"):
+        raise RuntimeError("SEC CIK mismatch")
     selected, series = {}, {}
     for label, names in CONCEPTS.items():
         concept, rows, latest = select_metric(payload, names, instant=label in INSTANT_LABELS)
@@ -214,6 +306,7 @@ def build_issuer(ticker, issuer, now):
       "name": issuer["name"], "ticker": ticker, "isin": issuer["isin"], "cik": issuer["cik"],
       "reportCurrency": "USD", "investorRelations": issuer["ir"], "status": status,
       "metrics": current, "priorMetrics": prior,
+      "rollingCashFlow": rolling_cashflow(payload, issuer, end, current, now_day) if status=="metrics-complete" else {"status":"unavailable","reason":"Annual base incomplete"},
       "derived": derived(current, prior, end, previous_end) if status == "metrics-complete" else {},
       "periodQuality": quality,
       "valuationInputs": {
@@ -251,7 +344,9 @@ def main():
             else:
                 items[ticker] = {"name": issuer["name"], "ticker": ticker, "isin": issuer["isin"], "cik": issuer["cik"], "status": "source-unavailable", "metrics": {}, "priorMetrics": {}, "derived": {}, "latestFiling": None, "priorFiling": None, "checkedAt": now, "source": "SEC EDGAR Company Facts · XBRL", "errors": [str(exc)[:180]], "investorRelations": issuer["ir"], "reportCurrency": "USD"}
     snapshot = {"schemaVersion": 1, "generatedAt": now, "source": "SEC EDGAR Company Facts · XBRL", "scope": "US/SEC issuer universe; annual XBRL facts only, no estimated valuation", "items": items}
-    OUTPUT.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    tmp=OUTPUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    tmp.replace(OUTPUT)
 
 if __name__ == "__main__":
     main()

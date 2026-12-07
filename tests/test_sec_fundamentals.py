@@ -224,5 +224,27 @@ class SecValuationInputsTests(unittest.TestCase):
         self.assertEqual(item["derived"]["freeCashFlow"]["value"],150)
         self.assertEqual(item["derived"]["freeCashFlow"]["periodEnd"],end)
 
+
+    def test_rolling_ttm_uses_one_accession_and_equal_ytd_periods(self):
+        import datetime as dt
+        issuer=mod.ISSUERS["ETN"]; acc="0001551182-26-000040"
+        def q(start,end,val,accession=acc):
+            return {"form":"10-Q","fp":"Q3","start":start,"end":end,"val":val,"filed":"2026-11-03","accn":accession}
+        ocf=[q("2026-01-01","2026-09-30",2943),q("2025-01-01","2025-09-30",2507),q("2026-07-01","2026-09-30",888)]
+        capex=[q("2026-01-01","2026-09-30",721),q("2025-01-01","2025-09-30",527)]
+        payload={"cik":1551182,"facts":{"us-gaap":{"NetCashProvidedByUsedInOperatingActivities":{"units":{"USD":ocf}},"PaymentsToAcquirePropertyPlantAndEquipment":{"units":{"USD":capex}}}}}
+        annual={k:{"periodEnd":"2025-12-31","unit":"USD","filed":"2026-02-20","value":v} for k,v in (("operatingCashFlow",3800),("capitalExpenditure",900))}
+        result=mod.rolling_cashflow(payload,issuer,"2025-12-31",annual,dt.date(2026,12,7))
+        self.assertEqual(result["status"],"reported-ttm")
+        self.assertEqual(result["freeCashFlow"],3142)
+        self.assertFalse(result["normalized"])
+        self.assertFalse(result["tradeApproved"])
+        capex[1]["accn"]="0001551182-26-000041"
+        self.assertEqual(mod.rolling_cashflow(payload,issuer,"2025-12-31",annual,dt.date(2026,12,7))["status"],"unavailable")
+        capex[1]["accn"]=acc
+        self.assertEqual(mod.rolling_cashflow(payload,issuer,"2025-12-31",annual,dt.date(2026,10,1))["status"],"unavailable")
+        payload["cik"]=123
+        self.assertEqual(mod.rolling_cashflow(payload,issuer,"2025-12-31",annual,dt.date(2026,12,7))["status"],"unavailable")
+
 if __name__=="__main__":
     unittest.main()

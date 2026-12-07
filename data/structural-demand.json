@@ -53,6 +53,25 @@
       "growthBasis": "organisch",
       "backlogDefinition": "Remaining performance obligations (RPO)",
       "risk": "RPO, Gas-Reservierungen und geplante Übernahmen unterscheiden; kein garantierter Umsatz oder Cashflow."
+    },
+    "CH0012221716": {
+      "name": "ABB",
+      "isin": "CH0012221716",
+      "theme": "grid",
+      "periodEnd": "2026-09-30",
+      "period": "Q3 2026",
+      "publishedAt": "2026-10-20",
+      "reviewedAt": "2026-12-07",
+      "source": "https://library.e.abb.com/public/8954633d5ea54a4fb35da2ddbd1834f7/ABB-Q3-2026-press-release-English.pdf",
+      "currency": "USD",
+      "orders": 12055000000,
+      "revenue": 9701000000,
+      "backlog": 32256000000,
+      "reportedBookToBill": 1.24,
+      "orderGrowth": 40,
+      "growthBasis": "vergleichbar",
+      "backlogDefinition": "berichteter Konzernauftragsbestand",
+      "risk": "Kapazitätsausbau und Projektumsetzung, Währungs- und Portfolioeffekte; Konzernaufträge nicht ausschließlich Netztechnik."
     }
   }
 }

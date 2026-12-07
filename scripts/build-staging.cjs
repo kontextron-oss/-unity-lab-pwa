@@ -16,11 +16,11 @@ const obj=vm.runInNewContext(worker+';({CACHE,ASSETS})',{
  self:{addEventListener(){}},
  URL,location:{origin:'https://staging.invalid'}
 },{timeout:3000});
-if(obj.CACHE!=='unity-lab-v0.27.0-rc2-event-20261207'||
-   !index.includes('Unity Lab 0.27.0 RC2')||
+if(obj.CACHE!=='unity-lab-v0.28.0-rc1-structural-20261207'||
+   !index.includes('Unity Lab 0.28.0 RC1')||
    !index.includes('valuation-scenarios.js?v=0.17.0-rc1')||
    manifest.short_name!=='UNITY RC1')
- throw Error('Not the source-verified UNITY 0.27.0 RC2 candidate');
+ throw Error('Not the source-verified UNITY 0.28.0 RC1 candidate');
 const assets=new Set(['index.html','sw.js','manifest.webmanifest','icon.svg']);
 function assetPath(url) {
  if(typeof url!=='string'||!/^\.\//.test(url)||url.includes('\\'))throw Error('Invalid asset URL '+url);
@@ -84,7 +84,7 @@ for(const relative of hoerblickAssets){
 }
 fs.writeFileSync(path.join(output,'robots.txt'),'User-agent: *\nDisallow: /\n');
 fs.writeFileSync(path.join(output,'BUILD-INFO.txt'),
- 'UNITY 0.27.0 RC2 · separate-origin test only\n'+
+ 'UNITY 0.28.0 RC1 · separate-origin test only\n'+
  'No real orders. No private data included. Not a production release.\n');
 const included=new Set(fs.readdirSync(output));
 if(included.has('.git')||included.has('worker')||included.has('tests')||

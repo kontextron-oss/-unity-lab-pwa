@@ -31,3 +31,39 @@ assert.equal(run('unityPortfolioPerformance(port).available'),true);
 assert.match(fs.readFileSync('index.html','utf8'),/professional-intelligence\.js/);
 assert.match(fs.readFileSync('sw.js','utf8'),/data\/fx-history\.json/);
 console.log('Verified fact enrichment without approval, bounded FCF screen, cash-flow neutralized EUR performance and missing data gates passed.');
+
+ctx.s2={id:'a',isin:'A',currency:'USD'};
+ctx.report2={...report,isin:'A',metrics:{epsDiluted:{unit:'USD/shares'}},priorMetrics:{epsDiluted:{unit:'USD/shares'}}};
+ctx.f2={...financial,period:'2025-12-31',reportCurrency:'USD',sourceUrl:'https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json',priceRef:{price:10,date:'2026-12-04'},core:{...financial.core,operatingCashFlow:25},valuation:{...financial.valuation,capitalExpenditure:5}};
+const model=(level)=>run('unityEvidenceValuation(s2,{report:report2,financial:f2,now,security:'+level+',guidance:null,debt:null})');
+let v70=model(70),v100=model(100);
+assert.equal(v70.status,'research-only');
+assert.equal(v70.tradeApproved,false);
+assert.ok(v70.modelCeiling>v100.modelCeiling);
+assert.equal(v70.cashflowBasis,20);
+assert.equal(v70.debt,null);
+assert.ok(v70.combined.bear<=v70.combined.base&&v70.combined.base<=v70.combined.bull);
+const qrow=(start,end,value,concept,unit='USD')=>({start,end,value,concept:'us-gaap:'+concept,unit,filed:'2026-11-03',accession:'0000000001-26-000040'});
+const oc='NetCashProvidedByUsedInOperatingActivities',cp='PaymentsToAcquirePropertyPlantAndEquipment';
+ctx.report2.rollingCashFlow={status:'reported-ttm',isin:'A',currency:'USD',annualEnd:'2025-12-31',sourceUrl:ctx.f2.sourceUrl,
+ periodEnd:'2026-09-30',filedAt:'2026-11-03',accession:'0000000001-26-000040',audited:false,normalized:false,tradeApproved:false,debtCoverage:'components-only',
+ annualBase:{operatingCashFlow:25,capitalExpenditure:5},
+ currentYTD:{operatingCashFlow:qrow('2026-01-01','2026-09-30',12,oc),capitalExpenditure:qrow('2026-01-01','2026-09-30',4,cp)},
+ priorYTD:{operatingCashFlow:qrow('2025-01-01','2025-09-30',20,oc),capitalExpenditure:qrow('2025-01-01','2025-09-30',3,cp)},
+ operatingCashFlow:17,capitalExpenditure:6,freeCashFlow:11,balanceSheet:{sharesOutstanding:qrow(null,'2026-09-30',12,'CommonStockSharesOutstanding','shares')}};
+let rolling=model(80);
+assert.equal(rolling.rolling.fcf,11);
+assert.equal(rolling.cashflowBasis,11);
+assert.equal(rolling.sharesBasis,12);
+assert.ok(rolling.modelCeiling<model(70).modelCeiling);
+ctx.report2.rollingCashFlow.freeCashFlow=99;
+assert.equal(model(80).rolling,null,'Reject conflicting published derived FCF');
+ctx.report2.rollingCashFlow.freeCashFlow=11;
+ctx.report2.rollingCashFlow.currentYTD.operatingCashFlow.accession='wrong';
+assert.equal(model(80).rolling,null,'No mixing SEC accessions');
+ctx.report2.rollingCashFlow.currentYTD.operatingCashFlow.accession='0000000001-26-000040';
+ctx.report2.rollingCashFlow.currentYTD.operatingCashFlow.value=0;
+ctx.report2.rollingCashFlow.operatingCashFlow=5;
+ctx.report2.rollingCashFlow.freeCashFlow=-1;
+assert.equal(model(80).status,'unavailable','Negative recent TTM must not be averaged away');
+console.log('Evidence valuation: source-locked rolling bridge, two methods, monotonic slider limits, current negative cashflow guard and no execution approval passed.');

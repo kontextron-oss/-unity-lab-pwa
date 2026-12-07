@@ -38,7 +38,7 @@ const cached={
  async addAll(){},
 };
 const fakeCaches={
- async open(name){assert.equal(name,'unity-lab-v0.27.0-rc2-event-20261207');return cached},
+ async open(name){assert.equal(name,'unity-lab-v0.27.1-rc1-review-20261207');return cached},
  async match(req){return matching(oldCache,req)||matching(currentCache,req)}
 };
 const fakeFetch=async(request,opts)=>{

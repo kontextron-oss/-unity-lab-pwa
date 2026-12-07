@@ -96,6 +96,42 @@ function unityHistoricalActual(stock,records,item=unityHistoricalItem(stock),now
  }
  return {recorded:rows.length,outcomes};
 }
+// Compare the actual frozen strict decision with a simple technical rule using
+// only closes before the observation day. Neither side is an assumed fill.
+function unityHistoricalFiveDayComparison(stock,records,item=unityHistoricalItem(stock),now=Date.now()){
+ const points=unityHistoricalSeries(item,stock,now),rows=unityHistoricalRecords(stock,records,now),samples=[];
+ for(const row of rows){
+  const d=row.decision;
+  const buy=d.action==='BUY'&&['fundamentally-approved','value-led-entry'].includes(d.reasonCode)&&Number(d.positionQty||0)===0;
+  const wait=d.action==='HOLD'&&d.reasonCode==='no-entry'&&Number(d.positionQty||0)===0;
+  if(!buy&&!wait)continue;
+  const win=unityHistoricalWindow(row,points,item),end=win?.following?.[5];
+  if(!win||!end)continue;
+  const before=points.filter(p=>p.date<row.day);
+  if(before.length<201||Date.parse(row.day)-Date.parse(before.at(-1).date)>10*86400000)continue;
+  const last=before.at(-1).close,sma=before.slice(-200).reduce((sum,p)=>sum+p.close,0)/200;
+  let up=0,down=0;for(let i=before.length-14;i<before.length;i++){
+   const delta=before[i].close-before[i-1].close;up+=Math.max(delta,0);down+=Math.max(-delta,0);
+  }
+  const rsi=down?100-100/(1+up/down):up?100:50;
+  const technical=last>=sma&&rsi>=35&&rsi<=70;
+  samples.push({day:row.day,entry:win.entry.date,end:end.date,actual:buy?'buy':'wait',technical:technical?'buy':'wait',change:(end.close/win.entry.close-1)*100});
+ }
+ const stats=type=>{
+  const selected=samples.filter(x=>x[type]==='buy');
+  return {count:selected.length,positive:selected.filter(x=>x.change>0).length,negative:selected.filter(x=>x.change<0).length,
+   average:selected.length?selected.reduce((sum,x)=>sum+x.change,0)/selected.length:null};
+ };
+ return {samples,actual:stats('actual'),technical:stats('technical')};
+}
+function unityHistoricalFiveDayPanel(stock,records){
+ const x=unityHistoricalFiveDayComparison(stock,records);
+ const describe=s=>s.count?s.count+' Signale · '+s.positive+' gestiegen / '+s.negative+' gefallen · Ø '+unityHistPct(s.average):'Noch keine auswertbaren Signale';
+ return '<details class="unity-secondary-check"><summary>5-Tage-Vergleich · UNITY und einfache Kursregel</summary>'+
+  '<p class="tiny muted">'+x.samples.length+' vergleichbare archivierte Entscheidungstage. Nur tatsächlich gespeicherte strenge Kauf- oder Abwarteentscheidungen; keine nachträglich erfundenen Analysen.</p>'+
+  '<p class="tiny"><b>UNITY-Testkaufsignale:</b> '+describe(x.actual)+'</p><p class="tiny"><b>Einfache Kursregel:</b> '+describe(x.technical)+'</p>'+
+  '<p class="tiny muted">Die Kursregel nutzt ausschließlich Kurse vor dem Entscheidungstag: Kurs über 200-Tage-Durchschnitt und RSI 35–70. Für beide: nächster verfügbarer Schlusskurs bis fünf weitere Kurstage später. Gruppen können unterschiedliche Tage enthalten; das ist keine Depotrendite und kein Beweis für einen Vorteil. Ohne Kosten, Dividenden und Währungsänderungen; Kursreihen können Lücken enthalten. Keine automatische Änderung der Strategie.</p></details>';
+}
 function unityHistoricalValidReplay(x){
  return x?.version===UNITY_HIST_VERSION&&x.comparable===true&&x.notionalEur===1000&&UNITY_HIST_LEVELS.includes(x.chosen)&&
  Array.isArray(x.variants)&&x.variants.length===7&&UNITY_HIST_LEVELS.every((n,i)=>{
@@ -174,7 +210,7 @@ function unityHistoricalStockPanel(stock){
   '<p class="tiny muted">Tatsächlich protokollierte Entscheidungen. Folgekurs ab nächstem beobachteten Handelstag; Kursänderung, kein realisierter Gewinn.</p>'+
   counts.map(x=>'<p class="tiny"><b>'+labels[x.type]+':</b> '+x.n+' · Ø '+unityHistPct(x.mean)+'</p>').join('')+
   '<p class="tiny muted">Weitere Horizonte: 5 / 20 / 60 / 250 Handelstage. Fehlende oder nachträglich veränderte Kursbasis wird nicht geschätzt. Verkäufe und Warten: steigender Folgekurs ist nicht automatisch ein Fehler.</p>'+
-  review.outcomes.slice(-5).reverse().map(x=>'<p class="tiny">'+x.date+' · '+labels[x.type]+' · '+(x.status==='missing'?'Kursbasis fehlt':x.results.map(r=>r.sessions+': '+(r.state==='completed'?unityHistPct(r.change):'offen')).join(' · '))+'</p>').join('')+'</details>'+unityHistoricalTimingPanel(stock);
+  review.outcomes.slice(-5).reverse().map(x=>'<p class="tiny">'+x.date+' · '+labels[x.type]+' · '+(x.status==='missing'?'Kursbasis fehlt':x.results.map(r=>r.sessions+': '+(r.state==='completed'?unityHistPct(r.change):'offen')).join(' · '))+'</p>').join('')+'</details>'+unityHistoricalFiveDayPanel(stock,cache.analyses)+unityHistoricalTimingPanel(stock);
 }
 function unityHistoricalOverview(list){
  if(typeof cache==='undefined'||!Array.isArray(cache.analyses))return '';

@@ -159,15 +159,15 @@ function unityPullbackAlert(s){
   const f=typeof cache!=='undefined'?(cache.fundamentals||[]).find(v=>v.id===s.id):null;
   let issuerEvent=null;
   try{issuerEvent=typeof unityIssuerDecisionEvidence==='function'?unityIssuerDecisionEvidence(s):null}catch(_){}
-  const earningsDate=f?.earningsDate||(issuerEvent?.earnings?.confirmed?issuerEvent.earnings.date:'');
+  const earningsDate=issuerEvent?.earnings?.date||f?.earningsDate||'';
   const event=Date.parse(earningsDate||'');
-  const near=(!!f?.earningsConfirmed||issuerEvent?.earnings?.confirmed===true)&&Number.isFinite(event)&&
+  const near=(!!f?.earningsConfirmed||issuerEvent?.earnings?.confirmed===true||issuerEvent?.earnings?.tentative===true||issuerEvent?.earnings?.lastKnown===true)&&Number.isFinite(event)&&
     event>=Date.now()-86400000&&event<Date.now()+7*86400000;
   const stop=Number(f?.stop),target=Number(f?.target);
   const rr=stop>0&&stop<close&&target>close?(target-close)/(close-stop):NaN;
   if(kind==='reached'&&(near||(Number.isFinite(rr)&&rr<2))){
     kind='blocked';label='Zone erreicht · Risiko prüfen';
-    detail=near?'Bestätigter Earnings-Termin innerhalb sieben Tagen. Technische Zone erreicht, aber Ereignisrisiko geht vor.':
+    detail=near?'Anstehender Earnings-Termin innerhalb sieben Tagen. Technische Zone erreicht, aber Ereignisrisiko geht vor.':
       'Chance-Risiko-Verhältnis unter 2:1. Technische Zone erreicht, aber die UNITY-Hard-Rule verhindert eine positive Einstiegsaussage.';
   }
   return {kind,label,detail,close,low,high,date:x.date,currency:s.currency};
@@ -675,10 +675,10 @@ function unityHomeSignal(s){
   // imminent earnings or guidance risk.
   let issuerEvent=null;
   try{issuerEvent=typeof unityIssuerDecisionEvidence==='function'?unityIssuerDecisionEvidence(s):null}catch(_){}
-  const earningsDate=issuerEvent?.earnings?.confirmed?issuerEvent.earnings.date:'';
+  const earningsDate=issuerEvent?.earnings?.date||'';
   const eventTime=Date.parse(earningsDate);
   if(Number.isFinite(eventTime)&&eventTime>=Date.now()-86400000&&eventTime<Date.now()+7*86400000)
-    return {kind:'wait',label:'Earnings abwarten',icon:'!',detail:'Offiziell bestätigter Ergebnis-Termin am '+String(earningsDate).slice(0,10)+'. Neue Testkäufe bleiben bis danach gesperrt.',rank:0};
+    return {kind:'wait',label:'Earnings abwarten',icon:'!',detail:'Anstehender oder vorläufig bekannter Ergebnis-Termin am '+String(earningsDate).slice(0,10)+'. Neue Testkäufe bleiben bis danach gesperrt.',rank:0};
   if(!x||!m){
     if(state.kind==='loading')return {kind:'technical',label:'Kursreihe wird geladen',icon:'…',detail:'Sechs Jahre Tageskurse werden abgerufen und danach technisch ausgewertet.',rank:2};
     if(state.kind==='failed')return {kind:'warning',label:'Kursquelle nicht erreichbar',icon:'!',detail:state.detail||'Die externe Quelle hat keine Daten geliefert.',rank:3};
@@ -1113,6 +1113,8 @@ function unityHomeRefreshVisibleIfDue(){
   if(typeof unityLoadFx==='function')void unityLoadFx();
   if(typeof unityLoadPublicIntelligence==='function')void unityLoadPublicIntelligence();
   if(typeof unityLoadPerformanceFx==='function')void unityLoadPerformanceFx();
+  if(typeof unityLoadIssuerCalendar==='function')void unityLoadIssuerCalendar();
+  if(typeof unityRefreshCorporateEvidence==='function')void unityRefreshCorporateEvidence();
 }
 document.addEventListener('visibilitychange',unityHomeRefreshVisibleIfDue);
 if(typeof window!=='undefined'){
@@ -1182,9 +1184,11 @@ async function unityPullRefresh(){
       typeof unityLoadIntraday==='function'?unityLoadIntraday():Promise.resolve(),
       typeof unityLoadFx==='function'?unityLoadFx():Promise.resolve(),
       typeof unityLoadPublicIntelligence==='function'?unityLoadPublicIntelligence():Promise.resolve(),
+      typeof unityLoadIssuerCalendar==='function'?unityLoadIssuerCalendar(true):Promise.resolve(),
+      typeof unityRefreshCorporateEvidence==='function'?unityRefreshCorporateEvidence(true):Promise.resolve(),
       typeof unityRefreshDynamicHistories==='function'?unityRefreshDynamicHistories(typeof unityResearchRefreshTargets==='function'?unityResearchRefreshTargets('background'):stocks()):Promise.resolve()
     ]);
-    unityHomeLastCheck=Date.now();unityPullStatus('Kursdaten geprüft');
+    unityHomeLastCheck=Date.now();unityPullStatus('Datenabrufe beendet · Quellenstand prüfen');
   }finally{
     unityPullRefreshing=false;setTimeout(()=>unityPullStatus('',false),1800);
   }

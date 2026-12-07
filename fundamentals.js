@@ -10,8 +10,8 @@ async function unityLoadFundPilot(){
  try{
   const load=async url=>{const response=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(data.schemaVersion!==1||!data.items||typeof data.items!=='object')throw Error('Unbekanntes Berichtsformat');return data};
   const [europe,sec]=await Promise.allSettled([load(unityFundPilotUrl),load(unitySecFundamentalsUrl)]);
-  unityFundPilot=europe.status==='fulfilled'?europe.value:null;
-  unitySecFundamentals=sec.status==='fulfilled'?sec.value:null;
+  if(europe.status==='fulfilled')unityFundPilot=europe.value;
+  if(sec.status==='fulfilled')unitySecFundamentals=sec.value;
   unityFundPilotError=[europe,sec].filter(x=>x.status==='rejected').map(x=>String(x.reason?.message||x.reason)).join(' · ');
  }catch(e){unityFundPilotError=String(e.message||e)}
  finally{unityFundPilotLoading=false;if(typeof render==='function'&&typeof db!=='undefined'&&db)render()}

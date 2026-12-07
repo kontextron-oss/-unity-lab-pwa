@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-06T22:45:00Z",
+  "generatedAt": "2026-12-07",
   "sourceType": "manually-verified-official-issuer-guidance",
-  "scope": "Public 2026 outlook from original issuer releases. NOT independent forecasts or 5-year discount-rate assumptions.",
+  "scope": "Source-reviewed public issuer outlook; dated metric and accounting basis. Not independent forecasts or long-term valuation assumptions.",
   "items": {
     "CH0012221716": {
       "isin": "CH0012221716",
@@ -115,6 +115,87 @@
         }
       ],
       "notes": "Unternehmensprognose, keine unabhängig verifizierte Renditeannahme und keine automatische Kaufentscheidung."
+    },
+    "DE0006231004": {
+      "isin": "DE0006231004",
+      "name": "Infineon",
+      "ticker": "IFX",
+      "fiscalYear": 2027,
+      "publishedAt": "2026-11-10",
+      "reviewedAt": "2026-12-07",
+      "sourceUrl": "https://www.infineon.com/press-release/2026/infpr202611-025",
+      "sourceHost": "www.infineon.com",
+      "guidance": [
+        {
+          "metric": "revenue",
+          "horizon": "FY2027",
+          "unit": "EUR",
+          "mid": 20000000000,
+          "label": "Umsatz etwa 20 Mrd. EUR"
+        },
+        {
+          "metric": "freeCashFlow",
+          "horizon": "FY2027",
+          "unit": "EUR",
+          "mid": 1800000000,
+          "label": "Unternehmensdefinierter Free Cashflow ca. 1,8 Mrd. EUR",
+          "companyDefined": true
+        },
+        {
+          "metric": "adjustedFCF",
+          "horizon": "FY2027",
+          "unit": "EUR",
+          "mid": 2200000000,
+          "nonGAAP": true,
+          "label": "Bereinigter FCF ca. 2,2 Mrd. EUR"
+        }
+      ],
+      "notes": "Annahme EUR/USD 1,15; ungeprüfte Übertragung auf OCF minus Capex oder 5-Jahres-Prognose unzulässig."
+    },
+    "DE000ENER6Y0": {
+      "isin": "DE000ENER6Y0",
+      "name": "Siemens Energy",
+      "ticker": "ENR",
+      "fiscalYear": 2027,
+      "publishedAt": "2026-11-11",
+      "reviewedAt": "2026-12-07",
+      "sourceUrl": "https://www.siemens-energy.com/us/en/home/press-releases/earnings-release-q4-fy-2026--siemens-energy-reports-a-record-yea.html",
+      "sourceHost": "www.siemens-energy.com",
+      "guidance": [
+        {
+          "metric": "comparableRevenueGrowth",
+          "horizon": "FY2027",
+          "unit": "percent",
+          "lower": 14,
+          "upper": 16,
+          "label": "Vergleichbares Umsatzwachstum"
+        },
+        {
+          "metric": "profitMarginBeforeSpecialItems",
+          "horizon": "FY2027",
+          "unit": "percent",
+          "lower": 14,
+          "upper": 16,
+          "nonGAAP": true,
+          "label": "Ergebnismarge vor Sondereffekten"
+        },
+        {
+          "metric": "netIncome",
+          "horizon": "FY2027",
+          "unit": "EUR",
+          "mid": 5000000000,
+          "label": "Erwarteter Jahresüberschuss ca. 5 Mrd. EUR"
+        },
+        {
+          "metric": "freeCashFlowPreTax",
+          "horizon": "FY2027",
+          "unit": "EUR",
+          "mid": 10000000000,
+          "nonGAAP": true,
+          "label": "Free Cashflow vor Steuern ca. 10 Mrd. EUR"
+        }
+      ],
+      "notes": "FCF vor Steuern ist nicht ausschüttbarer Cashflow; keine automatische langfristige Prognose."
     }
   }
 }

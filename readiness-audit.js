@@ -64,10 +64,11 @@ function unityReadinessEvidence(s){
     filing?.period||report?.latestFiling?.periodEnd||report?.checkedAt||'',
     reportStatus==='source-unavailable'?'failed':'missing');
   const cal=typeof unityIssuerCalendarItem==='function'?unityIssuerCalendarItem(s):null;
-  const calFresh=typeof unityIssuerCalendarFresh==='function'&&unityIssuerCalendarFresh();
+  const calFresh=typeof unityIssuerCalendarFresh==='function'&&unityIssuerCalendarFresh(cal);
   const manual=typeof unityDecisionFundamentals==='function'?unityDecisionFundamentals(s):typeof cache!=='undefined'?(cache.fundamentals||[]).find(row=>row.id===s.id)||{}:{};
-  const issuerDate=calFresh&&cal?.status==='confirmed-future-earnings'?String(cal.nextEarnings||''):'';
-  const manualDate=manual.earningsConfirmed===true?String(manual.earningsDate||''):'';
+  const event=typeof unityIssuerCalendarEvent==='function'?unityIssuerCalendarEvent(s):null;
+  const issuerDate=event?event.confirmed?event.date:'':calFresh&&cal?.status==='confirmed-future-earnings'?String(cal.nextEarnings||''):'';
+  const manualDate=manual.earningsConfirmed===true&&!event?.tentative&&!event?.lastKnown?String(manual.earningsDate||''):'';
   const earningsDate=issuerDate||manualDate;
   const earningsValid=/^\d{4}-\d{2}-\d{2}$/.test(earningsDate)&&
     Number.isFinite(Date.parse(earningsDate))&&Date.parse(earningsDate)>=Date.now()-86400000;
@@ -77,8 +78,9 @@ function unityReadinessEvidence(s){
   set('earnings',earningsValid,'Nächster Termin: '+(earningsValid?earningsDate:'nicht zuverlässig bestätigt')+
     (manualDate&&!issuerConfirmed?' (manuell hinterlegt)':''),
     earningsSource,cal?.checkedAt||'',cal&&!calFresh?'stale':'missing');
-  if(earningsValid&&Date.parse(earningsDate)<Date.now()+7*86400000)
-    adverse.push('Bestätigtes Ergebnisereignis in weniger als sieben Tagen');
+  const riskDate=event?.date||earningsDate;
+  if(riskDate&&Date.parse(riskDate)>=Date.now()-86400000&&Date.parse(riskDate)<Date.now()+7*86400000)
+    adverse.push('Ergebnisereignis in weniger als sieben Tagen (bestätigt oder vorläufig bekannt)');
   const required=['eps','bookValue','fairValue','roe','debtEquity','epsGrowth','fcfYield',
     'stop','target','flowScore','alternativesScore'];
   const hasNum=k=>manual[k]!==undefined&&manual[k]!==null&&manual[k]!==''&&

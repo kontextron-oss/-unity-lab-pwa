@@ -20,13 +20,23 @@ async function unityLoadValuationEvidence(){
   load('./data/normalization-evidence.json'),
   load('./data/financing-stress-evidence.json')
  ]);
- unityIssuerGuidance=guide.status==='fulfilled'?guide.value:null;
- unityValuationAssumptions=assumptions.status==='fulfilled'?assumptions.value:null;
- unityQuarterDebtPilot=debtQuarter.status==='fulfilled'?debtQuarter.value:null;
- unityNormalizationPilot=normalization.status==='fulfilled'?normalization.value:null;
- unityFinancingStressPilot=financing.status==='fulfilled'?financing.value:null;
+ if(guide.status==='fulfilled')unityIssuerGuidance=guide.value;
+ if(assumptions.status==='fulfilled')unityValuationAssumptions=assumptions.value;
+ if(debtQuarter.status==='fulfilled')unityQuarterDebtPilot=debtQuarter.value;
+ if(normalization.status==='fulfilled')unityNormalizationPilot=normalization.value;
+ if(financing.status==='fulfilled')unityFinancingStressPilot=financing.value;
  unityGuidanceFetchError=[guide,assumptions,debtQuarter,normalization,financing].filter(x=>x.status==='rejected').map(x=>String(x.reason)).join(' · ');
  if(typeof render==='function'&&typeof db!=='undefined'&&db)render();
+}
+let unityCorporateEvidenceBusy=false,unityCorporateEvidenceLast=0;
+async function unityRefreshCorporateEvidence(force=false){
+ if(unityCorporateEvidenceBusy||(!force&&Date.now()-unityCorporateEvidenceLast<3600000))return;
+ unityCorporateEvidenceBusy=true;
+ try{
+  await Promise.allSettled([typeof unityLoadFundPilot==='function'?unityLoadFundPilot():Promise.resolve(),unityLoadValuationEvidence()]);
+  unityCorporateEvidenceLast=Date.now();
+  if(typeof unityAutoAnalysisSchedule==='function')unityAutoAnalysisSchedule('corporate-evidence');
+ }finally{unityCorporateEvidenceBusy=false;}
 }
 function unityValuationDateAge(date,now=Date.now()){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(date||'')))return null;

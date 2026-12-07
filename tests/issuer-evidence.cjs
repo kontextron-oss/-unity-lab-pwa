@@ -7,7 +7,7 @@ const next=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
 const ctx={Date,Number,String,Array,JSON,esc:x=>String(x),render:()=>{},
  unityFundPilotItem:()=>({latestFiling:{periodEnd:end,reportUrl:'https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json'},
   metrics:{revenue:{value:1},netIncome:{value:1},assets:{value:1},equity:{value:1},operatingCashFlow:{value:1}}}),
- fetch:async()=>({ok:true,json:async()=>({generatedAt:new Date().toISOString(),items:{ABCD:{status:'confirmed-future-earnings',nextEarnings:next,sourceUrl:'https://investor.example.com/calendar',annualReportUrl:'https://investor.example.com/annual-report'}}})})};
+ fetch:async()=>({ok:true,json:async()=>({schemaVersion:1,generatedAt:new Date().toISOString(),items:{ABCD:{status:'confirmed-future-earnings',nextEarnings:next,sourceUrl:'https://investor.example.com/calendar',annualReportUrl:'https://investor.example.com/annual-report'}}})})};
 vm.createContext(ctx);vm.runInContext(source,ctx);
 (async()=>{
  await new Promise(resolve=>setTimeout(resolve,10));
@@ -25,6 +25,12 @@ vm.createContext(ctx);vm.runInContext(source,ctx);
  assert.equal(vm.runInContext('unityIssuerCalendarDecisionEvidence(stock).earnings.date',ctx),next);
  vm.runInContext("unityIssuerCalendar.items.ABCD.nextEarnings='2020-01-01'",ctx);
  assert.equal(vm.runInContext('unityIssuerCalendarDecisionEvidence(stock).earnings.confirmed',ctx),false);
+ vm.runInContext("unityIssuerCalendar.items.ABCD.isin=stock.isin;unityIssuerCalendar.items.ABCD.checkedAt=new Date().toISOString();unityIssuerCalendar.items.ABCD.status='tentative-future-earnings';unityIssuerCalendar.items.ABCD.nextEarnings="+JSON.stringify(next),ctx);
+ assert.equal(vm.runInContext('unityIssuerCalendarDecisionEvidence(stock).earnings.confirmed',ctx),false);
+ assert.equal(vm.runInContext('unityIssuerCalendarDecisionEvidence(stock).earnings.tentative',ctx),true);
+ assert.equal(vm.runInContext("unityIssuerCalendarItem({...stock,isin:'US9999999999'})",ctx),null);
+ vm.runInContext("unityIssuerCalendar.items.ABCD.checkedAt='2020-01-01'",ctx);
+ assert.equal(vm.runInContext('unityIssuerCalendarEvent(stock).lastKnown',ctx),true);
  const panel=vm.runInContext('unityIssuerEvidencePanel(stock)',ctx);
  assert.match(panel,/Entscheidungsbelege/);
  assert.match(panel,/Guidance/);

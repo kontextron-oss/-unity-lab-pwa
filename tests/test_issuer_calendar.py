@@ -35,5 +35,23 @@ class IssuerCalendarTests(unittest.TestCase):
         raw="December 1, 2026 UBS Industrials Conference " + ("x" * 300) + " Financial results"
         self.assertEqual(mod.next_event(raw,dt.date(2026,11,5),),"")
 
+    def test_abb_year_sections(self):
+        raw="<h2>2026</h2><h3>January 29</h3><p>Q4 and FY 2025 results</p><h2>2027</h2><h3>March 25</h3><p>Annual General Meeting</p><h3>January 28</h3><p>Q4 and FY 2026 results</p><h2>Explore previous events</h2>"
+        self.assertEqual(mod.merge_event(mod.event_candidates(raw,dt.date(2026,12,7),"abb"))["date"],"2027-01-28")
+    def test_schneider_reverse_row(self):
+        raw="<table><tr><td>Full-Year Results February 18, 2027</td><td>NA</td></tr><tr><td>Roadshow February 10, 2027</td></tr></table>"
+        self.assertEqual(mod.merge_event(mod.event_candidates(raw,dt.date(2026,12,7),"schneider"))["date"],"2027-02-18")
+    def test_energy_german_fy(self):
+        raw="<table><tr><td>10. Dezember 2026</td><td>Veröffentlichung Geschäftsbericht 2026</td></tr><tr><td>11. Februar 2027</td><td>Q1 FY2027</td></tr></table>"
+        self.assertEqual(mod.merge_event(mod.event_candidates(raw,dt.date(2026,12,7),"energy"))["date"],"2027-02-11")
+    def test_gev_and_preliminary(self):
+        raw="<h3>January 27 2027 7:30 am - 8:30 am EST</h3><p>4th Quarter 2026 Earnings Webcast</p>"
+        self.assertEqual(mod.merge_event(mod.event_candidates(raw,dt.date(2026,12,7),"gev"))["date"],"2027-01-27")
+        raw="<p>3 February 2027* Earnings Release for the First Quarter of the 2027 Fiscal Year</p>"
+        r=mod.merge_event(mod.event_candidates(raw,dt.date(2026,12,7),"infineon"))
+        self.assertTrue(r["tentative"])
+    def test_ignored_script_and_footer(self):
+        raw="<script>February 5, 2027 earnings</script><footer>February 4, 2027 financial results</footer>"
+        self.assertEqual(mod.next_event(raw,dt.date(2026,12,7)),"")
 if __name__=="__main__":
     unittest.main()

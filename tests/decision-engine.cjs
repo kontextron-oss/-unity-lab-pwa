@@ -126,6 +126,8 @@ const assertContract=x=>{
  adverse=[];
  issuer={earnings:{confirmed:true,date:soon},positionRisk:null};
  assert.equal(evaluate('technical').reasonCode,'event-veto','Near earnings blocks fresh entries');
+ issuer={earnings:{confirmed:false,tentative:true,date:soon},positionRisk:null};
+ assert.equal(evaluate('technical').reasonCode,'event-veto','Tentative date blocks new test entries near event');
  assert.equal(evaluate().action,'BLOCKED');
  issuer=null;
  // A negative entry today is NOT a sale of a held position.
@@ -172,7 +174,7 @@ const assertContract=x=>{
  assert.match(html,/decision-engine\.js\?v=0\.17\.1-risklearn-20261115/);
  assert.match(sw,/decision-engine\.js\?v=0\.17\.1-risklearn-20261115/);
  assert.match(html,/decision-review\.js\?v=0\.17\.2-gaps-20261115/);
- assert.match(sw,/unity-lab-v0\.24\.0-rc1-performance-20261207/);
+ assert.match(sw,/unity-lab-v0\.25\.0-rc1-issuer-20261207/);
  assert.match(home,/unityDecisionPanel\(s\)/);
  // RC2: exactly one shared control, above all analysis panels, not duplicated.
  sandbox.unityIsCryptoAsset=()=>false;

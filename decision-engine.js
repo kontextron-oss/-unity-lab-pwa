@@ -2,7 +2,7 @@
 /* UNITY 0.15.1 – unified, reproducible paper-decision engine.
  * This module is deliberately read-only during evaluation.
  * No quote is a live executable market order; no broker approval exists. */
-const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.24 RC1';
+const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.25 RC1';
 const UNITY_DECISION_REVIEW_CHECKPOINTS=Object.freeze([5,20,60]);
 const UNITY_DECISION_ACTIONS={BUY:'Kaufen',SELL:'Verkaufen',HOLD:'Halten / Abwarten',BLOCKED:'Blockiert'};
 const unityDecisionSafeNum=v=>v===null||v===undefined||v===''?NaN:Number(v);
@@ -70,7 +70,7 @@ function unityDecisionResolve(input){
       'Schutzschwelle muss aus aktuellen 200-Tage-Daten stammen');
   // Do not add a new position immediately before a binary issuer event.
   if(input?.nearEarnings===true){
-    const event='Bestätigte Ergebnisveröffentlichung innerhalb der nächsten sieben Tage';
+    const event='Anstehende oder vorläufig bekannte Ergebnisveröffentlichung innerhalb der nächsten sieben Tage';
     return {...decide('BLOCKED','event-veto',[event], '', 'Earnings abwarten und Daten erneut prüfen'),veto:unityDecisionCleanList([...hard,event])};
   }
   if(hard.length)return decide('BLOCKED','risk-veto',hard,
@@ -199,8 +199,9 @@ function unityDecisionForStock(s,mode='strict',securityOverride=null,shared=null
   const fundamentalExit=issuerRisk?.verified===true&&
     ['guidance-cut','thesis-broken','fundamental-deterioration'].includes(String(issuerRisk.kind||''));
   const earnManual=String(userFund?.earningsConfirmed===true?userFund.earningsDate||'':'');
-  const earnIssuer=String(issuerEvidence?.earnings?.confirmed?issuerEvidence.earnings.date||'':'');
-  const date=earnIssuer||earnManual;
+  const event=issuerEvidence?.earnings;
+  const earnIssuer=String(event&&(event.confirmed||event.tentative||event.lastKnown)?event.date||'':'');
+  const date=[earnIssuer,earnManual].filter(d=>Number.isFinite(Date.parse(d))&&Date.parse(d)>=Date.now()-86400000).sort()[0]||'';
   const now=Date.now(),t=Date.parse(date);
   const nearEarnings=Number.isFinite(t)&&t>=now-86400000&&t<now+7*86400000;
   const missing=chosen==='strict'?(readiness?.missing||[]).map(f=>f.label):[];
@@ -290,7 +291,7 @@ function unityDecisionPanel(s){
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   const previous=archived.slice(0,3);
   let h='<section class="panel unity-engine-panel" aria-label="Verbindliche UNITY-Entscheidung">'+
-    '<small>UNITY 0.24 RC1 · Hierarchisches Entscheidungssystem</small>'+
+    '<small>UNITY 0.25 RC1 · Hierarchisches Entscheidungssystem</small>'+
     '<h3>Entscheidung: <span class="unity-engine-action '+style(deep)+'">'+escf(label(deep))+'</span></h3>'+
     '<p class="tiny muted">Strenge Anlageprüfung · Datenstatus '+escf(deep.dataStatus)+' · Scoreband '+escf(deep.scoreBand)+
     ' · Konfidenz '+escf(deep.confidence)+'</p>'+renderReasons(deep)+

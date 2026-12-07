@@ -758,6 +758,7 @@ function unityHome(){
     '<p class="home-feed-note">'+(pilotCount?'Pilot: '+pilotCount+' zeitgestempelte 15-Minuten-Kursbalken · ':'')+'Automatische Tageskurse · <b>keine garantierten Echtzeitkurse</b> · Quellenstand '+esc(unityMarket?.generatedAt?new Date(unityMarket.generatedAt).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'noch nicht geladen')+' · '+esc(unityMarket?.generatedAt?Math.max(0,Math.floor((Date.now()-Date.parse(unityMarket.generatedAt))/60000))+' Min. alt':'–')+'</p><details class="home-status-fold"><summary>Kursdaten & Analysefortschritt anzeigen</summary>'+unityHomeAnalysisStatus(selected)+'</details>'+
     (capital?'<details class="home-capital-fold"><summary>'+(capital.configured?'Startkapital ändern':'Startkapital festlegen')+'</summary><form class="home-capital-entry" id="home-capital-form"><label for="home-capital-input">Fiktives Grundkapital in EUR<input id="home-capital-input" name="capital" type="number" min="0" step="0.01" inputmode="decimal" placeholder="z. B. 10.000" value="'+(capital.configured?String(Number(capital.opening).toFixed(2)):'')+'"></label><button type="submit">Speichern</button></form><small>Ändert nur das fiktive Startkapital, nicht deine bisherigen Käufe und Verkäufe.</small></details>':'')+'</section>';
   h+=unityAutoOrdersSummary();
+  if(typeof unityHistoricalOverview==='function')h+=unityHistoricalOverview(typeof stocks==='function'?stocks():selected);
   if(typeof unityReadinessOverview==='function')h+=unityReadinessOverview(typeof stocks==='function'?stocks():selected);
   if(typeof unityResearchLifecyclePanel==='function')h+=unityResearchLifecyclePanel();
   if(pos.length){
@@ -845,6 +846,7 @@ function unityHomeDetail(sid){
       ' · Schlusskurs '+number(pullback.close,2)+' '+esc(s.currency)+' ('+esc(pullback.date)+')</small></section>';
   }
   h+='<section class="home-research-detail home-research-'+research.kind+'"><strong>Recherche-Indikator: '+esc(research.label)+'</strong><p>'+esc(research.detail)+'</p><small>Technische Vorauswahl, keine Kauf- oder Verkaufsfreigabe.</small></section>';
+  if(typeof unityHistoricalStockPanel==='function')h+=unityHistoricalStockPanel(s);
   if(typeof unityDecisionReadinessPanel==='function')h+=unityDecisionReadinessPanel(s);
   if(typeof unityDecisionPanel==='function')h+='<details class="unity-secondary-check"><summary>Entscheidungsbelege und technische Testsimulation</summary>'+unityDecisionPanel(s)+'</details>';
   if(typeof unityReadinessDetail==='function')h+=unityReadinessDetail(s);
@@ -1137,10 +1139,12 @@ async function unityAutoAnalyseWatchlist(){
   try{
     for(const stock of stocks()){
       if(!stock?.id)continue;
-      const strict=unityDecisionForStock(stock,'strict');
-      const technical=unityDecisionForStock(stock,'technical');
-      await unityDecisionLedgerCapture(stock,'strict',strict);
-      await unityDecisionLedgerCapture(stock,'technical',technical);
+      try{
+        const strict=unityDecisionForStock(stock,'strict');
+        const technical=unityDecisionForStock(stock,'technical');
+        await unityDecisionLedgerCapture(stock,'strict',strict);
+        await unityDecisionLedgerCapture(stock,'technical',technical);
+      }catch(error){console.warn('UNITY automatic analysis for '+stock.id,error);}
     }
     // The existing paper engine still validates dated closes, budget and the
     // next-session rule; this can never create a real broker order.

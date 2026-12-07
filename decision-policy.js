@@ -3,7 +3,7 @@
    a substitute for verified issuer disclosures and current bid/ask prices.
    Three independent layers: technical test-simulation, fundamental
    investment review, and real-order approval (always unavailable). */
-const UNITY_POLICY_VERSION='UNITY Decision Policy 0.20 RC1';
+const UNITY_POLICY_VERSION='UNITY Decision Policy 0.21 RC1';
 function unityPolicyNum(x){return x===null||x===undefined||x===''?NaN:Number(x)}
 function unityPolicyClamp(n){return Math.max(0,Math.min(100,n))}
 function unityPolicyFmt(n,d=1){return Number.isFinite(n)?n.toFixed(d).replace('.',','):'–'}
@@ -82,17 +82,18 @@ function unityEntrySecurity(){
 function unityEntryMinDiscount(security){
   return security>=100?30:security>=95?25:security>=90?20:10+(security-70)*.5;
 }
-function unityDeepDecision(s,base=null,candidate=null){
+function unityDeepDecision(s,base=null,candidate=null,securityOverride=null,policyContext=null){
   const a=base||(typeof unityCalc==='function'?unityCalc(s):null);
   const c=candidate||(typeof unityCandidate==='function'?unityCandidate(s):null);
   const quote=typeof unityMarketForStock==='function'?unityMarketForStock(s):
     typeof unityMarketItem==='function'?unityMarketItem(s.isin):null;
-  const stat=unityDeepMarketStats(quote),filing=unityDeepFilingEvidence(s);
+  const stat=policyContext?.stat??unityDeepMarketStats(quote),filing=policyContext?.filing??unityDeepFilingEvidence(s);
   const date=String(quote?.date||''),age=typeof unityBusinessDaysSince==='function'?unityBusinessDaysSince(date):Infinity;
   const quality=quote&&typeof unityDataQuality==='function'?unityDataQuality(quote,s.isin||('@'+s.providerSymbol)):null;
   const usable=!!quote&&!quote.dynamicExperimental&&quote.currency===s.currency&&!!quality?.canCompare&&age<=2;
   const technical=usable&&!!stat&&!!a?.t&&a.t.n>=200;
-  const peer=usable?unityDeepPeerMedian(s,quote):{count:0,median:NaN};
+  const peer=policyContext?.peer??(usable?unityDeepPeerMedian(s,quote):{count:0,median:NaN});
+  if(policyContext){policyContext.stat=stat;policyContext.filing=filing;policyContext.peer=peer;}
   const rs=stat&&Number.isFinite(peer.median)?stat.ret63-peer.median:NaN;
   const problems=[],positives=[],missing=[];
   const add=(type,entry)=>({problems,positives,missing}[type]).push(entry);
@@ -151,7 +152,7 @@ function unityDeepDecision(s,base=null,candidate=null){
     !!a?.f?.guidanceChecked&&confirmedEarnings&&
     Number.isFinite(earningsDays)&&earningsDays>Date.now()+7*86400000&&
     !!a?.f?.dataSource?.trim()&&!!a?.f?.thesis?.trim()&&!!a?.f?.risks?.trim();
-  const security=unityEntrySecurity(),minValueDiscount=unityEntryMinDiscount(security);
+  const security=[70,75,80,85,90,95,100].includes(securityOverride)?securityOverride:unityEntrySecurity(),minValueDiscount=unityEntryMinDiscount(security);
   const investmentReady=eligible&&fundamentalReady&&Number(a?.margin)>=minValueDiscount;
   const fairValue=unityPolicyNum(a?.f?.fairValue);
   const valueDiscountPct=technical&&Number.isFinite(fairValue)&&fairValue>0?

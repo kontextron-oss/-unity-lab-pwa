@@ -1,0 +1,47 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const now=Date.parse('2026-12-01T23:59:59Z'),stock={id:'a',isin:'TEST',currency:'EUR'};
+const points=Array.from({length:300},(_,i)=>({date:new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),close:100+i*.2}));
+const item={isin:'TEST',currency:'EUR',exchange:'Xetra',points};
+const levels=[70,75,80,85,90,95,100];
+const ctx={Date,Math,Number,Array,Object,Map,Set,String,JSON,stock,item,now,
+ unityMarketForStock:()=>item,unityBenchmarkItem:()=>({currency:'EUR',points:points.map(p=>({date:p.date,close:100}))}),
+ unityDecisionForStock:(s,mode,security)=>({mode,security,positionQty:0,priceRef:{price:100,date:'2026-01-01',currency:'EUR',exchange:'Xetra'},action:security<=80?'BUY':'HOLD',reasonCode:security<=80?'fundamentally-approved':'no-entry',entryLimit:110,riskMultiplier:security<=80?.5:0,fundamentalReady:true,valueEvidenceReady:true,macroStatus:'covered-limited',testActionEligible:security<=80})};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('historical-intelligence.js','utf8'),ctx);
+const run=(s)=>vm.runInContext(s,ctx);
+ctx.actual=ctx.unityDecisionForStock(stock,'strict',80);
+const replay=run('unityHistoricalFreeze(stock,actual)');
+assert.equal(replay.variants.length,7);assert.equal(replay.chosen,80);assert.equal(replay.comparable,true);
+assert.equal(replay.variants[0].action,'BUY');assert.equal(replay.variants[6].action,'HOLD');
+const snapshot={...ctx.actual,observedAt:'2026-01-02T10:00:00Z',historicalReplay:replay};
+ctx.records=[{id:'one',kind:'unity-decision-ledger-v1',instrumentId:'a',mode:'strict',createdAt:'2026-01-02T10:00:00Z',decisionSnapshot:snapshot},
+ {id:'duplicate',kind:'unity-decision-ledger-v1',instrumentId:'a',mode:'strict',createdAt:'2026-01-02T11:00:00Z',decisionSnapshot:{...snapshot,observedAt:'2026-01-02T11:00:00Z'}}];
+let audit=run('unityHistoricalActual(stock,records,item,now)');
+assert.equal(audit.recorded,1);assert.equal(audit.outcomes[0].entry.date,'2026-01-03');
+assert.equal(audit.outcomes[0].results.length,4);assert.equal(audit.outcomes[0].results[3].state,'completed');
+const cohorts=run('unityHistoricalCohorts(stock,records,item,now)');
+assert.equal(cohorts.length,1);assert.equal(cohorts[0].variants[0].filled,true);
+assert.equal(cohorts[0].variants[6].ret,0);assert.ok(cohorts[0].variants[0].ret>0);
+ctx.cohorts=cohorts;let comp=run('unityHistoricalCompare(cohorts)');
+assert.equal(comp.blocks,1);assert.equal(comp.ready,false);assert.equal(comp.autoChanged,false);
+ctx.records=[{...ctx.records[0],decisionSnapshot:{...snapshot,historicalReplay:undefined}}];
+assert.equal(run('unityHistoricalCohorts(stock,records,item,now)').length,0,'Legacy snapshots never reconstructed from present-day fundamentals');
+assert.equal(run('unityHistoricalActual(stock,records,item,now)').outcomes.length,1);
+ctx.records=[{...ctx.records[0],decisionSnapshot:{...snapshot,priceRef:{...snapshot.priceRef,price:200}}}];
+assert.equal(run('unityHistoricalActual(stock,records,item,now)').outcomes[0].status,'missing','Reject changed split/price basis');
+ctx.records=[{...ctx.records[0],decisionSnapshot:{...snapshot,observedAt:'2027-01-02T00:00:00Z'}}];
+assert.equal(run('unityHistoricalActual(stock,records,item,now)').recorded,0,'No future observations');
+ctx.win={entry:{date:'2026-01-03',close:120},following:points};
+ctx.replay=replay;ctx.variant=replay.variants[0];
+assert.equal(run('unityHistoricalModel(variant,replay,win,20)').filled,false,'No retrospective limit fill');
+ctx.actual={...ctx.actual,macroStatus:'uncovered'};
+const limited=run('unityHistoricalFreeze(stock,actual)');
+assert.equal(limited.comparable,true,'Missing macro coverage is separated, not fabricated');
+assert.equal(limited.macroCovered,false);
+const timing=run('unityHistoricalTiming(stock,item,now)');
+assert.ok(timing.windows>0);assert.equal(timing.autoChanged,false);
+assert.equal(timing.train.windows+timing.validation.windows,timing.windows);
+assert.match(fs.readFileSync('index.html','utf8'),/historical-intelligence\.js/);
+assert.match(fs.readFileSync('sw.js','utf8'),/historical-intelligence\.js/);
+assert.match(fs.readFileSync('decision-policy.js','utf8'),/securityOverride/);
+console.log('Historical intelligence: seven frozen alternatives, immutable legacy review, next-day model, costs, no look-ahead, deduplication and no unsafe rule promotion passed.');

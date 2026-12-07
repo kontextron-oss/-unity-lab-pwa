@@ -2,7 +2,7 @@
 /* UNITY 0.15.1 – unified, reproducible paper-decision engine.
  * This module is deliberately read-only during evaluation.
  * No quote is a live executable market order; no broker approval exists. */
-const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.20 RC1';
+const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.21 RC1';
 const UNITY_DECISION_REVIEW_CHECKPOINTS=Object.freeze([5,20,60]);
 const UNITY_DECISION_ACTIONS={BUY:'Kaufen',SELL:'Verkaufen',HOLD:'Halten / Abwarten',BLOCKED:'Blockiert'};
 const unityDecisionSafeNum=v=>v===null||v===undefined||v===''?NaN:Number(v);
@@ -36,7 +36,8 @@ function unityDecisionResolve(input){
     reviewPlan:UNITY_DECISION_REVIEW_CHECKPOINTS.map(sessions=>({sessions,label:sessions+' Handelstage'})),
     why:[],reasonCode:'missing-data',sourceRefs:Array.isArray(input?.sourceRefs)?input.sourceRefs.map(e=>({
       key:String(e.key||''),status:String(e.status||''),stamp:String(e.stamp||''),source:String(e.source||'')})):[],
-    positionQty:position,investmentReady:!!deep?.investmentReady,
+    positionQty:position,security:input?.security??null,investmentReady:!!deep?.investmentReady,
+    fundamentalReady:deep?.fundamentalReady===true,valueEvidenceReady:deep?.valueEvidenceReady===true,
     technicalEligible:false,realOrderApproved:false,testActionEligible:false};
   const score=unityDecisionSafeNum(deep?.investmentScore);
   if(Number.isFinite(score)&&score>=0&&score<=100){
@@ -155,10 +156,11 @@ function unityDecisionResolve(input){
     String(deep?.nextCondition||'Bewertung und Einstiegslimit fortlaufend neu prüfen'),
     'Kaufthese, Bewertung oder technisches Signal ändern sich');
 }
-function unityDecisionForStock(s,mode='strict'){
+function unityDecisionForStock(s,mode='strict',securityOverride=null,shared=null){
   if(!s)return null;
   if(typeof unityIsCryptoAsset==='function'&&unityIsCryptoAsset(s))return null; // independent crypto policy
   const chosen=mode==='technical'?'technical':'strict';
+  const security=[70,75,80,85,90,95,100].includes(securityOverride)?securityOverride:(typeof unityEntrySecurity==='function'?unityEntrySecurity():80);
   const quote=typeof unityHomeQuote==='function'?unityHomeQuote(s):null;
   const x=quote?.x||null,quality=quote?.quality||null;
   const fx=typeof unityEuroRate==='function'?unityEuroRate(s.currency):null;
@@ -170,7 +172,7 @@ function unityDecisionForStock(s,mode='strict'){
   const ref=x?{price:Number(x.price),currency:x.currency,exchange:x.exchange,date:x.date,
     source:x.source||x.providerSymbol||'Verzögerter Börsenschlusskurs'}:null;
   const readiness=typeof unityReadinessEvidence==='function'?unityReadinessEvidence(s):null;
-  const deep=chosen==='strict'&&typeof unityDeepDecision==='function'?unityDeepDecision(s):null;
+  const deep=chosen==='strict'&&typeof unityDeepDecision==='function'?unityDeepDecision(s,shared?.base||null,shared?.candidate||null,security,shared?.policyContext||null):null;
   const position=typeof depotPosition==='function'?depotPosition(s):null;
   const qty=Number(position?.qty)||0;
   const technicalSignal=typeof unityPullbackAlert==='function'?unityPullbackAlert(s):{kind:'data'};
@@ -214,8 +216,8 @@ function unityDecisionForStock(s,mode='strict'){
   const currentBuy=typeof unityAutoBuy==='function'?unityAutoBuy(s):null;
   const euro=currentBuy?.mode===chosen&&typeof unityAutoEurAmount==='function'?
     unityAutoEurAmount(currentBuy):NaN;
-  const macro=typeof unityFocusMacro==='function'?unityFocusMacro(s,now,typeof unityEntrySecurity==='function'?unityEntrySecurity():85):null;
-  const input={macro,mode:chosen,positionQty:qty,quoteValid:valid,
+  const macro=typeof unityFocusMacro==='function'?unityFocusMacro(s,now,security):null;
+  const input={macro,security,mode:chosen,positionQty:qty,quoteValid:valid,
     priceRef:ref,technicalReady,technicalSignal,technicalExit,exitLimit,
     entryLimit:chosen==='technical'?technicalLimit:
       valueDiscountVerified?valueLimit:strictLimitOk?strictLimit:Number.isFinite(fair)&&fair>0?NaN:upper,
@@ -235,7 +237,7 @@ function unityDecisionLedgerKey(s,d){
   // Stable fingerprint of ACTUAL decision inputs: duplicate views do not create
   // a stream of redundant records or overwrite the first immutable snapshot.
   const state=JSON.stringify([s.id,d.mode,d.action,d.reasonCode,d.dataStatus,d.signalAt,
-    d.priceRef,d.scoreBand,d.veto,d.entryLimit,d.trigger,d.invalidation,d.why,d.positionQty,d.capitalPct,d.capitalEur,d.suggestedCapitalEur,d.riskMultiplier,d.reviewPlan,d.sourceRefs]);
+    d.priceRef,d.scoreBand,d.veto,d.entryLimit,d.trigger,d.invalidation,d.why,d.positionQty,d.capitalPct,d.capitalEur,d.suggestedCapitalEur,d.riskMultiplier,d.reviewPlan,d.sourceRefs,d.security,d.historicalReplay||null]);
   let hash=2166136261;
   for(let i=0;i<state.length;i++){hash^=state.charCodeAt(i);hash=Math.imul(hash,16777619)}
   return 'unity-decision-0151-'+String(s.id)+'-'+(hash>>>0).toString(16);
@@ -243,8 +245,12 @@ function unityDecisionLedgerKey(s,d){
 const unityDecisionLedgerPending=new Set();
 async function unityDecisionLedgerCapture(s,mode='strict',decision=null){
   if(!s||typeof cache==='undefined'||!Array.isArray(cache.analyses)||typeof put!=='function')return false;
-  const d=decision||unityDecisionForStock(s,mode);
+  let d=decision||unityDecisionForStock(s,mode);
   if(!d)return false;
+  if(mode==='strict'&&typeof unityHistoricalFreeze==='function'){
+    const replay=unityHistoricalFreeze(s,d);
+    if(replay)d={...d,historicalReplay:replay};
+  }
   const key=unityDecisionLedgerKey(s,d);
   if(unityDecisionLedgerPending.has(key)||cache.analyses.some(x=>x.id===key))return false;
   unityDecisionLedgerPending.add(key);
@@ -266,7 +272,7 @@ function unityEntrySecurityPanel(){
     '<label for="unity-entry-security"><span>Sicherheitsanspruch</span><output data-unity-security-value for="unity-entry-security">'+value+' %</output></label>'+
     '<input id="unity-entry-security" type="range" min="70" max="100" step="5" value="'+value+'" data-unity-entry-security="1" aria-label="Sicherheitsanspruch" aria-valuetext="'+value+' %">'+
     '<div class="unity-entry-security-scale"><span>70 % · Chancenorientiert</span><span>100 % · Defensiv</span></div>'+
-    '<p class="tiny muted">Gilt für alle Aktien. 70 % erlaubt frühere, kleine Chancen-Einstiege; 100 % verlangt stärkere Bewertungsreserve und Bestätigung. Keine Erfolgswahrscheinlichkeit. Harte Vetos bleiben aktiv.</p></section>';
+    '<p class="tiny muted">Gilt für alle Aktien. 70 % ist chancenorientiert, 100 % maximal defensiv – kein Sicherheitsversprechen. Harte Vetos bleiben aktiv. UNITY vergleicht alle sieben Stufen automatisch im Lernprotokoll.</p></section>';
 }
 function unityDecisionPanel(s){
   const deep=unityDecisionForStock(s,'strict'),tech=unityDecisionForStock(s,'technical');
@@ -283,7 +289,7 @@ function unityDecisionPanel(s){
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   const previous=archived.slice(0,3);
   let h='<section class="panel unity-engine-panel" aria-label="Verbindliche UNITY-Entscheidung">'+
-    '<small>UNITY 0.20 RC1 · Hierarchisches Entscheidungssystem</small>'+
+    '<small>UNITY 0.21 RC1 · Hierarchisches Entscheidungssystem</small>'+
     '<h3>Entscheidung: <span class="unity-engine-action '+style(deep)+'">'+escf(label(deep))+'</span></h3>'+
     '<p class="tiny muted">Strenge Anlageprüfung · Datenstatus '+escf(deep.dataStatus)+' · Scoreband '+escf(deep.scoreBand)+
     ' · Konfidenz '+escf(deep.confidence)+'</p>'+renderReasons(deep)+

@@ -21,7 +21,7 @@ let active=run('unityLearningTransition(s,blocks,now)');
 assert.equal(active.stage,'active');assert.equal(active.factor,0);
 ctx.active=active;
 assert.equal(run('unityLearningEffective(active,now)'),0);
-ctx.stock={currency:'EUR'};ctx.base={mode:'strict',action:'BUY',label:'Kaufen',reasonCode:'value-led-entry',valueEvidenceReady:true,positionQty:0,testActionEligible:true,realOrderApproved:false,priceRef:{currency:'EUR'},veto:[],entryLimit:100,riskMultiplier:.25,capitalEur:1000,security:80,macroStatus:'covered-limited',why:['Wertchance']};
+ctx.stock={currency:'EUR'};ctx.base={mode:'strict',action:'BUY',label:'Kaufen',reasonCode:'value-led-entry',valueEvidenceReady:true,positionQty:0,testActionEligible:true,realOrderApproved:false,priceRef:{currency:'EUR'},veto:[],entryLimit:100,riskMultiplier:.25,capitalEur:1000,security:80,macroStatus:'covered',why:['Wertchance']};
 const adapted=run('unityLearningDecision(stock,base,now,active)');
 assert.equal(adapted.action,'HOLD');assert.equal(adapted.testActionEligible,false);assert.equal(adapted.riskMultiplier,0);assert.equal(adapted.learningShadow.multiplier,.25);
 ctx.half={...active,candidate:.5,factor:.5};
@@ -30,10 +30,11 @@ assert.equal(half.action,'BUY');assert.equal(half.suggestedCapitalEur,125);asser
 assert.equal(run("unityLearningDecision(stock,{...base,action:'SELL'},now,active).action"),'SELL');
 assert.equal(run("unityLearningDecision(stock,{...base,reasonCode:'fundamentally-approved'},now,active).riskMultiplier"),.25);
 assert.equal(run("unityLearningDecision(stock,{...base,macroStatus:'event'},now,active).riskMultiplier"),.25);
+assert.equal(run("unityLearningDecision(stock,{...base,macroStatus:'covered-limited'},now,active).riskMultiplier"),.25);
 assert.equal(run("unityLearningDecision(stock,{...base,veto:['risk']},now,active).riskMultiplier"),.25);
 assert.equal(run("unityLearningDecision({currency:'USD'},base,now,active).riskMultiplier"),.25);
 ctx.blocks.push(...Array.from({length:8},(_,i)=>block(1130+i*35,false)));ctx.now=Date.parse(day(1420)+'T12:00:00Z');
-// Freshness lapse already requires fallback before eight further blocks mature.
+// Freshness lapse requires fallback even if the app was not opened for checks.
 assert.equal(run('unityLearningEffective(active,now)'),1);
 assert.equal(run('unityLearningTransition(active,blocks,now)').stage,'baseline');
 ctx.blocks=Array.from({length:20},(_,i)=>block(i*35));ctx.blocks.push(...Array.from({length:8},(_,i)=>block(800+i*35,true,false)));ctx.now=Date.parse(day(1090)+'T12:00:00Z');

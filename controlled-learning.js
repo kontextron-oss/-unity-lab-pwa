@@ -9,7 +9,7 @@ const UNITY_LEARNING_VERSION='unity-learning-022-v1';
 const UNITY_LEARNING_ID='unity-learning-rule-022-v1';
 const UNITY_LEARNING_RULE='eur-value-entry-size';
 const UNITY_LEARNING_DAY=86400000;
-const UNITY_LEARNING_TRAIN=12,UNITY_LEARNING_VALIDATE=8,UNITY_LEARNING_FORWARD=8;
+const UNITY_LEARNING_TRAIN=12,UNITY_LEARNING_VALIDATE=8,UNITY_LEARNING_FORWARD=8,UNITY_LEARNING_MONITOR=4;
 const UNITY_LEARNING_FACTORS=Object.freeze([0,.5,1]);
 const UNITY_LEARNING_MAX_AGE=180*UNITY_LEARNING_DAY;
 let unityLearningBusy=false,unityLearningLastCheck=0,unityLearningSummary=null;
@@ -48,7 +48,7 @@ function unityLearningDecision(stock,baseline,now=Date.now(),state=unityLearning
  const shadow={version:UNITY_LEARNING_VERSION,rule:UNITY_LEARNING_RULE,limit:baseline.entryLimit,
    multiplier:baseline.riskMultiplier,security:baseline.security,macroStatus:baseline.macroStatus,
    costs:{spreadBps:c.spreadBps,slippageBps:c.slippageBps,feeEur:c.feeEur}};
- const factor=unityLearningEffective(state,now);
+ const factor=baseline.macroStatus==='covered'?unityLearningEffective(state,now):1;
  const base={...baseline,learningShadow:shadow};
  if(factor===1)return base;
  const multiplier=baseline.riskMultiplier*factor;
@@ -92,7 +92,7 @@ function unityLearningSamples(list,records,now=Date.now()){
     stress[factor]=unityHistoricalModel(v,stressed,win,20);
    }
    if(!models[1]?.filled)continue; // only actual eligible next-close fills test sizing
-   rows.push({stockId:stock.id,date:row.day,end:end.date,models,stress,macroCovered:shadow.macroStatus!=='uncovered'});
+   rows.push({stockId:stock.id,date:row.day,end:end.date,models,stress,macroCovered:shadow.macroStatus==='covered'});
   }
  }
  // Do not count contemporaneous stocks or overlapping holding windows as
@@ -160,9 +160,9 @@ function unityLearningTransition(state,blocks,now=Date.now()){
  const fresh=Date.parse(current.lastEvidenceAt||current.activatedAt);
  if(!Number.isFinite(fresh)||fresh>now||now-fresh>UNITY_LEARNING_MAX_AGE)
   return reset('Lernregel mangels aktueller Bestätigung abgelaufen; Standardregel wiederhergestellt.');
- // A matured rolling eight-block check must keep demonstrating value.
- if(live.length>=UNITY_LEARNING_FORWARD){
-  const window=live.slice(-UNITY_LEARNING_FORWARD),end=window.at(-1).end;
+ // A matured rolling four-block check must keep demonstrating value.
+ if(live.length>=UNITY_LEARNING_MONITOR){
+  const window=live.slice(-UNITY_LEARNING_MONITOR),end=window.at(-1).end;
   if(end!==current.monitorEnd){
    const score=unityLearningEvaluate(window,current.factor);
    if(!score.pass||window.some(b=>b.rows.some(r=>!r.macroCovered)))return reset('Laufende Kontrolle nicht bestanden; Standardregel wiederhergestellt.');
@@ -188,7 +188,7 @@ async function unityLearningUpdate(list,now=Date.now()){
   }
   unityLearningSummary={blocks:blocks.length,stage:after.stage,uncovered:blocks.filter(b=>b.rows.some(r=>!r.macroCovered)).length};
   unityLearningLastCheck=now;
-  if(after!==before&&typeof render==='function'&&typeof db!=='undefined'&&db)render();
+  if(typeof render==='function'&&typeof db!=='undefined'&&db)render();
  }finally{unityLearningBusy=false;}
 }
 function unityLearningOverview(){
@@ -199,6 +199,6 @@ function unityLearningOverview(){
  const candidate=shadow?'Kandidat: '+Math.round(s.candidate*100)+' % der bisherigen frühen Testgröße. ':active?'Frühe Bewertungs-Einstiege: '+Math.round(factor*100)+' % der bisherigen Testgröße. ':'';
  return '<details class="home-status-fold"><summary>Selbstoptimierung · '+title+'</summary>'+
  '<p class="tiny muted">'+candidate+(unityLearningSummary?unityLearningSummary.blocks+' unabhängige 20-Tage-Zeitblöcke; '+unityLearningSummary.uncovered+' ohne vollständige Makroabdeckung. ':'Auswertung beim nächsten automatischen Analyselauf. ')+reason+'</p>'+
- '<p class="tiny muted">Nur optionale frühe EUR-Bewertungs-Einstiege. 12 Trainings-, 8 Validierungs- und 8 vorab registrierte Vorwärtsfenster; Kostenstress, Mindestrenditevorteil und Rückgangsprüfung. Unzureichende oder verschlechterte Evidenz führt zur Standardregel. Keine Änderung des Sicherheitsreglers, keine realen Orders.</p>'+
+ '<p class="tiny muted">Nur optionale frühe EUR-Bewertungs-Einstiege. 12 Trainings-, 8 Validierungs- und 8 vorab registrierte Vorwärtsfenster; Kostenstress, Mindestrenditevorteil und Rückgangsprüfung. Vier unabhängige Kontrollfenster nach Aktivierung; fehlende Aktualität oder Verschlechterung führt zur Standardregel. Keine Änderung des Sicherheitsreglers, keine realen Orders.</p>'+
  '</details>';
 }

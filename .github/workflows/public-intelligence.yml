@@ -1,0 +1,53 @@
+name: UNITY public economic calendar and source health
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/refresh_public_intelligence.py
+      - scripts/refresh_fundamental_history.py
+      - .github/workflows/public-intelligence.yml
+  schedule:
+    - cron: '11 6,12,16,20,22 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: unity-public-intelligence
+  cancel-in-progress: false
+jobs:
+  public-feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source parsers and historical vintages
+        run: python -m unittest discover -s tests -p 'test_public_intelligence.py' -v
+      - name: Refresh SEC history if due (weekly or initial run)
+        run: |
+          python - <<'PY'
+          import json, datetime as dt, subprocess
+          p=json.load(open('data/fundamental-history.json'))
+          try: age=(dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(p['generatedAt'])).total_seconds()
+          except (TypeError,ValueError,KeyError): age=1e9
+          if age>6*86400 or not any(v.get('status')=='ok' for v in p.get('items',{}).values()):
+              subprocess.run(['python','scripts/refresh_fundamental_history.py'],check=True)
+          PY
+      - name: Refresh public calendar and heartbeat
+        run: python scripts/refresh_public_intelligence.py
+      - name: Publish public-only reference data
+        run: |
+          git config user.name "unity-lab-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/public-intelligence.json data/fundamental-history.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data: public macro calendar and historical evidence [skip ci]"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1

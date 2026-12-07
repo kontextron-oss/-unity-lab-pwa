@@ -21,7 +21,8 @@
         "confirmed": false,
         "date": "",
         "sourceUrl": "https://www.microsoft.com/en-us/Investor/"
-      }
+      },
+      "isin": "US5949181045"
     },
     "AAPL": {
       "ticker": "AAPL",
@@ -40,7 +41,8 @@
         "confirmed": false,
         "date": "",
         "sourceUrl": "https://investor.apple.com/investor-relations/default.aspx"
-      }
+      },
+      "isin": "US0378331005"
     },
     "AMD": {
       "ticker": "AMD",
@@ -59,7 +61,8 @@
         "confirmed": false,
         "date": "",
         "sourceUrl": "https://ir.amd.com/news-events/ir-calendar"
-      }
+      },
+      "isin": "US0079031078"
     },
     "ADBE": {
       "ticker": "ADBE",
@@ -78,7 +81,8 @@
         "confirmed": true,
         "date": "2026-12-09",
         "sourceUrl": "https://www.adobe.com/investor-relations.html"
-      }
+      },
+      "isin": "US00724F1012"
     },
     "PWR": {
       "ticker": "PWR",
@@ -97,26 +101,30 @@
         "confirmed": false,
         "date": "",
         "sourceUrl": "https://investors.quantaservices.com/news-events/ir-calendar"
-      }
+      },
+      "isin": "US74762E1029"
     },
     "ABBN": {
       "ticker": "ABBN",
       "name": "ABB",
-      "source": "Offizielle Investor-Relations-Kalenderseite",
-      "sourceUrl": "https://global.abb/group/en/investors/overview",
+      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
+      "sourceUrl": "https://www.abb.com/global/en/company/investors/events/calendar",
       "annualReportUrl": "https://global.abb/group/en/investors/results-and-reports/annual-reports",
-      "checkedAt": "2026-12-07T08:05:36Z",
-      "nextEarnings": "",
+      "checkedAt": "2026-12-07",
+      "nextEarnings": "2027-01-28",
       "guidance": {
         "verified": false,
         "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
       },
-      "status": "no-confirmed-future-earnings",
+      "status": "confirmed-future-earnings",
       "earnings": {
-        "confirmed": false,
-        "date": "",
-        "sourceUrl": "https://global.abb/group/en/investors/overview"
-      }
+        "confirmed": true,
+        "tentative": false,
+        "date": "2027-01-28",
+        "sourceUrl": "https://www.abb.com/global/en/company/investors/events/calendar"
+      },
+      "isin": "CH0012221716",
+      "eventLabel": "Q4 and FY 2026 results"
     },
     "SIE": {
       "ticker": "SIE",
@@ -135,7 +143,8 @@
         "confirmed": true,
         "date": "2027-02-11",
         "sourceUrl": "https://www.siemens.com/de-de/company/investor-relations/financial-calendar/"
-      }
+      },
+      "isin": "DE0007236101"
     },
     "JEN": {
       "ticker": "JEN",
@@ -154,25 +163,80 @@
         "confirmed": true,
         "date": "2027-02-11",
         "sourceUrl": "https://www.jenoptik.com/investors/events"
-      }
+      },
+      "isin": "DE000A2NB601"
     },
     "SU": {
       "ticker": "SU",
       "name": "Schneider Electric",
-      "source": "Offizielle Investor-Relations-Kalenderseite",
-      "sourceUrl": "https://www.se.com/ww/en/about-us/investor-relations/financial-calendar-and-events/",
+      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
+      "sourceUrl": "https://www.se.com/ww/en/about-us/investor-relations/financial-results//",
       "annualReportUrl": "https://www.se.com/ww/en/about-us/investor-relations/regulatory-information/annual-reports/",
-      "checkedAt": "2026-12-07T08:05:36Z",
-      "nextEarnings": "",
+      "checkedAt": "2026-12-07",
+      "nextEarnings": "2027-02-18",
       "guidance": {
         "verified": false,
         "reason": "Guidance wird nur aus einer ausdrücklich zugeordneten Unternehmensveröffentlichung bestätigt."
       },
-      "status": "no-confirmed-future-earnings",
+      "status": "confirmed-future-earnings",
+      "earnings": {
+        "confirmed": true,
+        "tentative": false,
+        "date": "2027-02-18",
+        "sourceUrl": "https://www.se.com/ww/en/about-us/investor-relations/financial-results//"
+      },
+      "isin": "FR0000121972",
+      "eventLabel": "Full-Year Results"
+    },
+    "ENR": {
+      "ticker": "ENR",
+      "isin": "DE000ENER6Y0",
+      "name": "Siemens Energy",
+      "sourceUrl": "https://www.omterra.com/content/omterra/de/de/home/investor-relations/financial-calendar-events.html",
+      "checkedAt": "2026-12-07",
+      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
+      "status": "confirmed-future-earnings",
+      "nextEarnings": "2027-02-11",
+      "eventLabel": "Q1 FY2027",
+      "earnings": {
+        "confirmed": true,
+        "tentative": false,
+        "date": "2027-02-11",
+        "sourceUrl": "https://www.omterra.com/content/omterra/de/de/home/investor-relations/financial-calendar-events.html"
+      }
+    },
+    "GEV": {
+      "ticker": "GEV",
+      "isin": "US36828A1016",
+      "name": "GE Vernova",
+      "sourceUrl": "https://www.gevernova.com/investors/events",
+      "checkedAt": "2026-12-07",
+      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
+      "status": "confirmed-future-earnings",
+      "nextEarnings": "2027-01-27",
+      "eventLabel": "4th Quarter 2026 Earnings Webcast",
+      "earnings": {
+        "confirmed": true,
+        "tentative": false,
+        "date": "2027-01-27",
+        "sourceUrl": "https://www.gevernova.com/investors/events"
+      }
+    },
+    "IFX": {
+      "ticker": "IFX",
+      "isin": "DE0006231004",
+      "name": "Infineon",
+      "sourceUrl": "https://www.infineon.com/about/events",
+      "checkedAt": "2026-12-07",
+      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
+      "status": "tentative-future-earnings",
+      "nextEarnings": "2027-02-03",
+      "eventLabel": "Vorläufiger Q1-FY2027-Termin",
       "earnings": {
         "confirmed": false,
-        "date": "",
-        "sourceUrl": "https://www.se.com/ww/en/about-us/investor-relations/financial-calendar-and-events/"
+        "tentative": true,
+        "date": "2027-02-03",
+        "sourceUrl": "https://www.infineon.com/about/events"
       }
     }
   }

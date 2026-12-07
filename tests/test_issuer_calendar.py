@@ -53,5 +53,12 @@ class IssuerCalendarTests(unittest.TestCase):
     def test_ignored_script_and_footer(self):
         raw="<script>February 5, 2027 earnings</script><footer>February 4, 2027 financial results</footer>"
         self.assertEqual(mod.next_event(raw,dt.date(2026,12,7)),"")
+    def test_siemens_abbreviated_month_and_agm(self):
+        raw="<table><tr><td>Feb. 11, 2027</td><td>Munich</td><td>1st quarter results fiscal year 2027 Annual General Meeting (tbc)</td></tr><tr><td>May 13, 2027</td><td>2nd quarter results fiscal year 2027</td></tr></table>"
+        self.assertEqual(mod.merge_event(mod.event_candidates(raw,dt.date(2026,12,7),"siemens"))["date"],"2027-02-11")
+    def test_preliminary_figures_are_not_tentative_dates(self):
+        raw="<table><tr><td>11.02.2027</td><td>Jena</td><td>Publication of preliminary results 2026</td></tr></table>"
+        r=mod.merge_event(mod.event_candidates(raw,dt.date(2026,12,7),"jenoptik"))
+        self.assertEqual(r["date"],"2027-02-11");self.assertFalse(r["tentative"])
 if __name__=="__main__":
     unittest.main()

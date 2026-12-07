@@ -133,45 +133,45 @@
       "ticker": "SIE",
       "isin": "DE0007236101",
       "name": "Siemens",
-      "source": "Offizielle Investor-Relations-Kalenderseite",
-      "sourceUrl": "https://www.siemens.com/de-de/company/investor-relations/financial-calendar/",
+      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
+      "sourceUrl": "https://www.siemens.com/en-us/company/investor-relations/financial-calendar/",
       "annualReportUrl": "https://www.siemens.com/de-de/company/investor-relations/annual-reports/",
-      "checkedAt": "2026-12-07T18:27:33Z",
-      "nextEarnings": "2027-05-13",
+      "checkedAt": "2026-12-07",
+      "nextEarnings": "2027-02-11",
       "guidance": {
         "verified": false,
         "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
       "status": "confirmed-future-earnings",
-      "eventLabel": "München Geschäftszahlen für das 2. Quartal GJ27",
+      "eventLabel": "1st quarter results fiscal year 2027",
       "earnings": {
         "confirmed": true,
         "tentative": false,
-        "date": "2027-05-13",
-        "sourceUrl": "https://www.siemens.com/de-de/company/investor-relations/financial-calendar/"
+        "date": "2027-02-11",
+        "sourceUrl": "https://www.siemens.com/en-us/company/investor-relations/financial-calendar/"
       }
     },
     "JEN": {
       "ticker": "JEN",
       "isin": "DE000A2NB601",
       "name": "Jenoptik AG",
-      "source": "Offizielle Investor-Relations-Kalenderseite",
+      "source": "Offizielle Emittentenquelle – redaktionell geprüft",
       "sourceUrl": "https://www.jenoptik.com/investors/events",
       "annualReportUrl": "https://www.jenoptik.com/investors/annual-report-2025",
-      "checkedAt": "2026-12-07T18:27:33Z",
-      "nextEarnings": "",
+      "checkedAt": "2026-12-07",
+      "nextEarnings": "2027-02-11",
       "guidance": {
         "verified": false,
         "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
-      "status": "no-confirmed-future-earnings",
-      "lastKnownEarnings": "2027-02-11",
-      "lastKnownCheckedAt": "2026-12-07T08:05:36Z",
+      "status": "confirmed-future-earnings",
       "earnings": {
-        "confirmed": false,
-        "date": "",
+        "confirmed": true,
+        "tentative": false,
+        "date": "2027-02-11",
         "sourceUrl": "https://www.jenoptik.com/investors/events"
-      }
+      },
+      "eventLabel": "Publication of preliminary results 2026"
     },
     "SU": {
       "ticker": "SU",

@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T18:54:02Z",
+  "generatedAt": "2026-12-07T18:59:22Z",
   "scope": "Public macro calendar pilot and snapshot heartbeat; no private data, no consensus or release-result inference",
   "coverage": "partial",
   "sources": {
     "fed": {
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:54:02Z",
+      "checkedAt": "2026-12-07T18:59:22Z",
       "count": 10
     },
     "ecb": {
       "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:54:02Z",
+      "checkedAt": "2026-12-07T18:59:22Z",
       "count": 9
     },
     "bls-2026-12": {
       "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:54:02Z",
+      "checkedAt": "2026-12-07T18:59:22Z",
       "count": 2
     },
     "bls-2027-01": {
       "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
       "status": "ok",
-      "checkedAt": "2026-12-07T18:54:02Z",
+      "checkedAt": "2026-12-07T18:59:22Z",
       "count": 4
     }
   },
@@ -40,7 +40,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "bls-cpi-2026-12-10",
@@ -52,7 +52,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2026-12",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "bls-ppi-2026-12-15",
@@ -64,7 +64,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2026-12",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "ecb-2026-12-17",
@@ -76,7 +76,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "bls-jolts-2027-01-05",
@@ -88,7 +88,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "bls-jobs-2027-01-08",
@@ -100,7 +100,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "bls-cpi-2027-01-13",
@@ -112,7 +112,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "bls-ppi-2027-01-14",
@@ -124,7 +124,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "fed-2027-01-26",
@@ -136,7 +136,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "fed-2027-01-27",
@@ -148,7 +148,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "ecb-2027-02-04",
@@ -160,7 +160,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "fed-2027-03-17",
@@ -172,7 +172,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "ecb-2027-03-18",
@@ -184,7 +184,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "fed-2027-04-28",
@@ -196,7 +196,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "ecb-2027-04-29",
@@ -208,7 +208,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "fed-2027-06-09",
@@ -220,7 +220,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "ecb-2027-06-10",
@@ -232,7 +232,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "ecb-2027-07-22",
@@ -244,7 +244,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "fed-2027-07-28",
@@ -256,7 +256,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "ecb-2027-09-09",
@@ -268,7 +268,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "fed-2027-09-15",
@@ -280,7 +280,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "fed-2027-10-27",
@@ -292,7 +292,7 @@
       "kind": "strategy",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "ecb-2027-10-28",
@@ -304,7 +304,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "fed-2027-11-17",
@@ -316,7 +316,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     },
     {
       "id": "ecb-2027-12-16",
@@ -328,7 +328,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-07T18:54:02Z"
+      "checkedAt": "2026-12-07T18:59:22Z"
     }
   ],
   "health": {

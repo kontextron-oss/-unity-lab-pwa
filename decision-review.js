@@ -1,7 +1,7 @@
 'use strict';
 /* UNITY 0.17.1 – outcome checks for immutable paper-decision snapshots.
    This module never writes, re-scores or rewrites a prior decision. */
-const UNITY_REVIEW_VERSION='UNITY Review 0.18 RC1';
+const UNITY_REVIEW_VERSION='UNITY Review 0.20 RC1';
 const unityReviewNum=v=>v===null||v===undefined||v===''?NaN:Number(v);
 function unityReviewPoints(stock){
   let item=null;

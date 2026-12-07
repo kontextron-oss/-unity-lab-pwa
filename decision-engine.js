@@ -2,7 +2,7 @@
 /* UNITY 0.15.1 – unified, reproducible paper-decision engine.
  * This module is deliberately read-only during evaluation.
  * No quote is a live executable market order; no broker approval exists. */
-const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.19 RC1';
+const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.20 RC1';
 const UNITY_DECISION_REVIEW_CHECKPOINTS=Object.freeze([5,20,60]);
 const UNITY_DECISION_ACTIONS={BUY:'Kaufen',SELL:'Verkaufen',HOLD:'Halten / Abwarten',BLOCKED:'Blockiert'};
 const unityDecisionSafeNum=v=>v===null||v===undefined||v===''?NaN:Number(v);
@@ -78,7 +78,7 @@ function unityDecisionResolve(input){
   // Technical-only test orders are paused in the event window because their
   // sizing path does not carry a fundamental risk budget.
   if(position===0&&macro?.state==='event'&&(macroCap===0||m==='technical'))
-    return decide('BLOCKED','macro-window',[macro.note,'Neue technische Testposition im Ereignisfenster nicht freigegeben.'],'Nach Ereignis und neuen Kursdaten erneut prüfen');
+    return decide('BLOCKED','macro-window',[macro.note,'Neuer Einstieg gemäß Sicherheitsanspruch im Ereignisfenster nicht freigegeben.'],'Nach Ereignis und neuen Kursdaten erneut prüfen');
   if(m==='technical'){
     if(input?.technicalReady!==true)return decide('BLOCKED','missing-data',
       ['Für eine belastbare technische Einordnung fehlen mindestens 200 gültige Börsentage',...missing]);
@@ -283,7 +283,7 @@ function unityDecisionPanel(s){
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   const previous=archived.slice(0,3);
   let h='<section class="panel unity-engine-panel" aria-label="Verbindliche UNITY-Entscheidung">'+
-    '<small>UNITY 0.19 RC1 · Hierarchisches Entscheidungssystem</small>'+
+    '<small>UNITY 0.20 RC1 · Hierarchisches Entscheidungssystem</small>'+
     '<h3>Entscheidung: <span class="unity-engine-action '+style(deep)+'">'+escf(label(deep))+'</span></h3>'+
     '<p class="tiny muted">Strenge Anlageprüfung · Datenstatus '+escf(deep.dataStatus)+' · Scoreband '+escf(deep.scoreBand)+
     ' · Konfidenz '+escf(deep.confidence)+'</p>'+renderReasons(deep)+

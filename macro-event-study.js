@@ -68,6 +68,10 @@ function unityMacroStudyPanel(){
   else html+='<p class="tiny muted">Keine vorab eingefrorene Vergleichserwartung.</p>';
   if(act)html+=Object.entries(act.metrics).map(([k,v])=>'<p class="tiny">Amtlich: '+e(UNITY_MACRO_STUDY_LABELS[k])+' '+fmt(v)+(k==='payrolls'?' Stellen':' %')+' · <a target="_blank" rel="noopener noreferrer" href="'+e(act.source)+'">Originalquelle</a></p>').join('');
   else html+='<p class="tiny muted">'+(unityMacroStudyDate(r.event.at)>now?'Noch nicht veröffentlicht.':'Amtliches Ergebnis noch nicht bestätigt.')+'</p>';
+  const check=r.seriesCrossCheck;
+  if(!act&&check?.kind==='official-revisable-series-calculation'&&check.initialRelease===false&&check.source==='https://api.bls.gov/publicAPI/v1/timeseries/data/'&&unityMacroStudyDate(check.observedAt)>=unityMacroStudyDate(r.event.at)&&unityMacroStudyDate(check.observedAt)<=now&&/^\d{4}-\d{2}$/.test(check.referenceMonth||'')){
+   html+='<p class="tiny muted">Amtliche, revidierbare Zeitreihen-Gegenprobe ('+e(check.referenceMonth)+', kein Erstveröffentlichungsnachweis): '+Object.entries(check.metrics||{}).filter(([k,v])=>Object.hasOwn(UNITY_MACRO_STUDY_LABELS,k)&&unityMacroStudyNum(v)).map(([k,v])=>e(UNITY_MACRO_STUDY_LABELS[k])+' '+fmt(v)+(k==='payrolls'?' Stellen':' %')).join(' · ')+' · <a target="_blank" rel="noopener noreferrer" href="https://www.bls.gov/developers/">BLS API</a></p>';
+  }
   if(d?.surprises.length)html+=d.surprises.map(x=>'<p class="tiny">Abweichung '+e(UNITY_MACRO_STUDY_LABELS[x.metric])+': '+(x.deltaPP>0?'+':'')+fmt(x.deltaPP)+' Prozentpunkte</p>').join('');
   const fx=r.fxReaction;
   if(fx?.unit==='EUR per USD'&&unityMacroStudyNum(fx.returnPct)&&fx.from<r.event.at.slice(0,10)&&fx.to>r.event.end.slice(0,10)&&unityMacroStudyDate(fx.to)<now)html+='<p class="tiny muted">EUR je USD '+(fx.returnPct>0?'+':'')+fmt(fx.returnPct)+' % · '+e(fx.from)+' bis '+e(fx.to)+' (EZB-Tagesreferenz, keine Kausalität).</p>';

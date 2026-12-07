@@ -30,8 +30,9 @@ function unityCockpitMarket(item){
   const variance=rets.reduce((a,b)=>a+(b-mean)*(b-mean),0)/rets.length;
   const vol20=Math.sqrt(variance)*Math.sqrt(252)*100;
   // Only compare truly observed valid volumes; no fabricated trade-volume data.
-  const volumes=points.slice(-21).map(x=>Number(x.volume));
-  const volumeOk=volumes.length===21&&volumes.every(x=>Number.isFinite(x)&&x>0);
+  const recent=points.slice(-21);
+  const volumes=recent.map(x=>Number(x.volume));
+  const volumeOk=item.completedSessionOnly===true&&recent.length===21&&recent.every((x,i)=>/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||''))&&(!i||x.date>recent[i-1].date))&&String(item.date||'')===String(recent.at(-1)?.date||'')&&volumes.every(x=>Number.isFinite(x)&&x>0);
   const avgVolume=volumeOk?volumes.slice(0,20).reduce((a,b)=>a+b,0)/20:NaN;
   const volumeRatio=volumeOk&&avgVolume>0?volumes.at(-1)/avgVolume:NaN;
   const trend=last>=sma200&&sma50>=sma200;
@@ -52,7 +53,7 @@ function unityCockpitMarket(item){
   else if(stressed)mood='Starker kurzfristiger Verkaufsdruck';
   else if(trend&&rsi>=40&&rsi<=68)mood='Positiver Trend, keine extreme Überhitzung';
   else if(!trend)mood='Mittelfristiger Trend nicht bestätigt';
-  return {last,date:item.date,r5:pct(5),r21:pct(21),r63:pct(63),r252:pct(252),
+  return {last,date:item.date,r1:pct(1),r5:pct(5),r21:pct(21),r63:pct(63),r252:pct(252),
     sma50,sma200,rsi,extension,vol20,volumeRatio,volumeOk,
     trend,inZone:last>=sma50*.98&&last<=sma50*1.02,
     overheated,stressed,vol5,volRatio,upDays10,distanceHigh,mood};
@@ -212,9 +213,11 @@ function unityCockpitClassify(input){
   const coverage=checks.filter(Boolean).length;
   const confidence=coverage===4?'Teilweise fundiert · Kapital- und Stimmungsdaten fehlen':
     coverage>=2?'Mittel bis gering · relevante Quellen fehlen':'Eingeschränkt · überwiegend Kurstechnik';
-  const short='Kurssignal: '+market.mood+' · Verhaltensprofil: '+behavior.label+
-    (market.volumeOk?' · Volumen heute relativ zum vorherigen 20-Tage-Mittel: '+
-      market.volumeRatio.toFixed(2)+'×':' · Handelsvolumen nicht auswertbar')+
+  const volumeContext=market.volumeOk?' · Letzter abgeschlossener Handelstag '+market.date+
+    ': Kurs '+(market.r1>0?'+':'')+market.r1.toFixed(2)+' %, Volumen '+market.volumeRatio.toFixed(2)+
+    '× gegenüber den 20 vorherigen Handelstagen. Marktaktivität, kein Nachweis institutioneller Käufe oder Kapitalzuflüsse; kein selbstständiges Kaufsignal':
+    ' · Handelsvolumen nicht auswertbar';
+  const short='Kurssignal: '+market.mood+' · Verhaltensprofil: '+behavior.label+volumeContext+
     '. Kein gemessenes Medien- oder Anleger-Sentiment.';
   return {kind,action,priority,coverage,confidence,mood:market.mood,short,stamp,
     evidence,warnings,missing,rr,setup,behavior,

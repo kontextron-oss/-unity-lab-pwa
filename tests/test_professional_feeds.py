@@ -16,6 +16,12 @@ class FeedTests(unittest.TestCase):
   self.assertEqual(len(m.completed_daily_points(chart,end+dt.timedelta(minutes=6))),2)
   chart["meta"].pop("currentTradingPeriod")
   self.assertEqual(len(m.completed_daily_points(chart,now)),1)
+ def test_volume_stays_on_its_own_completed_session(self):
+  now=dt.datetime(2026,12,8,18,tzinfo=dt.timezone.utc)
+  days=[dt.datetime(2026,12,4,8,tzinfo=dt.timezone.utc),dt.datetime(2026,12,7,8,tzinfo=dt.timezone.utc),dt.datetime(2026,12,8,8,tzinfo=dt.timezone.utc)]
+  chart={"meta":{"exchangeTimezoneName":"UTC","currentTradingPeriod":{"regular":{"end":dt.datetime(2026,12,8,19,tzinfo=dt.timezone.utc).timestamp()}}},"timestamp":[x.timestamp() for x in days],"indicators":{"quote":[{"close":[10,11,12],"volume":[100,None,999]}]}}
+  points=m.completed_daily_points(chart,now)
+  self.assertEqual(points,[{"date":"2026-12-04","close":10.0,"volume":100},{"date":"2026-12-07","close":11.0}])
  def test_fx(self):
   raw=b'<root><Cube time="2026-12-04"><Cube currency="USD" rate="1.25"/><Cube currency="CHF" rate="0.8"/></Cube><Cube time="2027-01-01"><Cube currency="USD" rate="2"/><Cube currency="CHF" rate="1"/></Cube></root>'
   days=f.parse_history(raw,dt.date(2026,12,7))

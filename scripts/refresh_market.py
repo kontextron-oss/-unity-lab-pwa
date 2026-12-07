@@ -160,16 +160,23 @@ def completed_daily_points(chart, now):
     end=regular.get("end")
     end_day=dt.datetime.fromtimestamp(end,tz).date() if isinstance(end,(int,float)) and end>0 else None
     stamps=chart.get("timestamp") or []
-    closes=(((chart.get("indicators") or {}).get("quote") or [{}])[0]).get("close") or []
+    quote=(((chart.get("indicators") or {}).get("quote") or [{}])[0])
+    closes=quote.get("close") or []
+    volumes=quote.get("volume") or []
     points=[]
-    for ts,close in zip(stamps,closes):
+    for i,(ts,close) in enumerate(zip(stamps,closes)):
         if not isinstance(ts,(float,int)) or ts>now.timestamp() or not isinstance(close,(float,int)) or not 0<close<1e8:continue
         day=dt.datetime.fromtimestamp(ts,tz).date()
         if day>local_today:continue
         # If today's regular session end is not explicitly known and passed,
         # do not treat a partial daily candle as EOD.
         if day==local_today and (end_day!=day or end+300>now.timestamp()):continue
-        points.append({"date":day.isoformat(),"close":round(float(close),5)})
+        point={"date":day.isoformat(),"close":round(float(close),5)}
+        # Share volume is optional, never infer or shift missing observations.
+        volume=volumes[i] if i<len(volumes) else None
+        if isinstance(volume,(int,float)) and not isinstance(volume,bool) and 0<volume<1e15:
+            point["volume"]=int(volume)
+        points.append(point)
     return sorted({x["date"]:x for x in points}.values(),key=lambda x:x["date"])
 
 def build():

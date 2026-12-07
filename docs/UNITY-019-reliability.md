@@ -7,3 +7,5 @@
 - Changing the setting triggers the decision cycle. No broker or personal background runner is enabled.
 
 Remaining release blockers: CI and Safari acceptance, explicit source timestamps/health monitoring, reliable scheduled data acquisition and all-holdings intraday coverage, validated automatic valuation inputs (no invented fundamentals, RR or targets), portfolio benchmark/return attribution, private stateful runner. Existing paper ledger and IndexedDB schema remain unchanged. No release label or production publication is claimed.
+
+Second repair: issuer calendar evidence now reaches the central decision module instead of being overwritten, verified published guidance/earnings enter the existing calculation without manual re-entry, date comparison uses one clock, a stale sell trigger must still be confirmed before execution, and strictly governed orders cannot use technical-only test signals. Model inputs are not fabricated; current valuation-assumptions registry contains no approved scenarios.

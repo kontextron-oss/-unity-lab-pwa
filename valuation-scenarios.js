@@ -28,11 +28,11 @@ async function unityLoadValuationEvidence(){
  unityGuidanceFetchError=[guide,assumptions,debtQuarter,normalization,financing].filter(x=>x.status==='rejected').map(x=>String(x.reason)).join(' · ');
  if(typeof render==='function'&&typeof db!=='undefined'&&db)render();
 }
-function unityValuationDateAge(date){
+function unityValuationDateAge(date,now=Date.now()){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(date||'')))return null;
  const ms=Date.parse(date+'T12:00:00Z');
  if(!Number.isFinite(ms))return null;
- return (Date.now()-ms)/86400000;
+ return (now-ms)/86400000;
 }
 function unityValuationUrlValid(value,host){
  try{const u=new URL(value);return u.protocol==='https:'&&u.hostname===host}
@@ -44,8 +44,9 @@ function unityGuidanceEvidence(s,registry){
  // (e.g. ABBN on SIX and ABBN.SW in the delayed quote provider).
  if(!g||!s?.isin||g.isin!==s.isin||!g.ticker||
    !g.sourceUrl||!g.sourceHost)return null;
- const pubAge=unityValuationDateAge(g.publishedAt);
- const reviewAge=unityValuationDateAge(g.reviewedAt);
+ const now=Date.now(); // Compare the two source dates using the identical clock.
+ const pubAge=unityValuationDateAge(g.publishedAt,now);
+ const reviewAge=unityValuationDateAge(g.reviewedAt,now);
  if(pubAge===null||reviewAge===null||pubAge < -1||pubAge>180||reviewAge < -1||reviewAge>180||
    pubAge<reviewAge||!unityValuationUrlValid(g.sourceUrl,g.sourceHost)||
    !Array.isArray(g.guidance)||g.guidance.length===0)return null;

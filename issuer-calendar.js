@@ -20,7 +20,7 @@ function unityIssuerEvidenceMatrix(stock){
  const reportFresh=Number.isFinite(age)&&age<=Date.now()&&Date.now()-age<=550*86400000;
  const required=['revenue','netIncome','assets','equity','operatingCashFlow'];
  const fundamentals=!!item&&reportFresh&&required.every(key=>Number.isFinite(Number(item.metrics?.[key]?.value)));
- const earnings=!!calendar&&calendarFresh&&calendar.status==='confirmed-future-earnings'&&/^\d{4}-\d{2}-\d{2}$/.test(String(calendar.nextEarnings||''));
+ const earnings=!!calendar&&calendarFresh&&calendar.status==='confirmed-future-earnings'&&/^\d{4}-\d{2}-\d{2}$/.test(String(calendar.nextEarnings||''))&&Date.parse(calendar.nextEarnings)>=Date.now()-86400000;
  return [
   {key:'fundamentals',title:'Fundamentaldaten',verified:fundamentals,
    detail:fundamentals?'Vollständiger geprüfter Jahresbericht '+end:'Vollständiger, frischer Jahresbericht fehlt',
@@ -45,7 +45,7 @@ function unityIssuerEvidencePanel(stock){
  }
  return h+'</div><p class="tiny muted">Offene Belege verhindern eine vollständige Investmentwertung. Sie werden nicht durch technische Signale, Kursbewegungen oder einen Score ersetzt.</p></section>';
 }
-function unityIssuerDecisionEvidence(stock){
+function unityIssuerCalendarDecisionEvidence(stock){
  const item=unityIssuerCalendarItem(stock),fresh=unityIssuerCalendarFresh(),rows=unityIssuerEvidenceMatrix(stock);
  const byKey=key=>rows.find(row=>row.key===key)||{};
  const earnings=byKey('earnings');
@@ -54,12 +54,14 @@ function unityIssuerDecisionEvidence(stock){
    fundamentals:{verified:byKey('fundamentals').verified===true,periodEnd:byKey('fundamentals').date||''},
    positionRisk:null};
 }
+// Compatibility for older direct-start pages. The cockpit merges this source.
+function unityIssuerDecisionEvidence(stock){return unityIssuerCalendarDecisionEvidence(stock);}
 function unityIssuerCalendarPanel(stock){
  const item=unityIssuerCalendarItem(stock);
  let h='<section class="panel unity-issuer-calendar"><h3>Earnings & Guidance · offizielle IR-Quelle</h3>';
  if(!item)return h+'<p class="tiny muted">'+(unityIssuerCalendarLoading?'IR-Kalender werden geprüft.':unityIssuerCalendarError?'IR-Kalenderquelle derzeit nicht erreichbar.':'Für diesen Titel ist noch keine offizielle IR-Kalenderquelle hinterlegt.')+'</p></section>';
  const fresh=unityIssuerCalendarFresh();
- const confirmed=fresh&&item.status==='confirmed-future-earnings'&&item.nextEarnings;
+ const confirmed=fresh&&item.status==='confirmed-future-earnings'&&item.nextEarnings&&Date.parse(item.nextEarnings)>=Date.now()-86400000;
  h+='<p><b>'+ (confirmed?'Nächster Ergebnis-Termin bestätigt':'Nächster Ergebnis-Termin nicht bestätigt')+'</b></p>'+
    '<p>'+ (confirmed?'Offizielle Ankündigung für '+esc(item.nextEarnings)+'.':'Die offizielle IR-Seite nennt derzeit keinen eindeutig zukünftigen Ergebnis-Termin. Es wird kein Datum geschätzt.')+'</p>'+
    '<p class="tiny muted">Guidance: noch nicht einzeln aus einer zugeordneten Unternehmensveröffentlichung geprüft · Quellenstand: '+esc(String(item.checkedAt||'').slice(0,10)||'offen')+'.</p>';

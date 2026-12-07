@@ -197,7 +197,7 @@ function unityCalculatedEntry(s){
     return {ready:approval?.action==='BUY'&&approval?.reasonCode==='value-led-entry'&&approval?.testActionEligible===true,
       decision,a,price:Number(decision.valueEntryLimit),stop:stop>0?stop:NaN,valueLed:true};
   }
-  if(!decision||!['positive','technical'].includes(decision.kind)||!(technical>0))return {ready:false,decision,a,price:NaN,stop:NaN};
+  if(!decision||decision.kind!=='positive'||!(technical>0))return {ready:false,decision,a,price:NaN,stop:NaN};
   const lower=Number(decision?.entryLower),discount=Number.isFinite(Number(decision?.minValueDiscount))?Number(decision.minValueDiscount):10,raw=Math.min(technical,fair*(1-discount/100));
   const bounded=Number.isFinite(fair)&&fair>0?raw:technical;
   const approval=typeof unityDecisionForStock==='function'?unityDecisionForStock(s,'strict'):null;
@@ -506,7 +506,7 @@ async function unityRunAutoTestBuys(){
         // real fill or a look-ahead purchase at the triggering day's close.
         const current=typeof unityDecisionForStock==='function'?unityDecisionForStock(s,mode):null;
         if(!current||current.reasonCode==='missing-data'||current.reasonCode==='risk-veto'||
-           current.reasonCode==='event-veto'||current.action==='BLOCKED'||(mode==='strict'&&current.action!=='BUY'))continue;
+           current.reasonCode==='event-veto'||current.action==='BLOCKED'||(mode==='strict'&&(current.action!=='BUY'||current.reasonCode==='risk-adjusted-entry')))continue;
         const result=await unityPaperAtomicFill(order,s,'BUY',quote,fx,current);
         if(result.status==='limit-exceeded'){
           await unityPaperClearTrigger(order,result.reason);
@@ -549,6 +549,10 @@ async function unityRunAutoTestBuys(){
         if(!(date>order.triggerQuoteDate))continue;
         const current=typeof unityDecisionForStock==='function'?unityDecisionForStock(s,'technical'):null;
         if(!current||current.reasonCode==='missing-data'||current.action==='BLOCKED')continue;
+        if(current.action!=='SELL'){
+          await unityPaperClearTrigger(order,'Ausstiegssignal bei neuer Kursprüfung nicht mehr bestätigt');
+          await refresh();continue;
+        }
         const result=await unityPaperAtomicFill(order,s,'SELL',quote,fx,current);
         if(result.status==='filled'){
           await refresh();
@@ -626,7 +630,7 @@ function unityHomeDecision(s){
     if(d){
       const verifiedBuy=d.action==='BUY'&&d.reasonCode!=='risk-adjusted-entry';
       const action=verifiedBuy?(d.reasonCode==='value-led-entry'?'Kaufen · Teilposition':'Kaufen'):
-        d.action==='SELL'?'Verkaufen':d.positionQty>0?'Halten':'Abwarten';
+        d.action==='SELL'?'Verkaufen':d.positionQty>0?(d.action==='BLOCKED'?'Halten · Datenprüfung offen':'Halten'):'Abwarten';
       return {action,buy:verifiedBuy?action:'Kein neuer Einstieg',sell:d.action==='SELL'?'Verkaufen':'Kein bestätigter Verkauf',
         reason:(d.why||[]).slice(0,2).join(' '),technical:m?.trend||'–',confidence:d.confidence,
         index:m?.technicalIndex,rsi:m?.rsi,condition:d.trigger||d.invalidation};

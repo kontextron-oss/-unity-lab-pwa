@@ -197,8 +197,10 @@ function unityDeepDecision(s,base=null,candidate=null){
   // Missing evidence is neither silently ignored nor automatically treated as a
   // negative company verdict. It reduces the proposed test exposure. Explicit
   // risk/event vetos above still prevent every fresh entry.
-  const riskMultiplier=adverseIssuer||nearEarnings||(Number.isFinite(rr)&&rr<2)?0:investmentReady?(a.score>=80&&a.margin>=20&&coverage===6?1:.5):
+  const rawRiskMultiplier=adverseIssuer||nearEarnings||(Number.isFinite(rr)&&rr<2)?0:investmentReady?(a.score>=80&&a.margin>=20&&coverage===6?1:.5):
     valueOpportunity?(valueDiscountPct>=20&&a.t.rsi>=30?.25:.1):kind==='technical'&&eligible&&security<95?(coverage>=4?.5:.25):0;
+  const riskCeiling=security<=80?1:security<=90?.5:.25;
+  const riskMultiplier=Math.min(rawRiskMultiplier,riskCeiling);
   const riskTier=riskMultiplier>=1?'Normaler Einstieg':riskMultiplier>=.5?'Kleiner Einstieg':
     riskMultiplier>=.25?'Sehr kleine Testposition':riskMultiplier>0?'Früher Chanceneinstieg':'Kein Einstieg';
   const nextCondition=valueOpportunity?'Bewertungsgrenze bis '+unityPolicyFmt(valueEntryLimit,2)+' '+s.currency:

@@ -88,6 +88,10 @@ const core={
  assert.match(overview,/data-analyze/);
  assert.match(overview,/Alpha Grid/);
  assert.match(overview,/Missing Stock/);
+ // An official calendar date must survive loading the later cockpit module.
+ box.unityIssuerCalendarDecisionEvidence=()=>({earnings:{confirmed:true,date:new Date(Date.now()+20*86400000).toISOString().slice(0,10),sourceUrl:'https://investor.example.com/calendar'},fundamentals:{verified:false}});
+ assert.equal(run('unityIssuerDecisionEvidence(stocks()[0]).earnings.confirmed'),true);
+ delete box.unityIssuerCalendarDecisionEvidence;
  const panel=run('unityCockpitPanel(stocks()[0])');
  assert.match(panel,/Entscheidungsmoderator/);
  assert.match(panel,/Soziale Medien/);

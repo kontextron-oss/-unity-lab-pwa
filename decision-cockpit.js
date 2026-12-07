@@ -94,12 +94,28 @@ function unityIssuerDecisionEvidence(stock){
   const official=x=>typeof unityFundEvidenceSourceAllowed==='function'
     ?unityFundEvidenceSourceAllowed(item,x?.sourceUrl)
     :false;
-  return e?{
+  const primary=e?{
     fundamentals:{...e.fundamentals,verified:e.fundamentals?.verified===true&&fresh(e.fundamentals)&&official(e.fundamentals)},
     earnings:{...e.earnings,confirmed:e.earnings?.confirmed===true&&fresh(e.earnings)&&official(e.earnings)},
     guidance:{...e.guidance,verified:e.guidance?.verified===true&&fresh(e.guidance)&&official(e.guidance)},
     positionRisk:{...e.positionRisk,verified:e.positionRisk?.verified===true&&fresh(e.positionRisk)&&official(e.positionRisk)}
   }:null;
+  // The issuer-calendar module used to be overwritten by this global function.
+  // Merge the independent dated calendar instead of discarding its evidence.
+  const calendar=typeof unityIssuerCalendarDecisionEvidence==='function'?unityIssuerCalendarDecisionEvidence(stock):null;
+  const guide=typeof unityGuidanceEvidence==='function'?unityGuidanceEvidence(stock):null;
+  const future=x=>x?.confirmed===true&&Number.isFinite(Date.parse(x.date))&&Date.parse(x.date)>=Date.now()-86400000;
+  const dates=[primary?.earnings,calendar?.earnings].filter(future);
+  // A conflict must not silently become a later date (which could bypass a veto).
+  const earnings=dates.length?dates.sort((a,b)=>a.date.localeCompare(b.date))[0]:
+    {confirmed:false,date:'',sourceUrl:''};
+  if(!primary&&!calendar&&!guide)return null;
+  return {fundamentals:primary?.fundamentals?.verified?primary.fundamentals:
+      calendar?.fundamentals||{verified:false},
+    earnings,guidance:primary?.guidance?.verified?primary.guidance:guide?
+      {verified:true,sourceUrl:guide.sourceUrl,checkedAt:guide.reviewedAt,label:'Offizielle veröffentlichte Guidance; keine automatische positive Bewertung'}:
+      primary?.guidance||{verified:false},
+    positionRisk:primary?.positionRisk||null};
 }
 function unityCockpitInputs(stock){
   let item=null,marketOk=false,fundamentalOk=false,filing=null,issuerEvidence=null;

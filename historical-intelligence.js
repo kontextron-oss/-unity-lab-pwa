@@ -15,9 +15,9 @@ function unityHistoricalFreeze(stock,actual){
  const chosen=actual.security;
  if(!UNITY_HIST_LEVELS.includes(chosen))return null;
  // Both common analytical objects are computed once; the setting is not written.
- const shared={policyContext:{},base:typeof unityCalc==='function'?unityCalc(stock):null,candidate:typeof unityCandidate==='function'?unityCandidate(stock):null};
+ const shared={disableOptimizer:true,policyContext:{},base:typeof unityCalc==='function'?unityCalc(stock):null,candidate:typeof unityCandidate==='function'?unityCandidate(stock):null};
  const variants=UNITY_HIST_LEVELS.map(security=>{
-  const d=security===chosen?actual:unityDecisionForStock(stock,'strict',security,shared);
+  const d=security===chosen&&!actual.learningPolicy?actual:unityDecisionForStock(stock,'strict',security,shared);
   if(!d||!d.priceRef||d.priceRef.price!==actual.priceRef.price||d.priceRef.date!==actual.priceRef.date||
      d.priceRef.currency!==actual.priceRef.currency||d.priceRef.exchange!==actual.priceRef.exchange||d.positionQty>0)return null;
   return {security,action:d.action,reason:d.reasonCode,limit:Number.isFinite(d.entryLimit)?d.entryLimit:null,
@@ -29,7 +29,7 @@ function unityHistoricalFreeze(stock,actual){
  // valid alternative investment decisions. Each candidate cohort needs full evidence.
  const comparable=variants.every(v=>v.fundamentalReady===true&&v.reason!=='missing-data'&&v.reason!=='risk-adjusted-entry');
  const costs=typeof unityPaperPolicy==='function'?unityPaperPolicy():{spreadBps:10,slippageBps:15,feeEur:1};
- return {version:UNITY_HIST_VERSION,chosen,comparable,macroCovered:variants.every(v=>v.macroStatus!=='uncovered'),variants,costs:{spreadBps:costs.spreadBps,slippageBps:costs.slippageBps,feeEur:costs.feeEur},notionalEur:1000};
+ return {version:UNITY_HIST_VERSION,chosen,comparable,macroCovered:variants.every(v=>v.macroStatus==='covered'),variants,costs:{spreadBps:costs.spreadBps,slippageBps:costs.slippageBps,feeEur:costs.feeEur},notionalEur:1000};
 }
 function unityHistoricalSeries(item,stock,now=Date.now()){
  if(!item||item.dynamicExperimental||item.currency!==stock?.currency||!item.exchange)return [];
@@ -135,7 +135,7 @@ function unityHistoricalCohorts(stock,records,item=unityHistoricalItem(stock),no
   const startBm=bm.get(win.entry.date),endBm=bm.get(end.date);
   const bench=startBm>0&&endBm>0?(endBm/startBm-1)*100:NaN;
   const variants=replay.variants.map(v=>({security:v.security,...unityHistoricalModel(v,replay,win,20),benchmark:bench}));
-  cohorts.push({stockId:stock.id,date:row.day,end:end.date,macroCovered:replay.variants.every(v=>v.macroStatus!=='uncovered'),variants});lastEnd=end.date;
+  cohorts.push({stockId:stock.id,date:row.day,end:end.date,macroCovered:replay.variants.every(v=>v.macroStatus==='covered'),variants});lastEnd=end.date;
  }
  return cohorts;
 }

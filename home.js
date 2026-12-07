@@ -629,10 +629,10 @@ function unityHomeDecision(s){
     const d=unityDecisionForStock(s,'strict');
     if(d){
       const verifiedBuy=d.action==='BUY'&&d.reasonCode!=='risk-adjusted-entry';
-      const action=verifiedBuy?(d.reasonCode==='value-led-entry'?'Kaufen · Teilposition':'Kaufen'):
+      const action=verifiedBuy?((d.reasonCode==='value-led-entry'||d.macroStatus==='event')?'Kaufen · Teilposition':'Kaufen'):
         d.action==='SELL'?'Verkaufen':d.positionQty>0?(d.action==='BLOCKED'?'Halten · Datenprüfung offen':'Halten'):'Abwarten';
       return {action,buy:verifiedBuy?action:'Kein neuer Einstieg',sell:d.action==='SELL'?'Verkaufen':'Kein bestätigter Verkauf',
-        reason:(d.why||[]).slice(0,2).join(' '),technical:m?.trend||'–',confidence:d.confidence,
+        reason:(d.why||[]).slice(0,2).join(' ')+(d.macroStatus==='uncovered'?' Makrokalender nicht aktuell abgedeckt.':''),technical:m?.trend||'–',confidence:d.confidence,
         index:m?.technicalIndex,rsi:m?.rsi,condition:d.trigger||d.invalidation};
     }
   }
@@ -661,7 +661,7 @@ function unityHomeSignal(s){
     if(d){
       const why=(d.why||[]).slice(0,2).join(' ');
       if(d.action==='BUY'&&d.reasonCode!=='risk-adjusted-entry')
-        return {kind:'buy',label:d.reasonCode==='value-led-entry'?'Kaufen · Teilposition':'Kaufen',icon:'+',detail:why+' '+(d.trigger||''),rank:0};
+        return {kind:'buy',label:(d.reasonCode==='value-led-entry'||d.macroStatus==='event')?'Kaufen · Teilposition':'Kaufen',icon:'+',detail:why+' '+(d.trigger||''),rank:0};
       if(d.action==='SELL')return {kind:'sell',label:'Verkaufen',icon:'−',detail:why,rank:1};
       if(d.action==='HOLD'&&d.positionQty>0)return {kind:'hold',label:'Halten',icon:'=',detail:why,rank:2};
       if(d.action==='BUY')return {kind:'wait',label:'Abwarten · technische Testchance',icon:'·',detail:'Unternehmens- oder Bewertungsbelege noch offen. '+why,rank:3};
@@ -1108,6 +1108,14 @@ document.addEventListener('visibilitychange',unityHomeRefreshVisibleIfDue);
 if(typeof window!=='undefined'){
   window.addEventListener('focus',unityHomeRefreshVisibleIfDue);
   window.setInterval(unityHomeRefreshVisibleIfDue,60000);
+  if(typeof unityFocusMacro==='function'){
+    let lastMacroState='';
+    window.setInterval(()=>{
+      if(document.hidden)return;
+      const next=JSON.stringify(['EUR','USD','CAD'].map(currency=>{const m=unityFocusMacro({currency},Date.now(),typeof unityEntrySecurity==='function'?unityEntrySecurity():85);return [m.state,m.cap,m.active.map(e=>[e.id,e.phase])]}));
+      if(next!==lastMacroState){lastMacroState=next;unityAutoAnalysisSchedule('macro-clock');if(typeof render==='function'&&typeof db!=='undefined'&&db)render();}
+    },60000);
+  }
 }
 
 /* Automatic decision cycle. Public feed updates used to refresh the screen

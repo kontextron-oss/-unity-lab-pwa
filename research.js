@@ -31,6 +31,11 @@ function unityResearchItem(stock){
 function unityResearchRecent(stock){
   const item=unityResearchItem(stock);
   if(!unityResearchIsFresh(unityResearch)||!item||['source-unavailable','stale-previous'].includes(item.status))return null;
+  const candidates=(item.events||[]).filter(e=>{
+    const d=Date.parse(unityResearchDate(e.filedAt));
+    return Number.isFinite(d)&&d<=Date.now()&&!!unityResearchSourceLink(e.url);
+  });
+  if(typeof unityFocusRankSignals==='function')return unityFocusRankSignals(candidates)[0]?.event||null;
   const ev=(item.events||[]).find(e=>{
     const d=Date.parse(unityResearchDate(e.filedAt));
     return d<=Date.now()+86400000&&Date.now()-d<=8*86400000&&!!unityResearchSourceLink(e.url);

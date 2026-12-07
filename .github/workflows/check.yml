@@ -42,6 +42,7 @@ jobs:
           node --check home.js
           node --check readiness-audit.js
           node --check decision-engine.js
+          node --check adaptive-focus.js
           node --check paper-order-engine.js
           node --check worker/core.cjs
           node --check worker/demo-fixture.cjs
@@ -101,6 +102,8 @@ jobs:
         run: node tests/home.cjs
       - name: Test unified deterministic BUY/HOLD/SELL/BLOCKED and immutable local ledger
         run: node tests/decision-engine.cjs
+      - name: Test macro windows and adaptive forgetting without destructive changes
+        run: node tests/adaptive-focus.cjs
       - name: Test staged paper-order fills, atomic crash rollback and idempotent ledger
         run: node tests/paper-order-engine.cjs
       - name: Test platform-neutral synthetic runner, pause, quote veto and no duplicate trade

@@ -67,6 +67,8 @@ function unityDecisionReviewPanel(stock,records=[]){
       (history.average>=0?'+':'')+history.average.toFixed(1)+' %. Keine Kausalitäts- oder Erfolgsgarantie.</p>':
     '<p class="tiny muted">Noch keine auswertbaren 20-Handelstage-Ergebnisse für protokollierte Testkauf-Signale. Die Regeln werden nicht unkontrolliert verändert.</p>';
   const waiting=unityWaitingOutcomeSummary(stock,records);
+  const focus=unityFocusReviewForStock(stock,records);
+  const focusText=focus.length?'<p class="tiny muted">Adaptiver Lernfilter (Schattenprüfung): '+focus.map(f=>escf(f.rule)+': '+f.independentWindows+' unabhängige Zeitfenster; Beobachtung').join(' · ')+'. Keine ungeprüfte Regeländerung.</p>':'';
   const waitText='<p class="tiny muted"><b>Lernkontrolle Abwarten (ohne Risiko-/Datensperren):</b> '+
     waiting.map(w=>w.sessions+' Handelstage: '+(w.evaluated?w.higher+' teurere / '+w.lower+' günstigere Folgekurse von '+w.evaluated+'; Ø '+(w.average>=0?'+':'')+w.average.toFixed(1)+' %':'noch keine Auswertung')).join(' · ')+
     '. Kursvergleich, keine nachgewiesene Fehlentscheidung oder Renditegarantie. Die ursprünglichen Regeln werden nicht rückwirkend verändert.</p>';
@@ -77,7 +79,27 @@ function unityDecisionReviewPanel(stock,records=[]){
   }).join('');
   return '<section class="panel unity-review-panel" aria-label="UNITY Lernkontrolle">'+
     '<small>'+UNITY_REVIEW_VERSION+' · Ergebnisabgleich</small><h3>Lernkontrolle · 5 / 20 / 60 Handelstage</h3>'+
-    summary+waitText+
+    summary+waitText+focusText+
     (review.available?'<p class="tiny muted">Vergleich mit dem eingefrorenen Entscheidungs-Kurs '+escf(review.reference.toFixed(2)+' '+String(latest.decisionSnapshot?.priceRef?.currency||''))+' vom '+escf(review.date)+'. Die ursprüngliche Entscheidung wird nicht umgeschrieben.</p><ul>'+rows+'</ul>':'<p class="tiny muted">Für diesen archivierten Entscheidungsstand fehlt die vollständige Kursreferenz. Er bleibt sichtbar, wird aber nicht nachträglich bewertet.</p>')+
     '</section>';
+}
+
+function unityFocusReviewForStock(stock,records=[],now=Date.now()){
+ if(typeof unityFocusLearning!=='function'||typeof unityBenchmarkItem!=='function')return [];
+ const benchmark=unityBenchmarkItem(),bm=new Map((benchmark?.points||[]).map(p=>[String(p.date),Number(p.close)]));
+ // Compare only like currencies; do not silently mistake FX for skill.
+ if(!benchmark||benchmark.currency!==stock?.currency)return [];
+ const samples=[];
+ for(const r of Array.isArray(records)?records:[]){
+  const d=r?.decisionSnapshot||r;
+  if(r?.mode!=='strict'||!['BUY','HOLD'].includes(d.action)||!['fundamentally-approved','value-led-entry','no-entry'].includes(d.reasonCode))continue;
+  if(d.action==='HOLD'&&Number(d.positionQty||0)>0)continue;
+  const v=unityDecisionReview(r,stock),p=v.checkpoints.find(x=>x.sessions===20);
+  if(!v.available||p?.state!=='completed'||!Number.isFinite(p.change)||Date.parse(p.point.date)>now)continue;
+  const start=bm.get(v.date),end=bm.get(p.point.date);
+  if(!(start>0&&end>0))continue;
+  const excess=p.change-(end/start-1)*100;
+  samples.push({eligible:true,rule:d.reasonCode,date:v.date,instrumentId:stock.id,excess:d.action==='HOLD'?-excess:excess});
+ }
+ return unityFocusLearning(samples,now);
 }

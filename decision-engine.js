@@ -2,7 +2,7 @@
 /* UNITY 0.15.1 – unified, reproducible paper-decision engine.
  * This module is deliberately read-only during evaluation.
  * No quote is a live executable market order; no broker approval exists. */
-const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.19 RC1';
+const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.20 RC1';
 const UNITY_DECISION_REVIEW_CHECKPOINTS=Object.freeze([5,20,60]);
 const UNITY_DECISION_ACTIONS={BUY:'Kaufen',SELL:'Verkaufen',HOLD:'Halten / Abwarten',BLOCKED:'Blockiert'};
 const unityDecisionSafeNum=v=>v===null||v===undefined||v===''?NaN:Number(v);
@@ -15,8 +15,11 @@ function unityDecisionResolve(input){
   const missing=unityDecisionCleanList(input?.missing);
   const hard=unityDecisionCleanList(input?.hardVeto);
   const deep=input?.deep||null,signal=input?.technicalSignal||{kind:'data'};
-  const multiplier=Number.isFinite(unityDecisionSafeNum(input?.riskMultiplier))?
+  const uncappedMultiplier=Number.isFinite(unityDecisionSafeNum(input?.riskMultiplier))?
     Math.max(0,Math.min(1,unityDecisionSafeNum(input.riskMultiplier))):0;
+  const macro=input?.macro||null;
+  const macroCap=Number.isFinite(macro?.cap)?Math.max(0,Math.min(1,macro.cap)):1;
+  const multiplier=Math.min(uncappedMultiplier,macroCap);
   const configuredCapital=Number.isFinite(unityDecisionSafeNum(input?.capitalEur))&&unityDecisionSafeNum(input.capitalEur)>0?
     Number(input.capitalEur):null;
   const suggestedCapital=configuredCapital&&multiplier>0?
@@ -29,7 +32,7 @@ function unityDecisionResolve(input){
     trigger:'',invalidation:'Bei neuer, verifizierter Datenlage erneut prüfen',
     capitalPct:null, // retained as a null compatibility field, no percent-based trading
     capitalEur:configuredCapital,suggestedCapitalEur:suggestedCapital,riskMultiplier:multiplier,
-    riskTier:String(input?.riskTier||''),entryLimit:Number.isFinite(unityDecisionSafeNum(input?.entryLimit))?Number(input.entryLimit):null,
+    riskTier:String(input?.riskTier||''),macroStatus:macro?.state||'uncovered',macroNote:macro?.note||'',entryLimit:Number.isFinite(unityDecisionSafeNum(input?.entryLimit))?Number(input.entryLimit):null,
     reviewPlan:UNITY_DECISION_REVIEW_CHECKPOINTS.map(sessions=>({sessions,label:sessions+' Handelstage'})),
     why:[],reasonCode:'missing-data',sourceRefs:Array.isArray(input?.sourceRefs)?input.sourceRefs.map(e=>({
       key:String(e.key||''),status:String(e.status||''),stamp:String(e.stamp||''),source:String(e.source||'')})):[],
@@ -45,7 +48,7 @@ function unityDecisionResolve(input){
   else if(priceOk&&m==='technical')base.confidence='Nur technisches Signal – keine Anlagefreigabe';
   const decide=(action,reason,why,trigger='',invalid='Bei verändertem Befund erneut prüfen')=>({
     ...base,action,label:UNITY_DECISION_ACTIONS[action],reasonCode:reason,
-    why:unityDecisionCleanList(why),trigger,invalidation:invalid,
+    why:unityDecisionCleanList([...((action==='BUY'||reason==='macro-window')&&macro?.state==='event'?[macro.note]:[]),...why]),trigger,invalidation:invalid,
     veto:hard,technicalEligible:m==='technical'&&action==='BUY',
     testActionEligible:(action==='SELL'&&priceOk)||(action==='BUY'&&priceOk&&hard.length===0)
   });
@@ -71,6 +74,11 @@ function unityDecisionResolve(input){
   }
   if(hard.length)return decide('BLOCKED','risk-veto',hard,
     '', 'Nur eine belegte Änderung der Risikofaktoren hebt das Veto auf');
+  // Known macro events limit NEW exposure, not existing positions or verified exits.
+  // Technical-only test orders are paused in the event window because their
+  // sizing path does not carry a fundamental risk budget.
+  if(position===0&&macro?.state==='event'&&(macroCap===0||m==='technical'))
+    return decide('BLOCKED','macro-window',[macro.note,'Neuer Einstieg gemäß Sicherheitsanspruch im Ereignisfenster nicht freigegeben.'],'Nach Ereignis und neuen Kursdaten erneut prüfen');
   if(m==='technical'){
     if(input?.technicalReady!==true)return decide('BLOCKED','missing-data',
       ['Für eine belastbare technische Einordnung fehlen mindestens 200 gültige Börsentage',...missing]);
@@ -206,7 +214,8 @@ function unityDecisionForStock(s,mode='strict'){
   const currentBuy=typeof unityAutoBuy==='function'?unityAutoBuy(s):null;
   const euro=currentBuy?.mode===chosen&&typeof unityAutoEurAmount==='function'?
     unityAutoEurAmount(currentBuy):NaN;
-  const input={mode:chosen,positionQty:qty,quoteValid:valid,
+  const macro=typeof unityFocusMacro==='function'?unityFocusMacro(s,now,typeof unityEntrySecurity==='function'?unityEntrySecurity():85):null;
+  const input={macro,mode:chosen,positionQty:qty,quoteValid:valid,
     priceRef:ref,technicalReady,technicalSignal,technicalExit,exitLimit,
     entryLimit:chosen==='technical'?technicalLimit:
       valueDiscountVerified?valueLimit:strictLimitOk?strictLimit:Number.isFinite(fair)&&fair>0?NaN:upper,
@@ -217,7 +226,7 @@ function unityDecisionForStock(s,mode='strict'){
     riskTier:chosen==='strict'?String(deep?.riskTier||''):'Technische Testsimulation',
     missing:unityDecisionCleanList(missing),hardVeto:blockers,
     sourceRefs:Object.values(readiness?.fields||{}).map(f=>({key:f.key,status:f.status,
-      stamp:f.stamp,source:f.source})),
+      stamp:f.stamp,source:f.source})).concat((macro?.active||[]).map(e=>({key:e.id,status:e.phase,stamp:e.at,source:e.source}))),
     signalAt:x?.date||'',dataStatus:!valid?(quality?.level||'missing'):
       chosen==='strict'&&missing.length?'incomplete':'ready'};
   return unityDecisionResolve(input);
@@ -274,7 +283,7 @@ function unityDecisionPanel(s){
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   const previous=archived.slice(0,3);
   let h='<section class="panel unity-engine-panel" aria-label="Verbindliche UNITY-Entscheidung">'+
-    '<small>UNITY 0.19 RC1 · Hierarchisches Entscheidungssystem</small>'+
+    '<small>UNITY 0.20 RC1 · Hierarchisches Entscheidungssystem</small>'+
     '<h3>Entscheidung: <span class="unity-engine-action '+style(deep)+'">'+escf(label(deep))+'</span></h3>'+
     '<p class="tiny muted">Strenge Anlageprüfung · Datenstatus '+escf(deep.dataStatus)+' · Scoreband '+escf(deep.scoreBand)+
     ' · Konfidenz '+escf(deep.confidence)+'</p>'+renderReasons(deep)+

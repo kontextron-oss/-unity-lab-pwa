@@ -23,6 +23,7 @@ const packet={
   }
 };
 const encryptedObj=x=>JSON.parse(JSON.stringify(x));
+const alterCiphertext=s=>(s[0]==='A'?'B':'A')+s.slice(1);
 (async()=>{
   const sealed=await protocol.seal(packet,digest);
   assert.equal(safe.ITERATIONS>=250000,true);
@@ -49,7 +50,7 @@ const encryptedObj=x=>JSON.parse(JSON.stringify(x));
   assert.notEqual(second.ciphertext,outer.ciphertext);
   await assert.rejects(safe.decrypt(outer,'wrong-passphrase-000',nodeCrypto.webcrypto,protocol,digest),
     /Falsches Passwort oder Datei verändert/);
-  for(const [field,value] of [['ciphertext','A'+outer.ciphertext.slice(1)],
+  for(const [field,value] of [['ciphertext',alterCiphertext(outer.ciphertext)],
     ['purpose','allow-execution'],['iterations',1],['algorithm','AES-128-CBC'],['schema',99],
     ['iv','AAAA'],['salt','BBBB']]){
     const altered={...outer,[field]:value};
@@ -92,7 +93,7 @@ const encryptedObj=x=>JSON.parse(JSON.stringify(x));
     assert.equal(local.executionEnabled,false);
     assert.equal(local.privateOrdersStored,false);
     assert.equal(local.differences[1].conflicts,0);
-    fs.writeFileSync(b,JSON.stringify({...second,ciphertext:'AA'+second.ciphertext.slice(2)}));
+    fs.writeFileSync(b,JSON.stringify({...second,ciphertext:alterCiphertext(second.ciphertext)}));
     await assert.rejects(inspector.inspect(b,undefined,provider),
       /Falsches Passwort oder Datei verändert/);
   }finally{fs.rmSync(temporary,{recursive:true,force:true})}

@@ -27,17 +27,21 @@ function depotMarket(s){
   const full=typeof unityMarketForStock==='function'?unityMarketForStock(s):(typeof unityMarketItem==='function'?unityMarketItem(s.isin):null);
   const short=!full&&typeof unityReferenceQuoteItem==='function'?unityReferenceQuoteItem(s):null;
   const item=full||short;
-  if(!item||!(Number(item.price)>0)||item.currency!==s.currency)return null;
-  const quality=typeof unityDataQuality==='function'&&full?unityDataQuality(item,s.isin):null;
-  const experimental=!!item.dynamicExperimental||!!short;
-  if(full&&!experimental&&!quality?.canCompare)return null;
-  if(typeof unityBusinessDaysSince==='function'){
-    const age=unityBusinessDaysSince(item.date);
-    if(!Number.isFinite(age)||age>2)return null;
-  }else if(!/^\d{4}-\d{2}-\d{2}$/.test(String(item.date||'')))return null;
   const display=typeof unityDisplayQuote==='function'?unityDisplayQuote(s):null;
   const usePilot=display?.precision==='15m-bar'&&display.currency===s.currency&&
-    Number(display.price)>0&&String(display.date||'')>=String(item.date);
+    Number(display.price)>0&&(!item||String(display.date||'')>=String(item.date));
+  const quality=typeof unityDataQuality==='function'&&full?unityDataQuality(item,s.isin):null;
+  const experimental=!!item?.dynamicExperimental||!!short;
+  // A fresh identity-checked intraday mark may value holdings even if the
+  // slower daily file failed. It cannot grant an investment or real order.
+  if(!usePilot){
+    if(!item||!(Number(item.price)>0)||item.currency!==s.currency)return null;
+    if(full&&!experimental&&!quality?.canCompare)return null;
+    if(typeof unityBusinessDaysSince==='function'){
+      const age=unityBusinessDaysSince(item.date);
+      if(!Number.isFinite(age)||age>2)return null;
+    }else if(!/^\d{4}-\d{2}-\d{2}$/.test(String(item.date||'')))return null;
+  }
   const market=usePilot?display:item;
   const fx=typeof unityEuroRate==='function'?unityEuroRate(s.currency):(s.currency==='EUR'?{rate:1,source:'EUR',date:new Date().toISOString().slice(0,10)}:null);
   if(!fx||!(Number(fx.rate)>0)||!Number.isFinite(Number(fx.rate)))return null;

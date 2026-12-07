@@ -65,7 +65,7 @@ function unityReadinessEvidence(s){
     reportStatus==='source-unavailable'?'failed':'missing');
   const cal=typeof unityIssuerCalendarItem==='function'?unityIssuerCalendarItem(s):null;
   const calFresh=typeof unityIssuerCalendarFresh==='function'&&unityIssuerCalendarFresh();
-  const manual=typeof cache!=='undefined'?(cache.fundamentals||[]).find(row=>row.id===s.id)||{}:{};
+  const manual=typeof unityDecisionFundamentals==='function'?unityDecisionFundamentals(s):typeof cache!=='undefined'?(cache.fundamentals||[]).find(row=>row.id===s.id)||{}:{};
   const issuerDate=calFresh&&cal?.status==='confirmed-future-earnings'?String(cal.nextEarnings||''):'';
   const manualDate=manual.earningsConfirmed===true?String(manual.earningsDate||''):'';
   const earningsDate=issuerDate||manualDate;

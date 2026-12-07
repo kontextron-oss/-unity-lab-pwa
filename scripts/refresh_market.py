@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from zoneinfo import ZoneInfo
 
 EXTRA_STOCKS = [
     ("CH0012221716", "ABBN.SW", "CHF", "ABB"),
@@ -150,6 +151,27 @@ def get_chart(symbol):
             time.sleep(0.3)
     raise RuntimeError(f"Both chart hosts unavailable: {symbol}")
 
+def completed_daily_points(chart, now):
+    meta=chart.get("meta") or {}
+    try: tz=ZoneInfo(str(meta.get("exchangeTimezoneName") or "UTC"))
+    except Exception: tz=dt.timezone.utc
+    local_today=now.astimezone(tz).date()
+    regular=(meta.get("currentTradingPeriod") or {}).get("regular") or {}
+    end=regular.get("end")
+    end_day=dt.datetime.fromtimestamp(end,tz).date() if isinstance(end,(int,float)) and end>0 else None
+    stamps=chart.get("timestamp") or []
+    closes=(((chart.get("indicators") or {}).get("quote") or [{}])[0]).get("close") or []
+    points=[]
+    for ts,close in zip(stamps,closes):
+        if not isinstance(ts,(float,int)) or ts>now.timestamp() or not isinstance(close,(float,int)) or not 0<close<1e8:continue
+        day=dt.datetime.fromtimestamp(ts,tz).date()
+        if day>local_today:continue
+        # If today's regular session end is not explicitly known and passed,
+        # do not treat a partial daily candle as EOD.
+        if day==local_today and (end_day!=day or end+300>now.timestamp()):continue
+        points.append({"date":day.isoformat(),"close":round(float(close),5)})
+    return sorted({x["date"]:x for x in points}.values(),key=lambda x:x["date"])
+
 def build():
     previous = {}
     run_at = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
@@ -170,16 +192,7 @@ def build():
                 raise ValueError(f"symbol mismatch: {actual_symbol} != {symbol}")
             if currency != expected_currency:
                 raise ValueError(f"currency mismatch: {currency} != {expected_currency}")
-            timestamps = chart.get("timestamp") or []
-            q = ((chart.get("indicators") or {}).get("quote") or [{}])[0]
-            closes = q.get("close") or []
-            points = []
-            for ts, close in zip(timestamps, closes):
-                if not isinstance(close, (float, int)) or not 0 < close < 1e8:
-                    continue
-                day = dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc).date().isoformat()
-                points.append({"date": day, "close": round(float(close), 5)})
-            points = sorted({x["date"]: x for x in points}.values(), key=lambda x: x["date"])
+            points = completed_daily_points(chart, dt.datetime.now(dt.timezone.utc))
             # Preserve up to six calendar years; never fabricate pre-IPO data.
             cutoff = (dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=366*6)).isoformat()
             points = [p for p in points if p["date"] >= cutoff]
@@ -208,6 +221,7 @@ def build():
                 "source": "Yahoo Finance chart (unofficial delayed reference)",
                 "lastSuccessfulFetchAt": run_at,
                 "quotePrecision": "day",
+                "completedSessionOnly": True,
             }
             print(f"OK {name}: {latest['close']} {currency} ({latest['date']})", flush=True)
         except Exception as ex:

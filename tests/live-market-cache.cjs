@@ -38,7 +38,7 @@ const cached={
  async addAll(){},
 };
 const fakeCaches={
- async open(name){assert.equal(name,'unity-lab-v0.23.0-rc1-public-20261207');return cached},
+ async open(name){assert.equal(name,'unity-lab-v0.24.0-rc1-performance-20261207');return cached},
  async match(req){return matching(oldCache,req)||matching(currentCache,req)}
 };
 const fakeFetch=async(request,opts)=>{
@@ -87,9 +87,9 @@ function request(url){
  assert.equal(intr.status,200,'intraday data uses network first');
  assert.equal(cachePuts.at(-1),key('./data/intraday.json'));
  const staticScript=new Response('/* precached */',{status:200});
- currentCache.set(key('./home.js?v=0.17.6-sixyear-default-20261125&rc=0231'),staticScript);
+ currentCache.set(key('./home.js?v=0.17.6-sixyear-default-20261125&rc=0241'),staticScript);
  const beforeStatic=networkFetchCount;
- const staticResult=await request('./home.js?v=0.17.6-sixyear-default-20261125&rc=0231');
+ const staticResult=await request('./home.js?v=0.17.6-sixyear-default-20261125&rc=0241');
  assert.match(await staticResult.text(),/precached/);
  assert.equal(networkFetchCount,beforeStatic,'unchanged scripts remain cache first');
  assert.doesNotMatch(home,/badge\.textContent\s*=\s*'0\.16\.5'/);
@@ -122,13 +122,15 @@ function request(url){
  vm.runInContext(intraday,intrCtx);
  vm.runInContext('unityIntraday={items:{[testPilot.isin]:testPilot}}',intrCtx);
  let displayed=vm.runInContext('unityDisplayQuote(CATALOG[0])',intrCtx);
- const nowUtc=new Date(),marketOpen=nowUtc.getUTCDay()>=1&&nowUtc.getUTCDay()<=5&&
-  nowUtc.getUTCHours()+nowUtc.getUTCMinutes()/60>=8&&nowUtc.getUTCHours()+nowUtc.getUTCMinutes()/60<16.6;
- assert.equal(displayed.price,marketOpen?102:100,'intraday is used only during the Swiss session');
- assert.equal(displayed.precision,marketOpen?'15m-bar':'day');
+ // Fresh bars remain useful as an indicative mark after the session closes.
+ assert.equal(displayed.price,102,'fresh indicative bar outranks an unconfirmed daily candle');
+ assert.equal(displayed.precision,'15m-bar');
  intrCtx.newerDaily=minus(5);
  vm.runInContext('unityMarketForStock=()=>({...CATALOG[0],price:100,date:testPilot.quotedAt.slice(0,10),lastSuccessfulFetchAt:newerDaily})',intrCtx);
  displayed=vm.runInContext('unityDisplayQuote(CATALOG[0])',intrCtx);
- assert.equal(displayed.price,100,'an even newer daily reference outranks the pilot');
+ assert.equal(displayed.price,102,'download time does not establish a completed close');
+ vm.runInContext('unityMarketForStock=()=>({...CATALOG[0],price:100,date:testPilot.quotedAt.slice(0,10),completedSessionOnly:true,lastSuccessfulFetchAt:newerDaily})',intrCtx);
+ displayed=vm.runInContext('unityDisplayQuote(CATALOG[0])',intrCtx);
+ assert.equal(displayed.price,100,'completed same-session daily close outranks the pilot');
  console.log('UNITY market cache: fresh network beats old iPhone cache, canonical offline data, HTTP/offline resilience, version label, foreground refresh and same-day intraday precedence all pass.');
 })().catch(err=>{console.error(err);process.exitCode=1});

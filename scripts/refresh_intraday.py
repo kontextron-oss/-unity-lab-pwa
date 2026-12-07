@@ -18,6 +18,14 @@ PILOT = [
     ("FR0000121972", "SU.PA", "EUR", "Schneider Electric"),
     ("DE000ENER6Y0", "ENR.DE", "EUR", "Siemens Energy"),
     ("DE0006231004", "IFX.DE", "EUR", "Infineon"),
+    ("DE0007236101", "SIE.DE", "EUR", "Siemens"),
+    ("FR0010307819", "LR.PA", "EUR", "Legrand"),
+    ("IT0004176001", "PRY.MI", "EUR", "Prysmian"),
+    ("DE000A0D6554", "NDX1.DE", "EUR", "Nordex"),
+    ("IE00B8KQN827", "ETN", "USD", "Eaton"),
+    ("US92537N1081", "VRT", "USD", "Vertiv"),
+    ("US36828A1016", "GEV", "USD", "GE Vernova"),
+    ("US74762E1029", "PWR", "USD", "Quanta Services"),
 ]
 
 def fetch_chart(symbol):
@@ -58,7 +66,7 @@ def extract_quote(chart, isin, symbol, currency, name, now):
     for stamp, close in zip(stamps, closes):
         if not isinstance(stamp, (int, float)) or not isinstance(close, (float, int)):
             continue
-        if not 0 < close < 1e8 or stamp > now.timestamp() + 60:
+        if not 0 < close < 1e8 or stamp + 900 > now.timestamp() + 60:
             continue
         bars.append((int(stamp), float(close)))
     bars.sort()
@@ -77,7 +85,7 @@ def extract_quote(chart, isin, symbol, currency, name, now):
     }
 
 def build():
-    print('Pilot: four European symbols; timestamps reflect 15m bars, not guaranteed exchange latency.', flush=True)
+    print('Pilot: twelve European and US core symbols; timestamps reflect 15m bars, not guaranteed exchange latency.', flush=True)
     now = dt.datetime.now(dt.timezone.utc)
     previous = {}
     if OUTPUT.exists():
@@ -101,7 +109,7 @@ def build():
     payload = {
         "schemaVersion": 1,
         "generatedAt": now.isoformat(timespec="seconds"),
-        "scope": "Four European pilot stocks; 15m chart bars, NOT guaranteed 15-minute-delayed quotes",
+        "scope": "Twelve European and US core stocks; 15m chart bars, NOT guaranteed 15-minute-delayed quotes",
         "source": "Unofficial Yahoo Finance chart; no accuracy, availability or licensing guarantee",
         "successfulSymbols": len(PILOT) - len(errors),
         "failedSymbols": len(errors),

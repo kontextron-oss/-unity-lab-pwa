@@ -2,7 +2,7 @@
 /* UNITY 0.15.1 – unified, reproducible paper-decision engine.
  * This module is deliberately read-only during evaluation.
  * No quote is a live executable market order; no broker approval exists. */
-const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.23 RC1';
+const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.24 RC1';
 const UNITY_DECISION_REVIEW_CHECKPOINTS=Object.freeze([5,20,60]);
 const UNITY_DECISION_ACTIONS={BUY:'Kaufen',SELL:'Verkaufen',HOLD:'Halten / Abwarten',BLOCKED:'Blockiert'};
 const unityDecisionSafeNum=v=>v===null||v===undefined||v===''?NaN:Number(v);
@@ -179,7 +179,7 @@ function unityDecisionForStock(s,mode='strict',securityOverride=null,shared=null
   const technicalLimit=Number(technicalSignal?.high),exitLimit=typeof unityAutoExitZone==='function'?unityAutoExitZone(s):NaN;
   const technicalExit=valid&&qty>0&&Number.isFinite(Number(exitLimit))&&Number(exitLimit)>0&&
     Number(x.price)<=Number(exitLimit);
-  const userFund=typeof cache!=='undefined'?(cache.fundamentals||[]).find(f=>f.id===s.id)||null:null;
+  const userFund=typeof unityDecisionFundamentals==='function'?unityDecisionFundamentals(s):typeof cache!=='undefined'?(cache.fundamentals||[]).find(f=>f.id===s.id)||null:null;
   const fair=unityDecisionSafeNum(userFund?.fairValue);
   const upper=unityDecisionSafeNum(deep?.entryUpper),lower=unityDecisionSafeNum(deep?.entryLower);
   const requiredDiscount=Number.isFinite(Number(deep?.minValueDiscount))?Number(deep.minValueDiscount):10;
@@ -290,7 +290,7 @@ function unityDecisionPanel(s){
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   const previous=archived.slice(0,3);
   let h='<section class="panel unity-engine-panel" aria-label="Verbindliche UNITY-Entscheidung">'+
-    '<small>UNITY 0.23 RC1 · Hierarchisches Entscheidungssystem</small>'+
+    '<small>UNITY 0.24 RC1 · Hierarchisches Entscheidungssystem</small>'+
     '<h3>Entscheidung: <span class="unity-engine-action '+style(deep)+'">'+escf(label(deep))+'</span></h3>'+
     '<p class="tiny muted">Strenge Anlageprüfung · Datenstatus '+escf(deep.dataStatus)+' · Scoreband '+escf(deep.scoreBand)+
     ' · Konfidenz '+escf(deep.confidence)+'</p>'+renderReasons(deep)+

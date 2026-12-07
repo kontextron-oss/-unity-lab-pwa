@@ -11,7 +11,7 @@ const valuation=fs.readFileSync('valuation-scenarios.js','utf8');
 const originalStores=['instruments','quotes','transactions','strategies','audit',
  'fundamentals','histories','analyses','settings'];
 const rc='0.25.0-rc1-issuer-20261207';
-const cacheRc='0.17.0-rc1';
+const cacheRc='0.17.0-rc1&rc=0251';
 const evidence=[
  './data/issuer-guidance.json',
  './data/valuation-assumptions.json',

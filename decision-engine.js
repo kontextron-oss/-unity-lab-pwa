@@ -172,7 +172,7 @@ function unityDecisionForStock(s,mode='strict',securityOverride=null,shared=null
   const ref=x?{price:Number(x.price),currency:x.currency,exchange:x.exchange,date:x.date,
     source:x.source||x.providerSymbol||'Verzögerter Börsenschlusskurs'}:null;
   const readiness=typeof unityReadinessEvidence==='function'?unityReadinessEvidence(s):null;
-  const deep=chosen==='strict'&&typeof unityDeepDecision==='function'?unityDeepDecision(s,shared?.base||null,shared?.candidate||null,security):null;
+  const deep=chosen==='strict'&&typeof unityDeepDecision==='function'?unityDeepDecision(s,shared?.base||null,shared?.candidate||null,security,shared?.policyContext||null):null;
   const position=typeof depotPosition==='function'?depotPosition(s):null;
   const qty=Number(position?.qty)||0;
   const technicalSignal=typeof unityPullbackAlert==='function'?unityPullbackAlert(s):{kind:'data'};

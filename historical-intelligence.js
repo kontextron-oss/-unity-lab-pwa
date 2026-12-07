@@ -15,7 +15,7 @@ function unityHistoricalFreeze(stock,actual){
  const chosen=actual.security;
  if(!UNITY_HIST_LEVELS.includes(chosen))return null;
  // Both common analytical objects are computed once; the setting is not written.
- const shared={base:typeof unityCalc==='function'?unityCalc(stock):null,candidate:typeof unityCandidate==='function'?unityCandidate(stock):null};
+ const shared={policyContext:{},base:typeof unityCalc==='function'?unityCalc(stock):null,candidate:typeof unityCandidate==='function'?unityCandidate(stock):null};
  const variants=UNITY_HIST_LEVELS.map(security=>{
   const d=security===chosen?actual:unityDecisionForStock(stock,'strict',security,shared);
   if(!d||!d.priceRef||d.priceRef.price!==actual.priceRef.price||d.priceRef.date!==actual.priceRef.date||
@@ -27,9 +27,9 @@ function unityHistoricalFreeze(stock,actual){
  if(variants.some(v=>!v))return null;
  // Technical-only/missing-data snapshots are still recorded but not treated as
  // valid alternative investment decisions. Each candidate cohort needs full evidence.
- const comparable=variants.every(v=>v.fundamentalReady===true&&v.reason!=='missing-data'&&v.reason!=='risk-adjusted-entry'&&v.macroStatus!=='uncovered');
+ const comparable=variants.every(v=>v.fundamentalReady===true&&v.reason!=='missing-data'&&v.reason!=='risk-adjusted-entry');
  const costs=typeof unityPaperPolicy==='function'?unityPaperPolicy():{spreadBps:10,slippageBps:15,feeEur:1};
- return {version:UNITY_HIST_VERSION,chosen,comparable,variants,costs:{spreadBps:costs.spreadBps,slippageBps:costs.slippageBps,feeEur:costs.feeEur},notionalEur:1000};
+ return {version:UNITY_HIST_VERSION,chosen,comparable,macroCovered:variants.every(v=>v.macroStatus!=='uncovered'),variants,costs:{spreadBps:costs.spreadBps,slippageBps:costs.slippageBps,feeEur:costs.feeEur},notionalEur:1000};
 }
 function unityHistoricalSeries(item,stock,now=Date.now()){
  if(!item||item.dynamicExperimental||item.currency!==stock?.currency||!item.exchange)return [];
@@ -47,7 +47,7 @@ function unityHistoricalSeries(item,stock,now=Date.now()){
 function unityHistoricalItem(stock){
  return typeof unityMarketForStock==='function'?unityMarketForStock(stock):(typeof unityMarketItem==='function'?unityMarketItem(stock.isin):null);
 }
-function unityHistoricalRecords(stock,records,now=Date.now()){
+function unityHistoricalRecords(stock,records,now=Date.now(),byAction=false){
  const ordered=(Array.isArray(records)?records:[]).filter(r=>r?.kind==='unity-decision-ledger-v1'&&r.instrumentId===stock.id&&r.mode==='strict')
   .sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));
  const seen=new Set(),out=[];
@@ -56,8 +56,9 @@ function unityHistoricalRecords(stock,records,now=Date.now()){
   if(!d||!observed||!quoted||quoted>observed||!Number.isFinite(stamp)||stamp>now||d.priceRef.currency!==stock.currency||!(Number(d.priceRef.price)>0))continue;
   // First actual decision per instrument and observation date, not multiple
   // views/slider changes selected retrospectively by their outcome.
-  if(seen.has(observed))continue;
-  seen.add(observed);out.push({record:r,decision:d,day:observed,quoted});
+  const key=byAction?observed+'|'+d.action+'|'+(Number(d.positionQty)>0?'held':'new') : observed;
+  if(seen.has(key))continue;
+  seen.add(key);out.push({record:r,decision:d,day:observed,quoted});
  }
  return out;
 }
@@ -74,7 +75,7 @@ function unityHistoricalWindow(row,points,item){
  return {entry:points[first],following:points.slice(first)};
 }
 function unityHistoricalActual(stock,records,item=unityHistoricalItem(stock),now=Date.now()){
- const points=unityHistoricalSeries(item,stock,now),rows=unityHistoricalRecords(stock,records,now);
+ const points=unityHistoricalSeries(item,stock,now),rows=unityHistoricalRecords(stock,records,now,true);
  const outcomes=[];
  for(const row of rows){
   const d=row.decision;
@@ -99,7 +100,7 @@ function unityHistoricalValidReplay(x){
  return x?.version===UNITY_HIST_VERSION&&x.comparable===true&&x.notionalEur===1000&&UNITY_HIST_LEVELS.includes(x.chosen)&&
  Array.isArray(x.variants)&&x.variants.length===7&&UNITY_HIST_LEVELS.every((n,i)=>{
   const v=x.variants[i];return v.security===n&&v.fundamentalReady===true&&['BUY','HOLD','BLOCKED'].includes(v.action)&&
-    Number.isFinite(v.multiplier)&&v.multiplier>=0&&v.multiplier<=1&&v.macroStatus!=='uncovered'&&
+    Number.isFinite(v.multiplier)&&v.multiplier>=0&&v.multiplier<=1&&
     v.reason!=='missing-data'&&v.reason!=='risk-adjusted-entry'&&
     (v.action!=='BUY'||(v.eligible===true&&Number.isFinite(v.limit)&&v.limit>0&&v.multiplier>0&&['fundamentally-approved','value-led-entry'].includes(v.reason)));
  })&&Number.isFinite(x.costs?.spreadBps)&&x.costs.spreadBps>=0&&x.costs.spreadBps<=200&&
@@ -134,7 +135,7 @@ function unityHistoricalCohorts(stock,records,item=unityHistoricalItem(stock),no
   const startBm=bm.get(win.entry.date),endBm=bm.get(end.date);
   const bench=startBm>0&&endBm>0?(endBm/startBm-1)*100:NaN;
   const variants=replay.variants.map(v=>({security:v.security,...unityHistoricalModel(v,replay,win,20),benchmark:bench}));
-  cohorts.push({stockId:stock.id,date:row.day,end:end.date,variants});lastEnd=end.date;
+  cohorts.push({stockId:stock.id,date:row.day,end:end.date,macroCovered:replay.variants.every(v=>v.macroStatus!=='uncovered'),variants});lastEnd=end.date;
  }
  return cohorts;
 }
@@ -158,9 +159,10 @@ function unityHistoricalCompare(cohorts){
  const levels=UNITY_HIST_LEVELS.map(security=>({security,all:aggregate(blocks,security),train:aggregate(train,security),validation:aggregate(validation,security)}));
  // Do not rank/promote a security setting on a small sample. Even sufficient
  // counts warrant a separate untouched test and actual portfolio simulation.
- const enough=train.length>=12&&validation.length>=8;
- return {blocks:blocks.length,train:train.length,validation:validation.length,levels,ready:enough,
-  conclusion:enough?'Ausreichend für vertiefte, unabhängige Strategieprüfung; keine automatische Übernahme.':'Noch zu wenige unabhängige Zeitfenster für eine belastbare Kalibrierung.',autoChanged:false};
+ const limitedMacro=blocks.flat().filter(c=>c.macroCovered!==true).length;
+ const enough=train.length>=12&&validation.length>=8&&limitedMacro===0;
+ return {blocks:blocks.length,train:train.length,validation:validation.length,levels,limitedMacro,ready:enough,
+  conclusion:enough?'Ausreichend für vertiefte, unabhängige Strategieprüfung; keine automatische Übernahme.':'Noch keine belastbare Kalibrierung: Stichprobe oder Makroabdeckung unzureichend.',autoChanged:false};
 }
 function unityHistoricalStockPanel(stock){
  if(typeof cache==='undefined'||!Array.isArray(cache.analyses))return '';
@@ -172,7 +174,7 @@ function unityHistoricalStockPanel(stock){
   '<p class="tiny muted">Tatsächlich protokollierte Entscheidungen. Folgekurs ab nächstem beobachteten Handelstag; Kursänderung, kein realisierter Gewinn.</p>'+
   counts.map(x=>'<p class="tiny"><b>'+labels[x.type]+':</b> '+x.n+' · Ø '+unityHistPct(x.mean)+'</p>').join('')+
   '<p class="tiny muted">Weitere Horizonte: 5 / 20 / 60 / 250 Handelstage. Fehlende oder nachträglich veränderte Kursbasis wird nicht geschätzt. Verkäufe und Warten: steigender Folgekurs ist nicht automatisch ein Fehler.</p>'+
-  review.outcomes.slice(-5).reverse().map(x=>'<p class="tiny">'+x.date+' · '+labels[x.type]+' · '+(x.status==='missing'?'Kursbasis fehlt':x.results.map(r=>r.sessions+': '+(r.state==='completed'?unityHistPct(r.change):'offen')).join(' · '))+'</p>').join('')+'</details>';
+  review.outcomes.slice(-5).reverse().map(x=>'<p class="tiny">'+x.date+' · '+labels[x.type]+' · '+(x.status==='missing'?'Kursbasis fehlt':x.results.map(r=>r.sessions+': '+(r.state==='completed'?unityHistPct(r.change):'offen')).join(' · '))+'</p>').join('')+'</details>'+unityHistoricalTimingPanel(stock);
 }
 function unityHistoricalOverview(list){
  if(typeof cache==='undefined'||!Array.isArray(cache.analyses))return '';
@@ -185,9 +187,51 @@ function unityHistoricalOverview(list){
   cohorts.push(...unityHistoricalCohorts(stock,records));
  }
  const result=unityHistoricalCompare(cohorts);
- const lines=result.levels.map(x=>'<div class="home-data-line"><b>'+x.security+' %</b><span>'+unityHistPct(x.all.mean)+' · Max. Rückgang '+unityHistPct(x.all.drawdown)+' · '+x.all.filled+' Einstiege</span></div>').join('');
+ const lines=result.levels.map(x=>'<div class="home-data-line"><b>'+x.security+' %</b><span>Ø '+unityHistPct(x.all.mean)+' · Prüfung '+unityHistPct(x.validation.mean)+' · Max. Rückgang '+unityHistPct(x.all.drawdown)+' · '+x.all.filled+' Einstiege'+(x.all.benchmarkBlocks?' · Indexabstand '+(x.all.excess>0?'+':'')+x.all.excess.toFixed(2)+' Pp.':'')+'</span></div>').join('');
  return '<details class="home-status-fold"><summary>UNITY Lernkontrolle · '+result.blocks+' unabhängige Prüfzeiträume</summary>'+
-  '<p class="tiny muted">'+archived+' gespeicherte Entscheidungstage · '+replayable+' vergleichbare Sieben-Stufen-Snapshots. '+result.conclusion+'</p>'+
+  '<p class="tiny muted">'+archived+' gespeicherte Entscheidungstage · '+replayable+' vergleichbare Sieben-Stufen-Snapshots. '+result.limitedMacro+' ausgewertete Aktien-Zeitfenster ohne vollständigen Makrokalender. '+result.conclusion+'</p>'+
   (result.blocks?lines:'<p class="tiny muted">Noch keine abgeschlossene vergleichbare 20-Tage-Prüfung. Alte Entscheidungen werden separat ausgewertet, fehlende historische Unternehmensdaten nicht erfunden.</p>')+
   '<p class="tiny muted">Modellvergleich je 1.000 € Testbudget bei konstantem Wechselkurs, mit Spread, Slippage und Gebühren; nächster Handelstag, 20 Tage Haltedauer, nicht überlappende Zeitblöcke. Keine vollständige Depotrendite. Trainieren: '+result.train+' · Validieren: '+result.validation+'. Sicherheitsregler bleibt unverändert.</p></details>';
+}
+
+function unityHistoricalTiming(stock,item=unityHistoricalItem(stock),now=Date.now()){
+ const p=unityHistoricalSeries(item,stock,now);
+ const results=[];
+ // Fixed 21-trading-session stride; disjoint future holding periods.
+ // Only information at or before decision index i enters the signal.
+ const costs={spreadBps:10,slippageBps:15,feeEur:1},replay={notionalEur:1000,costs};
+ for(let i=199;i+21<p.length;i+=22){
+  const mean=n=>p.slice(i-n+1,i+1).reduce((a,b)=>a+b.close,0)/n;
+  const price=p[i].close,ma50=mean(50),ma200=mean(200);
+  const trending=price>=ma200&&ma50>=ma200;
+  const confirmed=trending&&price>=ma50*.98&&price<=ma50*1.02;
+  const early=trending&&price>=ma50*.90&&price<ma50*.98;
+  const win={entry:p[i+1],following:p.slice(i+1,i+22)};
+  const calc=(buy,limit)=>unityHistoricalModel({action:buy?'BUY':'HOLD',limit,multiplier:buy?1:0},replay,win,20);
+  // Same confirmation rule, only the early-candidate condition is added.
+  results.push({date:p[i].date,earlySignal:early,confirmation:calc(confirmed,ma50*1.02),
+   expanded:calc(confirmed||early,early?ma50*.98:ma50*1.02)});
+ }
+ const cut=Math.floor(results.length*.6);
+ const summary=rows=>{
+  const summarize=k=>({mean:rows.length?rows.reduce((s,r)=>s+r[k].ret,0)/rows.length:null,
+   fills:rows.filter(r=>r[k].filled).length,drawdown:rows.length?Math.max(...rows.map(r=>r[k].drawdown)):null});
+  const extras=rows.filter(r=>r.earlySignal&&r.expanded.filled&&!r.confirmation.filled);
+  return {windows:rows.length,confirmation:summarize('confirmation'),expanded:summarize('expanded'),
+   extraFills:extras.length,extraPositive:extras.filter(r=>r.expanded.ret>0).length,
+   extraNegative:extras.filter(r=>r.expanded.ret<0).length};
+ };
+ return {windows:results.length,from:results[0]?.date||'',to:results.at(-1)?.date||'',
+  all:summary(results),train:summary(results.slice(0,cut)),validation:summary(results.slice(cut)),
+  autoChanged:false};
+}
+function unityHistoricalTimingPanel(stock){
+ const t=unityHistoricalTiming(stock);
+ if(!t.windows)return '<details class="unity-secondary-check"><summary>Historischer Timing-Vergleich</summary><p class="tiny muted">Zu wenige geeignete historische Kursdaten.</p></details>';
+ const line=(name,v,w)=>'<p class="tiny"><b>'+name+':</b> Ø '+unityHistPct(v.mean)+' · '+v.fills+' Einstiege · Max. Rückgang '+unityHistPct(v.drawdown)+' · spätere Prüfung Ø '+unityHistPct(w.mean)+'</p>';
+ return '<details class="unity-secondary-check"><summary>Historischer Timing-Vergleich · '+t.windows+' Zeitfenster</summary>'+
+  '<p class="tiny muted">'+t.from+' bis '+t.to+' · isolierter Kurstest: dieselbe SMA200-Aufwärtsbedingung, SMA50-Kaufzone 98–102 % gegenüber zusätzlichem frühen Einstieg bei 90–98 %. Kein historischer Fundamentalscore.</p>'+
+  line('Bestätigte Zone',t.all.confirmation,t.validation.confirmation)+line('Zusätzlicher früher Einstieg',t.all.expanded,t.validation.expanded)+
+  '<p class="tiny">Zusätzliche Einstiege: '+t.all.extraFills+' · davon '+t.all.extraPositive+' positiv, '+t.all.extraNegative+' negativ nach Modellkosten.</p>'+
+  '<p class="tiny muted">20 Handelstage, festes 1.000-€-Modellbudget, Spread 10 Basispunkte, Slippage 15 je Seite, 1 € Gebühr je Order, konstante FX. Schlusskurse, keine Dividenden-/Kapitalmaßnahmenkorrektur. Getrennte 60/40-Zeitabschnitte; keine vollständige Depotsimulation, keine automatische Regeländerung.</p></details>';
 }

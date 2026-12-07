@@ -34,6 +34,13 @@ assert.equal(run('unityHistoricalActual(stock,records,item,now)').recorded,0,'No
 ctx.win={entry:{date:'2026-01-03',close:120},following:points};
 ctx.replay=replay;ctx.variant=replay.variants[0];
 assert.equal(run('unityHistoricalModel(variant,replay,win,20)').filled,false,'No retrospective limit fill');
+ctx.actual={...ctx.actual,macroStatus:'uncovered'};
+const limited=run('unityHistoricalFreeze(stock,actual)');
+assert.equal(limited.comparable,true,'Missing macro coverage is separated, not fabricated');
+assert.equal(limited.macroCovered,false);
+const timing=run('unityHistoricalTiming(stock,item,now)');
+assert.ok(timing.windows>0);assert.equal(timing.autoChanged,false);
+assert.equal(timing.train.windows+timing.validation.windows,timing.windows);
 assert.match(fs.readFileSync('index.html','utf8'),/historical-intelligence\.js/);
 assert.match(fs.readFileSync('sw.js','utf8'),/historical-intelligence\.js/);
 assert.match(fs.readFileSync('decision-policy.js','utf8'),/securityOverride/);

@@ -172,7 +172,7 @@ const assertContract=x=>{
  assert.match(html,/decision-engine\.js\?v=0\.17\.1-risklearn-20261115/);
  assert.match(sw,/decision-engine\.js\?v=0\.17\.1-risklearn-20261115/);
  assert.match(html,/decision-review\.js\?v=0\.17\.2-gaps-20261115/);
- assert.match(sw,/unity-lab-v0\.22\.0-rc1-learning-20261207/);
+ assert.match(sw,/unity-lab-v0\.23\.0-rc1-public-20261207/);
  assert.match(home,/unityDecisionPanel\(s\)/);
  // RC2: exactly one shared control, above all analysis panels, not duplicated.
  sandbox.unityIsCryptoAsset=()=>false;

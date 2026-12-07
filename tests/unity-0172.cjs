@@ -32,7 +32,7 @@ const bad={mode:'strict',createdAt:'2026-02-01',decisionSnapshot:{
 sandbox.bad=bad;
 assert.equal(vm.runInContext('unityDecisionReview(bad,{})',sandbox).available,false);
 assert.equal(vm.runInContext('unityDecisionReview(bad,{})',sandbox).checkpoints[0].state,'pending');
-sandbox.good={mode:'strict',createdAt:'2026-01-01',decisionSnapshot:{
+sandbox.good={mode:'strict',createdAt:'2026-01-01T16:00:00Z',decisionSnapshot:{
   priceRef:{price:100,date:'2026-01-01T15:00:00Z'},
   reviewPlan:[{sessions:5},{sessions:20},{sessions:60}]
 }};
@@ -43,14 +43,14 @@ assert.equal(Math.round(good.checkpoints[0].change),4);
 assert.equal(good.checkpoints[2].state,'completed');
 sandbox.recs=[sandbox.good,sandbox.bad];
 const panel=vm.runInContext('unityDecisionReviewPanel({},recs)',sandbox);
-assert.match(panel,/vollständige Kursreferenz/,'Most recent decision must win even when incomplete');
+assert.match(panel,/Kursreferenz fehlt/,'Most recent decision must win even when incomplete');
 assert.equal(sandbox.good.decisionSnapshot.priceRef.price,100);
 assert.equal(sandbox.bad.decisionSnapshot.priceRef.price,null);
 const html=fs.readFileSync('index.html','utf8');
 const worker=fs.readFileSync('sw.js','utf8');
-assert.match(html,/Unity Lab 0\.27\.0/);
-assert.match(worker,/unity-lab-v0\.27\.0/);
-for(const asset of ['readiness-audit.js?v=0.17.2-gaps-20261115','decision-review.js?v=0.17.2-gaps-20261115']){
+assert.match(html,/Unity Lab 0\.27\.1/);
+assert.match(worker,/unity-lab-v0\.27\.1/);
+for(const asset of ['readiness-audit.js?v=0.17.2-gaps-20261115','decision-review.js?v=0.27.1-rc1-review']){
   assert.ok(html.includes(asset),'HTML missing '+asset);
   assert.ok(worker.includes(asset),'Offline precache missing '+asset);
 }

@@ -55,7 +55,7 @@ async function unityLoadPublicIntelligence(){
    if(h.items&&typeof h.items==='object'&&Number.isFinite(hs)&&hs<=Date.now()+60000&&(!unityPublicHistory||hs>=unityPublicStamp(unityPublicHistory.generatedAt))){
     changed=changed||!unityPublicHistory||h.generatedAt!==unityPublicHistory.generatedAt;unityPublicHistory=h;
    }
-   unityPublicHistoryLast=Date.now();
+   if(unityPublicHistory)unityPublicHistoryLast=Date.now();
   }
  }catch(e){unityPublicIntelError=String(e.message||e);}
  finally{
@@ -108,11 +108,16 @@ function unityPublicIntelligencePanel(){
  const e=typeof esc==='function'?esc:x=>String(x??'').replace(/[<>&"]/g,'');
  const events=unityPublicMacroCalendar(now).events.filter(x=>unityPublicStamp(x.end)>=now&&unityPublicStamp(x.at)<=now+14*UNITY_PUBLIC_DAY).sort((a,b)=>unityPublicStamp(a.at)-unityPublicStamp(b.at)).slice(0,6);
  const formatted=t=>Number.isFinite(unityPublicStamp(t))?new Date(t).toLocaleString('de-DE',{timeZone:'Europe/Berlin',dateStyle:'short',timeStyle:'short'}):'offen';
+ const scan=doc?.marketScan;
+ const scanText=scan&&fresh?'<p class="tiny"><b>Öffentlicher Marktfilter:</b> '+Number(scan.valid||0)+' verwendbare Kursreihen · '+Number(scan.up||0)+' Aufwärtstrend · '+Number(scan.down||0)+' Abwärtstrend · '+Number(scan.staleOrInvalid||0)+' veraltet / unvollständig. Kein Kauf- oder Verkaufssignal.</p>':'';
+ const fx=(doc?.fxObservations||[]).filter(r=>r?.source==='https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml'&&typeof r.eurPerUsd==='number'&&r.eurPerUsd>0&&Number.isFinite(unityPublicStamp(r.date))&&unityPublicStamp(r.date)<=now).sort((a,b)=>a.date.localeCompare(b.date));
+ const last=fx.at(-1),prior=fx.at(-2);
+ const fxText=last?'<p class="tiny"><b>Dollar-Referenz:</b> '+last.eurPerUsd.toFixed(4).replace('.',',')+' EUR je USD · '+e(last.date)+(prior?' · '+((last.eurPerUsd/prior.eurPerUsd-1)*100).toFixed(2).replace('.',',')+' % seit '+e(prior.date):'')+'. EZB-Tagesreferenz, keine Live-Notierung.</p>':'';
  const sources=Object.entries(doc?.sources||{}).map(([k,v])=>'<p class="tiny">'+e(k)+' · '+(v.status==='ok'?'Abruf erfolgreich':v.status==='seed'?'Startdaten':'Abruf nicht bestätigt')+' · '+e(formatted(v.checkedAt))+'</p>').join('');
  const health=Object.entries(doc?.health||{}).map(([k,v])=>'<p class="tiny">'+e(k)+' · '+(v.status==='recent'?'Snapshot vorhanden':v.status==='stale'?'veraltet':'offen')+' · '+e(formatted(v.generatedAt))+(v.flagged?' · '+v.flagged+' offene Quellen':'')+(v.failedSymbols?' · '+v.failedSymbols+' Symbolfehler':'')+'</p>').join('');
  return '<details class="home-status-fold"><summary>Marktereignisse &amp; Datenversorgung · '+(fresh?'Teilkalender':'Datenprüfung offen')+'</summary>'+
  '<p class="tiny muted">Öffentlicher Quellenlauf: '+e(formatted(doc?.generatedAt))+' · '+(unityPublicIntelError?'Abrufproblem. ':'')+'Keine vollständige Makroabdeckung oder Prognosen. Öffentlicher Serverlauf unabhängig vom iPhone; persönliche Entscheidungen weiterhin lokal.</p>'+
  events.map(x=>'<p class="tiny"><b>'+e(formatted(x.at))+' · '+e(x.label)+'</b> · <a target="_blank" rel="noopener noreferrer" href="'+e(x.source)+'">Quelle</a></p>').join('')+
- '<p class="tiny muted">Kurs- und Quellenstatus des letzten öffentlichen Laufs (kein Echtzeit-Nachweis):</p>'+sources+health+'</details>';
+ '<p class="tiny muted">Kurs- und Quellenstatus des letzten öffentlichen Laufs (kein Echtzeit-Nachweis):</p>'+scanText+fxText+sources+health+'</details>';
 }
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()=>{void unityLoadPublicIntelligence();});

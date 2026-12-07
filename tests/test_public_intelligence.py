@@ -20,6 +20,14 @@ class TestPublic(unittest.TestCase):
   d=m.build(dt.datetime(2026,12,7,tzinfo=m.UTC),{},fail)
   self.assertEqual(d["coverage"],"partial")
   self.assertTrue(all(x["status"]=="unavailable" for x in d["sources"].values()))
+ def test_market_scan(self):
+  now=dt.datetime(2026,12,7,tzinfo=m.UTC)
+  pts=[{"date":(now.date()-dt.timedelta(days=200-i)).isoformat(),"close":100+i} for i in range(200)]
+  row={"isin":"TEST","currency":"EUR","exchange":"Xetra","date":pts[-1]["date"],"price":299,"points":pts}
+  scan=m.scan_market(now,{"items":{"TEST":row}})
+  self.assertEqual(scan["valid"],1);self.assertEqual(scan["up"],1)
+  self.assertEqual(m.scan_market(now,{"items":{"TEST":row},"errors":{"TEST":"failed"}})["valid"],0)
+  self.assertEqual(m.scan_market(now,{"items":{"TEST":dict(row,date="2026-11-01")}})["valid"],0)
  def test_vintages(self):
   issuer=h.ISSUERS["MSFT"]
   rows=[{"val":100,"start":"2023-07-01","end":"2024-06-30","filed":"2024-07-30","accn":"0000789019-24-000001","form":"10-K","fp":"FY"},

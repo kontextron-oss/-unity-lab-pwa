@@ -631,8 +631,10 @@ function unityHomeDecision(s){
       const verifiedBuy=d.action==='BUY'&&d.reasonCode!=='risk-adjusted-entry';
       const action=verifiedBuy?((d.reasonCode==='value-led-entry'||d.macroStatus==='event')?'Kaufen · Teilposition':'Kaufen'):
         d.action==='SELL'?'Verkaufen':d.positionQty>0?(d.action==='BLOCKED'?'Halten · Datenprüfung offen':'Halten'):'Abwarten';
+      const value=!verifiedBuy&&d.action!=='SELL'&&typeof unityEvidenceValuation==='function'?unityEvidenceValuation(s,{security:d.security}):null;
+      const modelNote=value?.status==='research-only'&&value.modelCeiling>0?' Modellprüfung: '+(value.researchPriority==='verify-opportunity'?'Bewertungschance vertiefen.':'Kurs über Modell-Preisgrenze.'):'';
       return {action,buy:verifiedBuy?action:'Kein neuer Einstieg',sell:d.action==='SELL'?'Verkaufen':'Kein bestätigter Verkauf',
-        reason:(d.why||[]).slice(0,2).join(' ')+(d.macroStatus==='uncovered'?' Makrokalender nicht aktuell abgedeckt.':''),technical:m?.trend||'–',confidence:d.confidence,
+        reason:(d.why||[]).slice(0,2).join(' ')+(d.macroStatus==='uncovered'?' Makrokalender nicht aktuell abgedeckt.':'')+modelNote,technical:m?.trend||'–',confidence:d.confidence,
         index:m?.technicalIndex,rsi:m?.rsi,condition:d.trigger||d.invalidation};
     }
   }

@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
+from macro_event_study import build_study,read_json
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/public-intelligence.json"
@@ -169,5 +170,10 @@ def main():
     now=dt.datetime.now(UTC)
     doc=build(now,load(OUT)); tmp=OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(OUT)
+    study_path=ROOT/"data/macro-event-study.json"
+    study=build_study(now,doc["events"],read_json(study_path),read_json(ROOT/"data/macro-expectations.json"),read_json(ROOT/"data/market.json"),read_json(ROOT/"data/fx-history.json"))
+    pending=study_path.with_suffix(".tmp")
+    pending.write_text(json.dumps(study,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8");pending.replace(study_path)
+    print("macro study:",len(study["items"]),"events,",sum(bool(x["actual"]) for x in study["items"].values()),"official releases,",sum(bool(x["expectations"]) for x in study["items"].values()),"frozen expectations",flush=True)
     print("public calendar:",{k:v["status"] for k,v in doc["sources"].items()},"events",len(doc["events"]))
 if __name__=="__main__": main()

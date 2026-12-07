@@ -2,7 +2,7 @@
 /* UNITY 0.15.1 – unified, reproducible paper-decision engine.
  * This module is deliberately read-only during evaluation.
  * No quote is a live executable market order; no broker approval exists. */
-const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.26 RC1';
+const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.27 RC1';
 const UNITY_DECISION_REVIEW_CHECKPOINTS=Object.freeze([5,20,60]);
 const UNITY_DECISION_ACTIONS={BUY:'Kaufen',SELL:'Verkaufen',HOLD:'Halten / Abwarten',BLOCKED:'Blockiert'};
 const unityDecisionSafeNum=v=>v===null||v===undefined||v===''?NaN:Number(v);
@@ -229,7 +229,7 @@ function unityDecisionForStock(s,mode='strict',securityOverride=null,shared=null
     riskTier:chosen==='strict'?String(deep?.riskTier||''):'Technische Testsimulation',
     missing:unityDecisionCleanList(missing),hardVeto:blockers,
     sourceRefs:Object.values(readiness?.fields||{}).map(f=>({key:f.key,status:f.status,
-      stamp:f.stamp,source:f.source})).concat((macro?.active||[]).map(e=>({key:e.id,status:e.phase,stamp:e.at,source:e.source}))),
+      stamp:f.stamp,source:f.source})).concat((macro?.active||[]).flatMap(e=>[{key:e.id,status:e.phase,stamp:e.at,source:e.source},...(e.study?.actual?[{key:e.id+'-actual',status:e.study.adverseShock?'restrictive-surprise':'observed-result',stamp:e.study.actual.observedAt,source:e.study.actual.source,metrics:e.study.actual.metrics,surprises:e.study.surprises}]:[])])),
     signalAt:x?.date||'',dataStatus:!valid?(quality?.level||'missing'):
       chosen==='strict'&&missing.length?'incomplete':'ready'};
   const baseline=unityDecisionResolve(input);
@@ -295,7 +295,7 @@ function unityDecisionPanel(s){
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   const previous=archived.slice(0,3);
   let h='<section class="panel unity-engine-panel" aria-label="Verbindliche UNITY-Entscheidung">'+
-    '<small>UNITY 0.26 RC1 · Hierarchisches Entscheidungssystem</small>'+
+    '<small>UNITY 0.27 RC1 · Hierarchisches Entscheidungssystem</small>'+
     '<h3>Entscheidung: <span class="unity-engine-action '+style(deep)+'">'+escf(label(deep))+'</span></h3>'+
     '<p class="tiny muted">Strenge Anlageprüfung · Datenstatus '+escf(deep.dataStatus)+' · Scoreband '+escf(deep.scoreBand)+
     ' · Konfidenz '+escf(deep.confidence)+'</p>'+renderReasons(deep)+

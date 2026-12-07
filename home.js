@@ -762,6 +762,7 @@ function unityHome(){
   h+=unityAutoOrdersSummary();
   if(typeof unityProfessionalPerformancePanel==='function')h+=unityProfessionalPerformancePanel();
   if(typeof unityAutomaticValuationOverview==='function')h+=unityAutomaticValuationOverview(typeof stocks==='function'?stocks():selected);
+  if(typeof unityMacroStudyPanel==='function')h+=unityMacroStudyPanel();
   if(typeof unityPublicIntelligencePanel==='function')h+=unityPublicIntelligencePanel();
   if(typeof unityLearningOverview==='function')h+=unityLearningOverview();
   if(typeof unityHistoricalOverview==='function')h+=unityHistoricalOverview(typeof stocks==='function'?stocks():selected);
@@ -854,6 +855,7 @@ function unityHomeDetail(sid){
   h+='<section class="home-research-detail home-research-'+research.kind+'"><strong>Recherche-Indikator: '+esc(research.label)+'</strong><p>'+esc(research.detail)+'</p><small>Technische Vorauswahl, keine Kauf- oder Verkaufsfreigabe.</small></section>';
   if(typeof unityHistoricalStockPanel==='function')h+=unityHistoricalStockPanel(s);
   if(typeof unityAutomaticValuationPanel==='function')h+=unityAutomaticValuationPanel(s);
+  if(typeof unityMacroStockPanel==='function')h+=unityMacroStockPanel(s);
   if(typeof unityPublicHistoryPanel==='function')h+=unityPublicHistoryPanel(s);
   if(typeof unityDecisionReadinessPanel==='function')h+=unityDecisionReadinessPanel(s);
   if(typeof unityDecisionPanel==='function')h+='<details class="unity-secondary-check"><summary>Entscheidungsbelege und technische Testsimulation</summary>'+unityDecisionPanel(s)+'</details>';

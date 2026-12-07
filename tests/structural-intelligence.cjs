@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const now=Date.parse('2026-12-07T20:00:00Z'),ctx={Date,Math,Number,Array,Object,Map,Set,String,JSON,URL,now};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync('structural-intelligence.js','utf8'),ctx);
+ctx.d=JSON.parse(fs.readFileSync('data/structural-demand.json','utf8'));ctx.stock={isin:'US36828A1016'};
+ctx.h={generatedAt:'2026-12-07',periods:['2026-06-30','2026-09-30'],items:{'0001':{cik:'0001',name:'test',checkedAt:'2026-12-07',status:'comparable-reported-shares',reports:[{period:'2026-06-30',filed:'2026-08-14',source:'https://www.sec.gov/a'},{period:'2026-09-30',filed:'2026-11-13',source:'https://www.sec.gov/b'}],changes:{US36828A1016:{cusip:'36828A101',priorShares:100,shares:125}}}}};
+const run=s=>vm.runInContext(s,ctx);
+let v=run('unityStructuralEvidence(stock,now,d,h)');
+assert.ok(v.demand.bookToBill>2);assert.ok(v.sector);assert.equal(v.tradeApproved,false);assert.equal(v.managers[0].changePct,25);assert.equal(v.managers[0].corporateActionsVerified,false);
+assert.equal(run("unityStructuralEvidence(stock,Date.parse('2027-07-01'),d,h).demand"),null);
+ctx.h.items['0001'].reports[1].filed='2027-01-01';assert.equal(run('unityStructuralEvidence(stock,now,d,h).managers.length'),0);
+ctx.d.items.US36828A1016.publishedAt='2027-01-01';assert.equal(run('unityStructuralEvidence(stock,now,d,h).demand'),null);
+assert.match(fs.readFileSync('sw.js','utf8'),/data\/institutional-holdings\.json/);
+assert.match(fs.readFileSync('decision-engine.js','utf8'),/structuralResearch/);
+console.log('Structural evidence: explicit identities, dated source gates, no inferred flows or trade approval passed.');

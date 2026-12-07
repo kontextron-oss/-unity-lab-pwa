@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-07",
+  "scope": "Reviewed public evidence; no automatically inferred market share, moat, capital flow or earnings forecast.",
+  "themes": {
+    "grid": {
+      "label": "Netztechnik und Transformatoren",
+      "source": "https://www.iea.org/reports/world-energy-outlook-2026/executive-summary",
+      "reviewedAt": "2026-12-07",
+      "summary": "IEA WEO 2026: knappe Versorgung mit Kupfer, Transformatoren, Kabeln und elektrischer Ausrüstung. Bedarf ist keine Garantie für Herstellermargen.",
+      "counter": "Kapazitätsausbau, Netzoptimierung und Ersatztechnologien können Engpässe verringern.",
+      "isin": [
+        "CH0012221716",
+        "DE000ENER6Y0",
+        "US36828A1016"
+      ]
+    }
+  },
+  "items": {
+    "DE000ENER6Y0": {
+      "name": "Siemens Energy",
+      "isin": "DE000ENER6Y0",
+      "theme": "grid",
+      "periodEnd": "2026-09-30",
+      "period": "FY2026",
+      "publishedAt": "2026-11-11",
+      "reviewedAt": "2026-12-07",
+      "source": "https://www.siemens-energy.com/content/siemensenergy-aem/global/en/home/press-releases/siemens-energy-reports-record-year-and-sets-ambitious-targets-fo.html",
+      "currency": "EUR",
+      "orders": 68100000000,
+      "revenue": 44200000000,
+      "backlog": 164000000000,
+      "reportedBookToBill": 1.54,
+      "orderGrowth": 18.8,
+      "growthBasis": "vergleichbar",
+      "backlogDefinition": "berichteter Konzernauftragsbestand",
+      "risk": "Anzahlungen, Reservierungsgebühren, Umsetzung und Windgeschäft; Auftragsbestand ist nicht freier Cashflow."
+    },
+    "US36828A1016": {
+      "name": "GE Vernova",
+      "isin": "US36828A1016",
+      "theme": "grid",
+      "periodEnd": "2026-09-30",
+      "period": "Q3 2026",
+      "publishedAt": "2026-10-28",
+      "reviewedAt": "2026-12-07",
+      "source": "https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance",
+      "currency": "USD",
+      "orders": 29000000000,
+      "revenue": 12600000000,
+      "backlog": 197000000000,
+      "orderGrowth": 96,
+      "growthBasis": "organisch",
+      "backlogDefinition": "Remaining performance obligations (RPO)",
+      "risk": "RPO, Gas-Reservierungen und geplante Übernahmen unterscheiden; kein garantierter Umsatz oder Cashflow."
+    },
+    "CH0012221716": {
+      "name": "ABB",
+      "isin": "CH0012221716",
+      "theme": "grid",
+      "periodEnd": "2026-09-30",
+      "period": "Q3 2026",
+      "publishedAt": "2026-10-20",
+      "reviewedAt": "2026-12-07",
+      "source": "https://library.e.abb.com/public/8954633d5ea54a4fb35da2ddbd1834f7/ABB-Q3-2026-press-release-English.pdf",
+      "currency": "USD",
+      "orders": 12055000000,
+      "revenue": 9701000000,
+      "backlog": 32256000000,
+      "reportedBookToBill": 1.24,
+      "orderGrowth": 40,
+      "growthBasis": "vergleichbar",
+      "backlogDefinition": "berichteter Konzernauftragsbestand",
+      "risk": "Kapazitätsausbau und Projektumsetzung, Währungs- und Portfolioeffekte; Konzernaufträge nicht ausschließlich Netztechnik."
+    }
+  }
+}

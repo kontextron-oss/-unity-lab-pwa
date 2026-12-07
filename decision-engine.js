@@ -2,7 +2,7 @@
 /* UNITY 0.15.1 – unified, reproducible paper-decision engine.
  * This module is deliberately read-only during evaluation.
  * No quote is a live executable market order; no broker approval exists. */
-const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.27 RC2';
+const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.28 RC1';
 const UNITY_DECISION_REVIEW_CHECKPOINTS=Object.freeze([5,20,60]);
 const UNITY_DECISION_ACTIONS={BUY:'Kaufen',SELL:'Verkaufen',HOLD:'Halten / Abwarten',BLOCKED:'Blockiert'};
 const unityDecisionSafeNum=v=>v===null||v===undefined||v===''?NaN:Number(v);
@@ -239,7 +239,7 @@ function unityDecisionLedgerKey(s,d){
   // Stable fingerprint of ACTUAL decision inputs: duplicate views do not create
   // a stream of redundant records or overwrite the first immutable snapshot.
   const state=JSON.stringify([s.id,d.mode,d.action,d.reasonCode,d.dataStatus,d.signalAt,
-    d.priceRef,d.scoreBand,d.veto,d.entryLimit,d.trigger,d.invalidation,d.why,d.positionQty,d.capitalPct,d.capitalEur,d.suggestedCapitalEur,d.riskMultiplier,d.reviewPlan,d.sourceRefs,d.security,d.historicalReplay||null,d.learningShadow||null,d.learningPolicy||null,d.valuationResearch||null]);
+    d.priceRef,d.scoreBand,d.veto,d.entryLimit,d.trigger,d.invalidation,d.why,d.positionQty,d.capitalPct,d.capitalEur,d.suggestedCapitalEur,d.riskMultiplier,d.reviewPlan,d.sourceRefs,d.security,d.historicalReplay||null,d.learningShadow||null,d.learningPolicy||null,d.valuationResearch||null,d.structuralResearch||null]);
   let hash=2166136261;
   for(let i=0;i<state.length;i++){hash^=state.charCodeAt(i);hash=Math.imul(hash,16777619)}
   return 'unity-decision-0151-'+String(s.id)+'-'+(hash>>>0).toString(16);
@@ -256,6 +256,10 @@ async function unityDecisionLedgerCapture(s,mode='strict',decision=null){
   if(mode==='strict'&&typeof unityEvidenceValuationLedger==='function'){
     const value=unityEvidenceValuationLedger(s,d.security);
     if(value)d={...d,valuationResearch:value};
+  }
+  if(mode==='strict'&&typeof unityStructuralLedger==='function'){
+    const evidence=unityStructuralLedger(s);
+    if(evidence)d={...d,structuralResearch:evidence};
   }
   const key=unityDecisionLedgerKey(s,d);
   if(unityDecisionLedgerPending.has(key)||cache.analyses.some(x=>x.id===key))return false;
@@ -295,7 +299,7 @@ function unityDecisionPanel(s){
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   const previous=archived.slice(0,3);
   let h='<section class="panel unity-engine-panel" aria-label="Verbindliche UNITY-Entscheidung">'+
-    '<small>UNITY 0.27 RC2 · Hierarchisches Entscheidungssystem</small>'+
+    '<small>UNITY 0.28 RC1 · Hierarchisches Entscheidungssystem</small>'+
     '<h3>Entscheidung: <span class="unity-engine-action '+style(deep)+'">'+escf(label(deep))+'</span></h3>'+
     '<p class="tiny muted">Strenge Anlageprüfung · Datenstatus '+escf(deep.dataStatus)+' · Scoreband '+escf(deep.scoreBand)+
     ' · Konfidenz '+escf(deep.confidence)+'</p>'+renderReasons(deep)+

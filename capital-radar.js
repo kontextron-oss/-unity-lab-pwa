@@ -155,17 +155,11 @@ function unityCapitalView(){
   else h+='<p class="tiny muted">Letzte technische Quellenprüfung: '+esc(unityCapitalDate(doc.generatedAt))+
     ' · '+(expired?'Datenstand zu alt':doc.sourceFailures?doc.sourceFailures+' von 3 Quellenbereichen derzeit nicht erreichbar':'Quellenabruf verarbeitet')+'</p>';
   h+='<div class="actions"><button type="button" class="secondary" id="unity-cap-reload">Quellenstand neu laden</button></div></section>';
+  if(typeof unityStructuralOverview==='function')h+=unityStructuralOverview();
   h+=unityCapitalReadiness();
   for(const id of ['transformers','power-cables','cooling'])
     h+=unityCapitalTopicPanel(id,doc?.topics?.[id],expired);
-  h+='<section class="panel"><h3>Nächste Entwicklungsstufe: institutionelles Kapital</h3>'+
-    '<p>13F-Beteiligungsveränderungen, offizielle Beteiligungs- und Insiderberichte sowie '+
-    'vergleichbare ETF-Kapitalflussdaten sollen gesondert angebunden werden. '+
-    'Sie sind derzeit <b>nicht automatisch bestätigt</b>. '+
-    'Veröffentlichte Investitionsprojekte können ein Branchenhinweis sein, '+
-    'aber aus ihnen darf keine institutionelle Kaufbewegung abgeleitet werden.</p>'+
-    '<p class="tiny muted">Quelle: Europäische Union · Tenders Electronic Daily (TED). '+
-    '<a href="https://docs.ted.europa.eu/api/latest/search.html" target="_blank" rel="noopener noreferrer">TED-Dokumentation</a></p></section>';
+  h+='<p class="tiny muted">Institutionelle 13F-Bestände, Auftragslage und Vergaben sind getrennte Evidenzarten. Keine Gleichsetzung mit aktuellen Kapitalzuflüssen.</p>';
   return h;
 }
 async function unityCapitalLoad(force=false){

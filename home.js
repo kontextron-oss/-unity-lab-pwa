@@ -762,6 +762,7 @@ function unityHome(){
   h+=unityAutoOrdersSummary();
   if(typeof unityProfessionalPerformancePanel==='function')h+=unityProfessionalPerformancePanel();
   if(typeof unityAutomaticValuationOverview==='function')h+=unityAutomaticValuationOverview(typeof stocks==='function'?stocks():selected);
+  if(typeof unityStructuralOverview==='function')h+=unityStructuralOverview();
   if(typeof unityMacroStudyPanel==='function')h+=unityMacroStudyPanel();
   if(typeof unityPublicIntelligencePanel==='function')h+=unityPublicIntelligencePanel();
   if(typeof unityLearningOverview==='function')h+=unityLearningOverview();
@@ -855,6 +856,7 @@ function unityHomeDetail(sid){
   h+='<section class="home-research-detail home-research-'+research.kind+'"><strong>Recherche-Indikator: '+esc(research.label)+'</strong><p>'+esc(research.detail)+'</p><small>Technische Vorauswahl, keine Kauf- oder Verkaufsfreigabe.</small></section>';
   if(typeof unityHistoricalStockPanel==='function')h+=unityHistoricalStockPanel(s);
   if(typeof unityAutomaticValuationPanel==='function')h+=unityAutomaticValuationPanel(s);
+  if(typeof unityStructuralStockPanel==='function')h+=unityStructuralStockPanel(s);
   if(typeof unityMacroStockPanel==='function')h+=unityMacroStockPanel(s);
   if(typeof unityPublicHistoryPanel==='function')h+=unityPublicHistoryPanel(s);
   if(typeof unityDecisionReadinessPanel==='function')h+=unityDecisionReadinessPanel(s);
@@ -1116,6 +1118,7 @@ function unityHomeRefreshVisibleIfDue(){
   if(typeof unityLoadIntraday==='function')void unityLoadIntraday();
   if(typeof unityLoadFx==='function')void unityLoadFx();
   if(typeof unityLoadPublicIntelligence==='function')void unityLoadPublicIntelligence();
+  if(typeof unityLoadStructural==='function')void unityLoadStructural();
   if(typeof unityLoadPerformanceFx==='function')void unityLoadPerformanceFx();
   if(typeof unityLoadIssuerCalendar==='function')void unityLoadIssuerCalendar();
   if(typeof unityRefreshCorporateEvidence==='function')void unityRefreshCorporateEvidence();
@@ -1188,6 +1191,7 @@ async function unityPullRefresh(){
       typeof unityLoadIntraday==='function'?unityLoadIntraday():Promise.resolve(),
       typeof unityLoadFx==='function'?unityLoadFx():Promise.resolve(),
       typeof unityLoadPublicIntelligence==='function'?unityLoadPublicIntelligence():Promise.resolve(),
+      typeof unityLoadStructural==='function'?unityLoadStructural(true):Promise.resolve(),
       typeof unityLoadIssuerCalendar==='function'?unityLoadIssuerCalendar(true):Promise.resolve(),
       typeof unityRefreshCorporateEvidence==='function'?unityRefreshCorporateEvidence(true):Promise.resolve(),
       typeof unityRefreshDynamicHistories==='function'?unityRefreshDynamicHistories(typeof unityResearchRefreshTargets==='function'?unityResearchRefreshTargets('background'):stocks()):Promise.resolve()

@@ -47,6 +47,7 @@ jobs:
           node --check controlled-learning.js
           node --check public-intelligence.js
           node --check macro-event-study.js
+          node --check structural-intelligence.js
           node --check professional-intelligence.js
           node --check portfolio-performance.js
           node --check paper-order-engine.js
@@ -118,6 +119,8 @@ jobs:
         run: |
           node tests/public-intelligence.cjs
           node tests/macro-event-study.cjs
+          node tests/structural-intelligence.cjs
+          python3 -m unittest discover -s tests -p 'test_institutional.py' -v
           python3 -m unittest discover -s tests -p 'test_macro_event_study.py' -v
           node tests/professional-intelligence.cjs
           python3 -m unittest discover -s tests -p 'test_professional_feeds.py' -v

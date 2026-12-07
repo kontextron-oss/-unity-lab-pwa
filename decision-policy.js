@@ -3,7 +3,7 @@
    a substitute for verified issuer disclosures and current bid/ask prices.
    Three independent layers: technical test-simulation, fundamental
    investment review, and real-order approval (always unavailable). */
-const UNITY_POLICY_VERSION='UNITY Decision Policy 0.20 RC1';
+const UNITY_POLICY_VERSION='UNITY Decision Policy 0.21 RC1';
 function unityPolicyNum(x){return x===null||x===undefined||x===''?NaN:Number(x)}
 function unityPolicyClamp(n){return Math.max(0,Math.min(100,n))}
 function unityPolicyFmt(n,d=1){return Number.isFinite(n)?n.toFixed(d).replace('.',','):'–'}
@@ -82,7 +82,7 @@ function unityEntrySecurity(){
 function unityEntryMinDiscount(security){
   return security>=100?30:security>=95?25:security>=90?20:10+(security-70)*.5;
 }
-function unityDeepDecision(s,base=null,candidate=null){
+function unityDeepDecision(s,base=null,candidate=null,securityOverride=null){
   const a=base||(typeof unityCalc==='function'?unityCalc(s):null);
   const c=candidate||(typeof unityCandidate==='function'?unityCandidate(s):null);
   const quote=typeof unityMarketForStock==='function'?unityMarketForStock(s):
@@ -151,7 +151,7 @@ function unityDeepDecision(s,base=null,candidate=null){
     !!a?.f?.guidanceChecked&&confirmedEarnings&&
     Number.isFinite(earningsDays)&&earningsDays>Date.now()+7*86400000&&
     !!a?.f?.dataSource?.trim()&&!!a?.f?.thesis?.trim()&&!!a?.f?.risks?.trim();
-  const security=unityEntrySecurity(),minValueDiscount=unityEntryMinDiscount(security);
+  const security=[70,75,80,85,90,95,100].includes(securityOverride)?securityOverride:unityEntrySecurity(),minValueDiscount=unityEntryMinDiscount(security);
   const investmentReady=eligible&&fundamentalReady&&Number(a?.margin)>=minValueDiscount;
   const fairValue=unityPolicyNum(a?.f?.fairValue);
   const valueDiscountPct=technical&&Number.isFinite(fairValue)&&fairValue>0?

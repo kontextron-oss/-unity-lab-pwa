@@ -142,16 +142,16 @@ def freeze_expectations(e,old,registry,now):
         if pub>=at or pub>now or r.get("metric") not in METRICS or r.get("unit")!="percent" or not number(r.get("value")):continue
         if urlparse(r.get("source","")).hostname not in {"www.reuters.com","www.usbank.com"}:continue
         if r.get("kind") not in {"economist-survey","survey-reported-by-bank"}:continue
-        out.append({**r,"frozenAt":stamp(now)})
+        out.append({**r,"frozenAt":stamp(now),"scheduledAt":e["at"]})
     return out
 def surprise(e,expected,observed):
     if not observed:return []
     at=instant(e["at"]);seen=instant(observed.get("observedAt"))
-    if not at or not seen or seen<at:return []
+    if not at or not seen or seen<at or observed.get("scheduledAt")!=e["at"]:return []
     out=[]
     for x in expected:
         t=instant(x.get("frozenAt"));v=observed.get("metrics",{}).get(x.get("metric"))
-        if t and t<at and x.get("unit")=="percent" and number(v) and number(x.get("value")):
+        if t and t<at and x.get("scheduledAt")==e["at"] and x.get("unit")=="percent" and number(v) and number(x.get("value")):
             out.append({"metric":x["metric"],"actual":v,"expected":x["value"],"deltaPP":round(v-x["value"],4),"deltaBps":round((v-x["value"])*100,2),"expectedSource":x["source"]})
     return out
 def daily_reaction(e,market,fx,now):
@@ -201,13 +201,16 @@ def build_study(now,events,previous,registry,market,fx,fetcher=fetch):
     items={}
     for key,e in sorted(all_events.items(),key=lambda x:x[1]["at"]):
         at=instant(e["at"])
-        if not at or abs((now-at).days)>400:continue
+        if not at or (now-at).days< -400:continue
+        if (now-at).days>400:
+            if key in old:items[key]=old[key]
+            continue
         prior=old.get(key,{})
         expected=freeze_expectations(e,prior.get("expectations"),registry,now)
         # Re-read official releases only in the first week, or on first archive import.
         # Keep first observed outcome immutable; corrections are separate, not overwritten.
         observed=prior.get("actual");err=None
-        if not observed and now>=at and ((now-at).days<=7 or key in {x["id"] for x in seed_events()}):
+        if not observed and now>=at and ((now-at).days<=7 or ((now-at).days<=60 and key in {x["id"] for x in seed_events()})):
             try:observed=actual(e,now,fetcher)
             except Exception as exc:err=str(exc)[:160]
         elif not observed and now>=at:err=prior.get("sourceError","No verified result")

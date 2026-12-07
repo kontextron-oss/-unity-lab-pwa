@@ -26,11 +26,19 @@ function unityFocusMacro(stock,now=Date.now(),security=85,calendar=null){
   // A known calendar entry is not proof of a release or of a favorable surprise.
   const acute=before<=2*3600000&&now<=end+2*3600000;
   let cap=acute?(security>=95?0:.25):(security>=95?.25:.5);
-  active.push({...e,phase,acute,cap});
+  const study=typeof unityMacroEventEvidence==='function'?unityMacroEventEvidence(e,now):null;
+  // Only a verified, unexpectedly restrictive release may reduce existing
+  // new-position capacity. Never increase it on a favorable surprise, or
+  // reinterpret a price move as causality. Same original 24h expiry.
+  if(study?.actual&&now>=at){
+   phase='Ergebnis veröffentlicht';
+   if(study.adverseShock)cap=Math.min(cap,.25);
+  }
+  active.push({...e,phase,acute,cap,study});
  }
  active.sort((a,b)=>a.cap-b.cap||Date.parse(a.at)-Date.parse(b.at));
  return {state:active.length?'event':'covered-limited',cap:active.length?active[0].cap:1,active,
-  note:active.length?active.map(e=>e.label).join(' · ')+' · '+active[0].phase+'; '+(active[0].cap===0?'Neuer Einstieg vorübergehend gesperrt.':'Neue Testposition auf höchstens '+Math.round(active[0].cap*100)+' % der eingestellten Größe begrenzt.'):'Geprüfter Teilkalender; keine vollständige Makroabdeckung.'};
+  note:active.length?active.map(e=>e.label).join(' · ')+' · '+active[0].phase+(active.some(e=>e.study?.adverseShock)?' · restriktive Überraschung gegenüber vorab fixierter Erwartung':'')+'; '+(active[0].cap===0?'Neuer Einstieg vorübergehend gesperrt.':'Neue Testposition auf höchstens '+Math.round(active[0].cap*100)+' % der eingestellten Größe begrenzt.'):'Geprüfter Teilkalender; keine vollständige Makroabdeckung.'};
 }
 // Optional messages expire; unresolved structural risk is never silently erased.
 function unityFocusSignalWeight(signal,now=Date.now()){

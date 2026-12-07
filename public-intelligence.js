@@ -45,6 +45,7 @@ async function unityLoadPublicIntelligence(){
    }finally{if(timer)clearTimeout(timer);}
   };
   const doc=await read('public-intelligence.json'),stamp=unityPublicStamp(doc.generatedAt);
+  if(typeof unityLoadMacroStudy==='function')void unityLoadMacroStudy();
   if(!Array.isArray(doc.events)||!Number.isFinite(stamp)||stamp>Date.now()+60000||doc.coverage!=='partial')throw Error('Ungültiger Kalender');
   if(!unityPublicIntel||stamp>=unityPublicStamp(unityPublicIntel.generatedAt)){
    changed=!unityPublicIntel||doc.generatedAt!==unityPublicIntel.generatedAt;unityPublicIntel=doc;

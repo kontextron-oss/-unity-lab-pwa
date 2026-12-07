@@ -29,7 +29,7 @@ class TestMacro(unittest.TestCase):
   self.assertEqual(m.freeze_expectations(event,[],reg,m.instant("2026-12-09T19:01:00Z")),[])
   self.assertEqual(m.freeze_expectations(event,x,{},m.instant("2026-12-09T19:01:00Z")),x)
   self.assertIsNone(m.actual(event,now,lambda u:None))
-  a={"observedAt":"2026-12-09T19:10:00Z","metrics":{"fedUpper":4.5}}
+  a={"observedAt":"2026-12-09T19:10:00Z","scheduledAt":event["at"],"metrics":{"fedUpper":4.5}}
   self.assertEqual(m.surprise(event,x,a)[0]["deltaBps"],25)
   a["observedAt"]="2026-12-09T18:59:00Z"
   self.assertEqual(m.surprise(event,x,a),[])

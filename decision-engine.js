@@ -229,7 +229,7 @@ function unityDecisionForStock(s,mode='strict',securityOverride=null,shared=null
     riskTier:chosen==='strict'?String(deep?.riskTier||''):'Technische Testsimulation',
     missing:unityDecisionCleanList(missing),hardVeto:blockers,
     sourceRefs:Object.values(readiness?.fields||{}).map(f=>({key:f.key,status:f.status,
-      stamp:f.stamp,source:f.source})).concat((macro?.active||[]).map(e=>({key:e.id,status:e.phase,stamp:e.at,source:e.source}))),
+      stamp:f.stamp,source:f.source})).concat((macro?.active||[]).flatMap(e=>[{key:e.id,status:e.phase,stamp:e.at,source:e.source},...(e.study?.actual?[{key:e.id+'-actual',status:e.study.adverseShock?'restrictive-surprise':'observed-result',stamp:e.study.actual.observedAt,source:e.study.actual.source,metrics:e.study.actual.metrics,surprises:e.study.surprises}]:[])])),
     signalAt:x?.date||'',dataStatus:!valid?(quality?.level||'missing'):
       chosen==='strict'&&missing.length?'incomplete':'ready'};
   const baseline=unityDecisionResolve(input);

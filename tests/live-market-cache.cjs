@@ -122,13 +122,15 @@ function request(url){
  vm.runInContext(intraday,intrCtx);
  vm.runInContext('unityIntraday={items:{[testPilot.isin]:testPilot}}',intrCtx);
  let displayed=vm.runInContext('unityDisplayQuote(CATALOG[0])',intrCtx);
- const nowUtc=new Date(),marketOpen=nowUtc.getUTCDay()>=1&&nowUtc.getUTCDay()<=5&&
-  nowUtc.getUTCHours()+nowUtc.getUTCMinutes()/60>=8&&nowUtc.getUTCHours()+nowUtc.getUTCMinutes()/60<16.6;
- assert.equal(displayed.price,marketOpen?102:100,'intraday is used only during the Swiss session');
- assert.equal(displayed.precision,marketOpen?'15m-bar':'day');
+ // Fresh bars remain useful as an indicative mark after the session closes.
+ assert.equal(displayed.price,102,'fresh indicative bar outranks an unconfirmed daily candle');
+ assert.equal(displayed.precision,'15m-bar');
  intrCtx.newerDaily=minus(5);
  vm.runInContext('unityMarketForStock=()=>({...CATALOG[0],price:100,date:testPilot.quotedAt.slice(0,10),lastSuccessfulFetchAt:newerDaily})',intrCtx);
  displayed=vm.runInContext('unityDisplayQuote(CATALOG[0])',intrCtx);
- assert.equal(displayed.price,100,'an even newer daily reference outranks the pilot');
+ assert.equal(displayed.price,102,'download time does not establish a completed close');
+ vm.runInContext('unityMarketForStock=()=>({...CATALOG[0],price:100,date:testPilot.quotedAt.slice(0,10),completedSessionOnly:true,lastSuccessfulFetchAt:newerDaily})',intrCtx);
+ displayed=vm.runInContext('unityDisplayQuote(CATALOG[0])',intrCtx);
+ assert.equal(displayed.price,100,'completed same-session daily close outranks the pilot');
  console.log('UNITY market cache: fresh network beats old iPhone cache, canonical offline data, HTTP/offline resilience, version label, foreground refresh and same-day intraday precedence all pass.');
 })().catch(err=>{console.error(err);process.exitCode=1});

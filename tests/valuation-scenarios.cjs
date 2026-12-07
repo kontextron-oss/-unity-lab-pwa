@@ -22,7 +22,10 @@ const assumptions={isin:s.isin,periodEnd:finance.period,currency:'USD',reviewed:
   base:{growthPct:4,discountPct:12,terminalGrowthPct:2,rationale:'Explicitly independently documented moderate-growth case'},
   bull:{growthPct:10,discountPct:10,terminalGrowthPct:3,rationale:'Strong execution with upside under reviewed demand scenario'}
  }};
-const context={Date,Math,Number,String,Object,Array,JSON,Intl,URL,Promise,esc:x=>String(x),
+// Advancing clock exposes the former race when publication and review share a date.
+class AdvancingDate extends Date {static now(){return ++AdvancingDate.clock;}}
+AdvancingDate.clock=Date.now();
+const context={Date:AdvancingDate,Math,Number,String,Object,Array,JSON,Intl,URL,Promise,esc:x=>String(x),
  db:null,fetch:async(url)=>({ok:true,json:async()=>url.includes('issuer-guidance')?
    {schemaVersion:1,items:{[s.isin]:guidance}}:{schemaVersion:1,items:{}}}),
  unityFinancialStockSnapshot:()=>finance};

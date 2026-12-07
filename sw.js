@@ -1,7 +1,7 @@
-const CACHE='unity-lab-v0.18.0-rc2-slider-20261127';
+const CACHE='unity-lab-v0.19.0-rc1-reliability-20261207';
 // Previous cache key: unity-lab-v0.17.2-gaps-20261115. It is intentionally
 // retained by activate() as an offline fallback; IndexedDB is never touched.
-const ASSETS=['./','./index.html','./unity-017.html','./update.html','./manifest.webmanifest','./icon.svg','./discovery.js?v=0.13.97','./fundamentals.js?v=0.13.97','./financial-metrics.js?v=0.16.5','./valuation-scenarios.js?v=0.17.0-rc1','./reverse-valuation.js?v=0.16.5','./research.js?v=0.17.0-eventmonitor-20261112','./issuer-calendar.js?v=0.13.97','./foresight.js?v=0.16.5','./own-model.js?v=0.16.5','./issuer-dossier.js?v=0.13.97','./market-context.js?v=0.13.97','./research-lifecycle.js?v=0.13.97','./capital-radar.js?v=0.13.97','./analysis.js?v=0.13.97','./datafeeds.js','./publicfeed.js','./dashboard.js?v=0.17.6-sixyear-default-20261125','./intraday.js?v=0.17.6-sixyear-default-20261125','./fx.js?v=0.17.6-sixyear-default-20261125','./charts.js?v=0.17.6-sixyear-default-20261125','./dataquality.js?v=0.13.97','./decision-policy.js?v=0.17.1-risklearn-20261115&rc=018','./data/crypto-market.js?v=0.13.97','./crypto-sources.js?v=0.13.97','./crypto-policy.js?v=0.13.97','./decision-cockpit.js?v=0.13.97','./depot.js?v=0.13.98','./depotcsv.js','./readiness-audit.js?v=0.17.2-gaps-20261115','./decision-engine.js?v=0.17.1-risklearn-20261115&rc=0182','./decision-review.js?v=0.17.2-gaps-20261115&rc=018','./paper-order-engine.js?v=0.16.6-riskdecision-20261114&rc=018','./home.js?v=0.17.6-sixyear-default-20261125&rc=0182','./exchange-protocol.js?v=0.16.5','./exchange-crypto.js?v=0.16.5','./exchange-ui.js?v=0.16.5','./incremental.js?v=0.13.97','./pcloud-direct.js?v=0.13.97','./sync-plan.js?v=0.17.0-rc1','./sync-transfer.js?v=0.17.0-rc1','./sync-crypto.js?v=0.17.0-rc1','./sync-ui.js?v=0.17.0-rc1','./universe.js?v=0.13.98','./data/market.json','./data/fundamentals.json','./data/sec-fundamentals.json','./data/issuer-guidance.json','./data/foresight-checkpoints.json','./data/foresight-outcomes.json','./data/unity-model-forecasts.json','./data/valuation-assumptions.json','./data/debt-pilot-evidence.json','./data/normalization-evidence.json','./data/financing-stress-evidence.json','./data/research.json','./data/issuer-calendar.json','./data/capital_events.json','./data/fx.json','./data/intraday.json'];
+const ASSETS=['./','./index.html','./unity-017.html','./update.html','./manifest.webmanifest','./icon.svg','./discovery.js?v=0.13.97','./fundamentals.js?v=0.13.97','./financial-metrics.js?v=0.16.5','./valuation-scenarios.js?v=0.17.0-rc1','./reverse-valuation.js?v=0.16.5','./research.js?v=0.17.0-eventmonitor-20261112','./issuer-calendar.js?v=0.13.97&rc=0191','./foresight.js?v=0.16.5','./own-model.js?v=0.16.5','./issuer-dossier.js?v=0.13.97','./market-context.js?v=0.13.97','./research-lifecycle.js?v=0.13.97','./capital-radar.js?v=0.13.97','./analysis.js?v=0.13.97&rc=0191','./datafeeds.js','./publicfeed.js','./dashboard.js?v=0.17.6-sixyear-default-20261125','./intraday.js?v=0.17.6-sixyear-default-20261125','./fx.js?v=0.17.6-sixyear-default-20261125','./charts.js?v=0.17.6-sixyear-default-20261125','./dataquality.js?v=0.13.97','./decision-policy.js?v=0.17.1-risklearn-20261115&rc=0191','./data/crypto-market.js?v=0.13.97','./crypto-sources.js?v=0.13.97','./crypto-policy.js?v=0.13.97','./decision-cockpit.js?v=0.13.97&rc=0191','./depot.js?v=0.13.98','./depotcsv.js','./readiness-audit.js?v=0.17.2-gaps-20261115','./decision-engine.js?v=0.17.1-risklearn-20261115&rc=0191','./decision-review.js?v=0.17.2-gaps-20261115&rc=018','./paper-order-engine.js?v=0.16.6-riskdecision-20261114&rc=018','./home.js?v=0.17.6-sixyear-default-20261125&rc=0191','./exchange-protocol.js?v=0.16.5','./exchange-crypto.js?v=0.16.5','./exchange-ui.js?v=0.16.5','./incremental.js?v=0.13.97','./pcloud-direct.js?v=0.13.97','./sync-plan.js?v=0.17.0-rc1','./sync-transfer.js?v=0.17.0-rc1','./sync-crypto.js?v=0.17.0-rc1','./sync-ui.js?v=0.17.0-rc1','./universe.js?v=0.13.98','./data/market.json','./data/fundamentals.json','./data/sec-fundamentals.json','./data/issuer-guidance.json','./data/foresight-checkpoints.json','./data/foresight-outcomes.json','./data/unity-model-forecasts.json','./data/valuation-assumptions.json','./data/debt-pilot-evidence.json','./data/normalization-evidence.json','./data/financing-stress-evidence.json','./data/research.json','./data/issuer-calendar.json','./data/capital_events.json','./data/fx.json','./data/intraday.json'];
 // UNITY 0.17 iOS hotfix: after a COMPLETE offline precache, allow the
 // release to activate over a 0.16.5 worker. Users approved this upgrade.
 // Never delete IndexedDB, CacheStorage or existing pCloud backups.
@@ -43,23 +43,48 @@ async function currentThenPrevious(request){
     await caches.match(request,{ignoreSearch:true})||
     new Response('Offline',{status:503,statusText:'Offline'});
 }
-async function dataNetworkFirst(request){
-  // Public market/FX/filing files change on GitHub. A cache-first handler
-  // intercepted fetch(...,{cache:'no-store'}) and froze iPhone quotes.
-  // Always try the network first; offline retains the newest verified cache.
+// The generated Pages bundle is a release snapshot, not the live data branch.
+ // Only these public reference files may bypass the Pages deployment cycle.
+function unityPublicDataSource(request){
+  const u=new URL(request.url);
+  const scope=self.registration?.scope||'';
+  if(scope!=='https://kontextron-oss.github.io/-unity-lab-pwa/'||
+     u.origin!=='https://kontextron-oss.github.io')return null;
+  const m=u.pathname.match(/^\/-unity-lab-pwa\/data\/(market|intraday|fx|fundamentals|sec-fundamentals|issuer-calendar|issuer-guidance|research|capital_events|unity-model-forecasts)\.json$/);
+  return m?'https://raw.githubusercontent.com/kontextron-oss/-unity-lab-pwa/main/data/'+m[1]+'.json'+u.search:null;
+}
+async function unitySnapshotStamp(response){
+  if(!response?.ok)return NaN;
   try{
-    const response=await fetch(request,{cache:'no-store'});
-    if(!response.ok)throw Error('HTTP '+response.status);
-    const type=(response.headers.get('content-type')||'').toLowerCase();
-    if(new URL(request.url).pathname.endsWith('.json')&&type.includes('text/html'))
-      throw Error('HTML statt Kursdaten');
-    return await cacheNetworkResponse(request,response);
-  }catch(_){
-    const current=await latestCache();
-    return await current.match(request,{ignoreSearch:true})||
-      await caches.match(request,{ignoreSearch:true})||
-      new Response('Offline',{status:503,statusText:'Offline'});
+    const doc=await response.clone().json();
+    if(doc?.schemaVersion!==1)return NaN;
+    return Date.parse(doc.generatedAt||doc.referenceDate||'');
+  }catch(_){return NaN;}
+}
+async function dataNetworkFirst(request){
+  const current=await latestCache();
+  let cached=await current.match(request,{ignoreSearch:true})||
+    await caches.match(request,{ignoreSearch:true});
+  const direct=unityPublicDataSource(request);
+  // A raw public branch read avoids GITHUB_TOKEN push/deployment suppression.
+  // Never transmit a holding, transaction, account, token or personal data.
+  for(const candidate of direct?[direct,request]:[request]){
+    try{
+      const response=await fetch(candidate,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const type=(response.headers.get('content-type')||'').toLowerCase();
+      if(new URL(request.url).pathname.endsWith('.json')&&type.includes('text/html'))
+        throw Error('HTML statt Kursdaten');
+      if(direct){
+        const stamp=await unitySnapshotStamp(response);
+        const oldStamp=await unitySnapshotStamp(cached);
+        if(!Number.isFinite(stamp))throw Error('Referenzdaten ohne gültigen Zeitstand');
+        if(Number.isFinite(oldStamp)&&stamp<oldStamp)continue;
+      }
+      return await cacheNetworkResponse(request,response);
+    }catch(_){}
   }
+  return cached||new Response('Offline',{status:503,statusText:'Offline'});
 }
 async function navigateNetworkFirst(request){
   try{

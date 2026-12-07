@@ -28,7 +28,7 @@ oldCache.set(key('./data/market.json'),new Response(oldData,{
  status:200,headers:{'content-type':'application/json'}}));
 currentCache.set(key('./data/market.json'),new Response(oldData,{
  status:200,headers:{'content-type':'application/json'}}));
-let offline=false,shouldReturnError=false,networkFetchCount=0,cachePuts=[];
+let offline=false,shouldReturnError=false,networkFetchCount=0,cachePuts=[],lastFetchUrl='';
 const cached={
  async match(request,opts){return matching(currentCache,request,opts)},
  async put(request,response){
@@ -38,11 +38,11 @@ const cached={
  async addAll(){},
 };
 const fakeCaches={
- async open(name){assert.equal(name,'unity-lab-v0.18.0-rc2-slider-20261127');return cached},
+ async open(name){assert.equal(name,'unity-lab-v0.19.0-rc1-reliability-20261207');return cached},
  async match(req){return matching(oldCache,req)||matching(currentCache,req)}
 };
 const fakeFetch=async(request,opts)=>{
- networkFetchCount++;
+ networkFetchCount++;lastFetchUrl=typeof request==='string'?request:request.url;
  assert.equal(opts?.cache,'no-store','market fetch must bypass Safari HTTP cache');
  if(offline)throw Error('Airplane mode');
  if(shouldReturnError)return new Response('Unavailable',{status:503});
@@ -69,6 +69,7 @@ function request(url){
  assert.equal(fresh.status,200);
  assert.equal((await fresh.json()).items.stock,'new','newly published market data must replace old cache');
  assert.equal(networkFetchCount,1,'must actually call the network');
+ assert.match(lastFetchUrl,/^https:\/\/raw\.githubusercontent\.com\/kontextron-oss\/-unity-lab-pwa\/main\/data\/market\.json/);
  assert.deepEqual(cachePuts,[key('./data/market.json')],
   'timestamped requests must not produce unbounded cache keys');
  offline=true;
@@ -86,9 +87,9 @@ function request(url){
  assert.equal(intr.status,200,'intraday data uses network first');
  assert.equal(cachePuts.at(-1),key('./data/intraday.json'));
  const staticScript=new Response('/* precached */',{status:200});
- currentCache.set(key('./home.js?v=0.17.6-sixyear-default-20261125&rc=0182'),staticScript);
+ currentCache.set(key('./home.js?v=0.17.6-sixyear-default-20261125&rc=0191'),staticScript);
  const beforeStatic=networkFetchCount;
- const staticResult=await request('./home.js?v=0.17.6-sixyear-default-20261125&rc=0182');
+ const staticResult=await request('./home.js?v=0.17.6-sixyear-default-20261125&rc=0191');
  assert.match(await staticResult.text(),/precached/);
  assert.equal(networkFetchCount,beforeStatic,'unchanged scripts remain cache first');
  assert.doesNotMatch(home,/badge\.textContent\s*=\s*'0\.16\.5'/);

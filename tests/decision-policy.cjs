@@ -66,6 +66,10 @@ model={...model,score:78,parts:{valuation:76,quality:81},margin:17,rr:2.8,
    dataSource:'https://investor.example.com/annual-report',thesis:'Beständiges Geschäftsmodell',risks:'Bewertung / Nachfrage'}};
 d=run();
 assert.equal(d.kind,'positive');assert.equal(d.investmentReady,true);
+box.cache={settings:[{id:'unity-entry-security-v1',value:95}]};
+assert.equal(run().investmentReady,false,'Defensive setting applies to confirmed technical entries, too');
+assert.equal(run().riskMultiplier,0);
+delete box.cache;
 assert.match(d.decision,/JA – geprüften Einstieg im Testdepot/);
 assert.equal(d.realOrderApproved,false);
 // Recorded RR below 2:1 vetoes the full case even if everything else is green.
@@ -132,6 +136,7 @@ box.cache={settings:[{id:'unity-entry-security-v1',value:70}]};
 assert.equal(run().kind,'value');
 box.cache={settings:[{id:'unity-entry-security-v1',value:100}]};
 assert.notEqual(run().kind,'value');
+assert.equal(vm.runInContext('unityEntryMinDiscount(100)',box),30);
 delete box.cache;
 model={...schneider,checks:{data:['Fundamentaldaten / Bilanz nicht belegt'],hard:[]}};
 assert.notEqual(run().kind,'value','Missing critical balance evidence cannot be waived');

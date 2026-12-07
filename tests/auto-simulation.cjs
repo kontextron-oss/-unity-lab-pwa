@@ -18,7 +18,7 @@ const cache={instruments:[...buyers,sellStock],settings:[
 ],transactions:[
   {id:'manual-start',instrumentId:'s2',type:'BUY',quantity:5,amount:425,price:85,fx:1,
     fee:0,executedAt:'2026-11-04',source:'Manueller Testbestand'}],audit:[],analyses:[]};
-let marketDate='2026-11-06',sellPrice=85,deepCalls=0,allowBuy=true,refreshes=0;
+let marketDate='2026-11-06',sellPrice=85,deepCalls=0,allowBuy=true,allowSell=true,refreshes=0;
 const fake=createPaperDB(cache);
 let seq=0;
 const sandbox={Date,Math,Number,Array,JSON,cache,db:fake,
@@ -29,7 +29,7 @@ const sandbox={Date,Math,Number,Array,JSON,cache,db:fake,
  unityPullbackAlert:s=>s.id==='s2'?{kind:'none',label:'',detail:'Trend schwach'}:
    {kind:'reached',low:98,high:102,close:100,date:marketDate},
  unityDeepDecision:()=>{deepCalls++;return {investmentReady:false,kind:'data'};},
- unityDecisionForStock:s=>({action:s.id==='s2'?'SELL':allowBuy?'BUY':'BLOCKED',
+ unityDecisionForStock:s=>({action:s.id==='s2'?(allowSell?'SELL':'HOLD'):allowBuy?'BUY':'BLOCKED',
    testActionEligible:true,reasonCode:s.id==='s2'?'technical-exit':'technical-entry'}),
  unityCalc:()=>({f:{}}),
  depotPosition:s=>({qty:s.id==='s2'?5:0}),
@@ -107,6 +107,12 @@ assert.match(invoke('unityAutoStockBadge(buyStock)',Object.assign(sandbox,{buySt
  assert.equal(deepCalls,0,'Technical test mode must not be mistaken for fundamental permission');
  assert.equal(cache.audit.filter(x=>x.type==='AUTO_TEST_BUY').length,5);
  assert.equal(cache.audit.filter(x=>x.type==='AUTO_TEST_SELL').length,1);
+ // Re-armed fixture: a recovered later price/decision must not execute a stale sell.
+ const order=cache.settings.find(x=>x.id==='auto-test-sell:s2');
+ Object.assign(order,{active:true,executedAt:null,state:'triggered',triggerQuoteDate:'2026-11-12',createdAt:'2026-11-11T10:00:00Z'});
+ marketDate='2026-11-13';allowSell=false;
+ await invoke('unityRunAutoTestBuys()');
+ assert.equal(sells().length,1,'A later HOLD cannot execute a previously armed sell');
  const idx=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
  assert.match(idx,/paper-order-engine\.js\?v=0\.16\.6-riskdecision-20261114/);
  assert.match(sw,/paper-order-engine\.js\?v=0\.16\.6-riskdecision-20261114/);

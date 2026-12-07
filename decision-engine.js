@@ -2,7 +2,7 @@
 /* UNITY 0.15.1 – unified, reproducible paper-decision engine.
  * This module is deliberately read-only during evaluation.
  * No quote is a live executable market order; no broker approval exists. */
-const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.18 RC2';
+const UNITY_DECISION_ENGINE_VERSION='UNITY Decision Engine 0.19 RC1';
 const UNITY_DECISION_REVIEW_CHECKPOINTS=Object.freeze([5,20,60]);
 const UNITY_DECISION_ACTIONS={BUY:'Kaufen',SELL:'Verkaufen',HOLD:'Halten / Abwarten',BLOCKED:'Blockiert'};
 const unityDecisionSafeNum=v=>v===null||v===undefined||v===''?NaN:Number(v);
@@ -172,8 +172,9 @@ function unityDecisionForStock(s,mode='strict'){
   const userFund=typeof cache!=='undefined'?(cache.fundamentals||[]).find(f=>f.id===s.id)||null:null;
   const fair=unityDecisionSafeNum(userFund?.fairValue);
   const upper=unityDecisionSafeNum(deep?.entryUpper),lower=unityDecisionSafeNum(deep?.entryLower);
+  const requiredDiscount=Number.isFinite(Number(deep?.minValueDiscount))?Number(deep.minValueDiscount):10;
   const strictLimit=Number.isFinite(upper)&&upper>0&&Number.isFinite(fair)&&fair>0?
-    Math.min(upper,fair*.9):NaN;
+    Math.min(upper,fair*(1-requiredDiscount/100)):NaN;
   const strictLimitOk=Number.isFinite(strictLimit)&&strictLimit>0&&
     (!Number.isFinite(lower)||strictLimit>=lower);
   const minDiscount=deep?.minValueDiscount===undefined?20:Number(deep.minValueDiscount);
@@ -256,7 +257,7 @@ function unityEntrySecurityPanel(){
     '<label for="unity-entry-security"><span>Sicherheitsanspruch</span><output data-unity-security-value for="unity-entry-security">'+value+' %</output></label>'+
     '<input id="unity-entry-security" type="range" min="70" max="100" step="5" value="'+value+'" data-unity-entry-security="1" aria-label="Sicherheitsanspruch" aria-valuetext="'+value+' %">'+
     '<div class="unity-entry-security-scale"><span>70 % · Chancenorientiert</span><span>100 % · Defensiv</span></div>'+
-    '<p class="tiny muted">Gilt für alle Aktien. Keine Erfolgswahrscheinlichkeit. Harte Vetos bleiben aktiv.</p></section>';
+    '<p class="tiny muted">Gilt für alle Aktien. 70 % erlaubt frühere, kleine Chancen-Einstiege; 100 % verlangt stärkere Bewertungsreserve und Bestätigung. Keine Erfolgswahrscheinlichkeit. Harte Vetos bleiben aktiv.</p></section>';
 }
 function unityDecisionPanel(s){
   const deep=unityDecisionForStock(s,'strict'),tech=unityDecisionForStock(s,'technical');
@@ -273,7 +274,7 @@ function unityDecisionPanel(s){
     .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
   const previous=archived.slice(0,3);
   let h='<section class="panel unity-engine-panel" aria-label="Verbindliche UNITY-Entscheidung">'+
-    '<small>UNITY 0.18 RC2 · Hierarchisches Entscheidungssystem</small>'+
+    '<small>UNITY 0.19 RC1 · Hierarchisches Entscheidungssystem</small>'+
     '<h3>Entscheidung: <span class="unity-engine-action '+style(deep)+'">'+escf(label(deep))+'</span></h3>'+
     '<p class="tiny muted">Strenge Anlageprüfung · Datenstatus '+escf(deep.dataStatus)+' · Scoreband '+escf(deep.scoreBand)+
     ' · Konfidenz '+escf(deep.confidence)+'</p>'+renderReasons(deep)+

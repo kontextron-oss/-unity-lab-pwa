@@ -3,10 +3,11 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const source=fs.readFileSync('issuer-calendar.js','utf8');
 const stock={ticker:'ABCD',providerSymbol:'ABCD',isin:'US0000000001'};
 const end=new Date(Date.now()-120*86400000).toISOString().slice(0,10);
+const next=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
 const ctx={Date,Number,String,Array,JSON,esc:x=>String(x),render:()=>{},
  unityFundPilotItem:()=>({latestFiling:{periodEnd:end,reportUrl:'https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json'},
   metrics:{revenue:{value:1},netIncome:{value:1},assets:{value:1},equity:{value:1},operatingCashFlow:{value:1}}}),
- fetch:async()=>({ok:true,json:async()=>({generatedAt:new Date().toISOString(),items:{ABCD:{status:'confirmed-future-earnings',nextEarnings:'2026-12-01',sourceUrl:'https://investor.example.com/calendar',annualReportUrl:'https://investor.example.com/annual-report'}}})})};
+ fetch:async()=>({ok:true,json:async()=>({generatedAt:new Date().toISOString(),items:{ABCD:{status:'confirmed-future-earnings',nextEarnings:next,sourceUrl:'https://investor.example.com/calendar',annualReportUrl:'https://investor.example.com/annual-report'}}})})};
 vm.createContext(ctx);vm.runInContext(source,ctx);
 (async()=>{
  await new Promise(resolve=>setTimeout(resolve,10));
@@ -21,6 +22,9 @@ vm.createContext(ctx);vm.runInContext(source,ctx);
  const decision=vm.runInContext('unityIssuerDecisionEvidence(stock)',ctx);
  assert.equal(decision.fundamentals.verified,true);
  assert.equal(decision.guidance.verified,false);
+ assert.equal(vm.runInContext('unityIssuerCalendarDecisionEvidence(stock).earnings.date',ctx),next);
+ vm.runInContext("unityIssuerCalendar.items.ABCD.nextEarnings='2020-01-01'",ctx);
+ assert.equal(vm.runInContext('unityIssuerCalendarDecisionEvidence(stock).earnings.confirmed',ctx),false);
  const panel=vm.runInContext('unityIssuerEvidencePanel(stock)',ctx);
  assert.match(panel,/Entscheidungsbelege/);
  assert.match(panel,/Guidance/);

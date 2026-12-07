@@ -47,10 +47,36 @@ function depotMarket(s){
     indicative:experimental||usePilot,fxSource:fx.source,fxDate:fx.date,item};
 }
 
+// A last observation is NOT a current quote. Store only reference prices and
+// FX locally, not the amount of the holding or the transaction ledger.
+const depotLastMarks=new Map();
+function depotMarkKey(s){return [s.isin||s.providerSymbol||s.id,s.currency,s.exchange||''].join('|');}
+function depotLastMarket(s,market=null){
+  const key=depotMarkKey(s),storageKey='unity-last-market-v1:'+key;
+  let previous=depotLastMarks.get(key)||null;
+  if(!previous)try{previous=JSON.parse(localStorage.getItem(storageKey)||'null')}catch(_){}
+  const valid=m=>m&&m.key===key&&Number.isFinite(m.price)&&m.price>0&&
+    Number.isFinite(m.fx)&&m.fx>0&&/^\d{4}-\d{2}-\d{2}$/.test(m.date||'');
+  if(!valid(previous))previous=null;
+  if(market){
+    const next={key,price:market.price,fx:market.fx,date:market.date,fxDate:market.fxDate||null,
+      source:market.source||'',indicative:!!market.indicative};
+    if(valid(next)&&(!previous||next.date>=previous.date)){
+      if(JSON.stringify(previous)!==JSON.stringify(next)){
+        depotLastMarks.set(key,next);
+        try{localStorage.setItem(storageKey,JSON.stringify(next))}catch(_){}
+      }
+      return next;
+    }
+  }
+  return previous;
+}
 function depotPosition(s){
   const l=depotLedger(s.id),market=depotMarket(s);
+  const lastMarket=l.qty>0?depotLastMarket(s,market):null;
   const value=l.qty>0&&market?l.qty*market.price*market.fx:NaN;
-  return {s,...l,market,value,pnl:Number.isFinite(value)?value-l.cost:NaN};
+  const lastValue=l.qty>0&&lastMarket?l.qty*lastMarket.price*lastMarket.fx:NaN;
+  return {s,...l,market,lastMarket,lastValue,value,pnl:Number.isFinite(value)?value-l.cost:NaN};
 }
 function depotPositions(){return stocks().map(depotPosition).filter(p=>p.qty>1e-8)}
 
@@ -103,10 +129,10 @@ function depotCapital(){
   const positions=depotPositions(),invested=positions.reduce((n,p)=>n+p.cost,0);
   const missing=positions.filter(p=>!Number.isFinite(p.value)),complete=missing.length===0;
   const market=complete?positions.reduce((n,p)=>n+p.value,0):NaN;
-  // A missing quote must never make the simulated depot disappear. For the
-  // provisional view, retain the last reliable booked value (cost) only for
-  // that position and label the total accordingly; no market value is invented.
-  const displayMarket=positions.reduce((n,p)=>n+(Number.isFinite(p.value)?p.value:p.cost),0);
+  // A stale observation can support a clearly marked provisional value.
+  // Never replace a missing market observation by acquisition cost.
+  const unpriced=missing.filter(p=>!Number.isFinite(p.lastValue));
+  const displayMarket=unpriced.length?NaN:positions.reduce((n,p)=>n+(Number.isFinite(p.value)?p.value:p.lastValue),0);
   const funded=(Number.isFinite(opening)&&opening>=0?opening:0)+deposits-withdrawals;
   const free=funded+sells-buys,total=complete?free+market:NaN;
   const realized=(cache.instruments||[]).reduce((n,s)=>n+depotLedger(s.id).realized,0); // also include archived completed trades
@@ -118,7 +144,7 @@ function depotCapital(){
   return {configured:!!cfg||moves.length>0,opening:Number.isFinite(opening)&&opening>=0?opening:0,
     deposits,withdrawals,funded,buys,sells,invested,free,market,total,displayMarket,displayTotal,displayUnrealized,
     realized,unrealized,gain,gainPct,complete,missingCount:missing.length,
-    missingNames:missing.map(p=>p.s.name),indicative:positions.some(p=>p.market?.indicative)};
+    missingNames:missing.map(p=>p.s.name),unpricedCount:unpriced.length,indicative:positions.some(p=>p.market?.indicative)};
 }
 function depotSignedMoney(value){
   return Number.isFinite(value)?(value>0?'+':'')+euro(value):'–';

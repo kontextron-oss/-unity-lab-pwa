@@ -126,6 +126,8 @@ const assertContract=x=>{
  adverse=[];
  issuer={earnings:{confirmed:true,date:soon},positionRisk:null};
  assert.equal(evaluate('technical').reasonCode,'event-veto','Near earnings blocks fresh entries');
+ issuer={earnings:{confirmed:false,tentative:true,date:soon},positionRisk:null};
+ assert.equal(evaluate('technical').reasonCode,'event-veto','Tentative date blocks new test entries near event');
  assert.equal(evaluate().action,'BLOCKED');
  issuer=null;
  // A negative entry today is NOT a sale of a held position.

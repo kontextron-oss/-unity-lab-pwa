@@ -105,9 +105,10 @@ function unityIssuerDecisionEvidence(stock){
   const calendar=typeof unityIssuerCalendarDecisionEvidence==='function'?unityIssuerCalendarDecisionEvidence(stock):null;
   const guide=typeof unityGuidanceEvidence==='function'?unityGuidanceEvidence(stock):null;
   const future=x=>x?.confirmed===true&&Number.isFinite(Date.parse(x.date))&&Date.parse(x.date)>=Date.now()-86400000;
-  const dates=[primary?.earnings,calendar?.earnings].filter(future);
+  const usableDate=x=>Number.isFinite(Date.parse(x?.date))&&Date.parse(x.date)>=Date.now()-86400000&&(future(x)||x.tentative===true||x.lastKnown===true);
+  const dates=[primary?.earnings,calendar?.earnings].filter(usableDate);
   // A conflict must not silently become a later date (which could bypass a veto).
-  const earnings=dates.length?dates.sort((a,b)=>a.date.localeCompare(b.date))[0]:
+  const earnings=dates.length?dates.sort((a,b)=>a.date.localeCompare(b.date)||Number(a.confirmed===true)-Number(b.confirmed===true))[0]:
     {confirmed:false,date:'',sourceUrl:''};
   if(!primary&&!calendar&&!guide)return null;
   return {fundamentals:primary?.fundamentals?.verified?primary.fundamentals:

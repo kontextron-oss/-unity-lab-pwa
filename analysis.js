@@ -22,6 +22,8 @@ function unityDecisionFundamentals(s){
   let e=null;try{e=unityIssuerDecisionEvidence(s)}catch(_){}
   if(e?.earnings?.confirmed===true&&Date.parse(e.earnings.date)>=Date.now()-86400000){
     f.earningsConfirmed=true;f.earningsDate=e.earnings.date;f.earningsSource=e.earnings.sourceUrl;
+  }else if(e?.earnings?.tentative||e?.earnings?.lastKnown){
+    f.earningsConfirmed=false;f.earningsDate=e.earnings.date;f.earningsSource=e.earnings.sourceUrl;f.earningsWarning=true;
   }
   if(e?.guidance?.verified===true&&e.guidance.sourceUrl){
     f.guidanceChecked=true;f.guidanceSource=e.guidance.sourceUrl;

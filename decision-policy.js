@@ -106,13 +106,16 @@ function unityDeepDecision(s,base=null,candidate=null,securityOverride=null,poli
   // the technical test-decision.
   let issuerEvidence=null;
   try{issuerEvidence=typeof unityIssuerDecisionEvidence==='function'?unityIssuerDecisionEvidence(s):null}catch(_){}
-  const confirmedEarnings=!!a?.f?.earningsConfirmed||issuerEvidence?.earnings?.confirmed===true;
-  const earningsDate=issuerEvidence?.earnings?.confirmed===true?issuerEvidence.earnings.date:(a?.f?.earningsConfirmed?a.f.earningsDate:'')||'';
+  const event=issuerEvidence?.earnings;
+  const eventDate=event&&(event.confirmed||event.tentative||event.lastKnown)?String(event.date||''):'';
+  const manualDate=a?.f?.earningsConfirmed?String(a.f.earningsDate||''):'';
+  const earningsDate=[eventDate,manualDate].filter(d=>Number.isFinite(Date.parse(d))&&Date.parse(d)>=Date.now()-86400000).sort()[0]||'';
+  const confirmedEarnings=!!earningsDate&&(eventDate===earningsDate?event?.confirmed===true:!!a?.f?.earningsConfirmed);
   if(!confirmedEarnings||!Number.isFinite(Date.parse(earningsDate)))
     add('missing','Nächster Earnings-Termin nicht bestätigt.');
   const earningsDays=Date.parse(earningsDate);
-  const nearEarnings=confirmedEarnings&&Number.isFinite(earningsDays)&&earningsDays>=Date.now()-86400000&&earningsDays-Date.now()<7*86400000;
-  if(nearEarnings)add('problems','Bestätigte Ergebnisveröffentlichung innerhalb von sieben Tagen: aktives Ereignisrisiko.');
+  const nearEarnings=!!earningsDate&&Number.isFinite(earningsDays)&&earningsDays>=Date.now()-86400000&&earningsDays-Date.now()<7*86400000;
+  if(nearEarnings)add('problems','Anstehende oder vorläufig bekannte Ergebnisveröffentlichung innerhalb von sieben Tagen: aktives Ereignisrisiko.');
   if(technical){
     if(a.t.last>=a.t.ma200&&a.t.ma50>=a.t.ma200)add('positives','Langfristiger Aufwärtstrend (Kurs/SMA50 über SMA200).');
     else add('problems','Kein bestätigter langfristiger Aufwärtstrend.');
@@ -180,7 +183,7 @@ function unityDeepDecision(s,base=null,candidate=null,securityOverride=null,poli
   let kind='data',decision='OFFEN – Daten prüfen',reason='Die Datenlage reicht noch nicht einmal für eine kalkulierte Testentscheidung aus.';
   if(technical){
     if(Number.isFinite(rr)&&rr<2){kind='no';decision='NEIN – Chance/Risiko ungünstig';reason='UNITY-Hard-Rule unter 2:1.'}
-    else if(nearEarnings){kind='wait';decision='ABWARTEN – Ergebnisrisiko';reason='Bestätigte Ergebnisveröffentlichung am '+String(earningsDate).slice(0,10)+'. Technische Signale überstimmen dieses Veto nicht.'}
+    else if(nearEarnings){kind='wait';decision='ABWARTEN – Ergebnisrisiko';reason='Anstehende Ergebnisveröffentlichung am '+String(earningsDate).slice(0,10)+'. Technische Signale überstimmen dieses Veto nicht.'}
     else if(adverseIssuer){kind='no';decision='NEIN – fundamentales Risikoveto';reason='Belegte Verschlechterung der Investmentthese oder Unternehmensprognose.'}
     else if(valueOpportunity){kind='value';decision='JA – Bewertungschance im Testdepot prüfen';reason='Quellengeprüfte Unternehmens- und Bewertungsbasis, mindestens '+minValueDiscount+' % Abschlag zum hinterlegten fairen Wert. Kein aktuelles Risikoveto; SMA50-Bestätigung ist nicht erforderlich.'}
     else if(fundamentalReady&&Number(a?.margin)<minValueDiscount){kind='wait';decision='ABWARTEN – Bewertungsgrenze';reason='Der eingestellte Sicherheitsanspruch verlangt mindestens '+minValueDiscount+' % Bewertungsabschlag.'}

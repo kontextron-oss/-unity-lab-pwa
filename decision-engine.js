@@ -70,7 +70,7 @@ function unityDecisionResolve(input){
       'Schutzschwelle muss aus aktuellen 200-Tage-Daten stammen');
   // Do not add a new position immediately before a binary issuer event.
   if(input?.nearEarnings===true){
-    const event='Bestätigte Ergebnisveröffentlichung innerhalb der nächsten sieben Tage';
+    const event='Anstehende oder vorläufig bekannte Ergebnisveröffentlichung innerhalb der nächsten sieben Tage';
     return {...decide('BLOCKED','event-veto',[event], '', 'Earnings abwarten und Daten erneut prüfen'),veto:unityDecisionCleanList([...hard,event])};
   }
   if(hard.length)return decide('BLOCKED','risk-veto',hard,
@@ -199,8 +199,9 @@ function unityDecisionForStock(s,mode='strict',securityOverride=null,shared=null
   const fundamentalExit=issuerRisk?.verified===true&&
     ['guidance-cut','thesis-broken','fundamental-deterioration'].includes(String(issuerRisk.kind||''));
   const earnManual=String(userFund?.earningsConfirmed===true?userFund.earningsDate||'':'');
-  const earnIssuer=String(issuerEvidence?.earnings?.confirmed?issuerEvidence.earnings.date||'':'');
-  const date=earnIssuer||earnManual;
+  const event=issuerEvidence?.earnings;
+  const earnIssuer=String(event&&(event.confirmed||event.tentative||event.lastKnown)?event.date||'':'');
+  const date=[earnIssuer,earnManual].filter(d=>Number.isFinite(Date.parse(d))&&Date.parse(d)>=Date.now()-86400000).sort()[0]||'';
   const now=Date.now(),t=Date.parse(date);
   const nearEarnings=Number.isFinite(t)&&t>=now-86400000&&t<now+7*86400000;
   const missing=chosen==='strict'?(readiness?.missing||[]).map(f=>f.label):[];

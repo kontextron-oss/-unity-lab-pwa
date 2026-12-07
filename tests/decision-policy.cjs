@@ -132,6 +132,7 @@ box.cache={settings:[{id:'unity-entry-security-v1',value:70}]};
 assert.equal(run().kind,'value');
 box.cache={settings:[{id:'unity-entry-security-v1',value:100}]};
 assert.notEqual(run().kind,'value');
+assert.equal(vm.runInContext('unityEntryMinDiscount(100)',box),30);
 delete box.cache;
 model={...schneider,checks:{data:['Fundamentaldaten / Bilanz nicht belegt'],hard:[]}};
 assert.notEqual(run().kind,'value','Missing critical balance evidence cannot be waived');

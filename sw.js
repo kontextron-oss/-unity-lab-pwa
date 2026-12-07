@@ -43,23 +43,48 @@ async function currentThenPrevious(request){
     await caches.match(request,{ignoreSearch:true})||
     new Response('Offline',{status:503,statusText:'Offline'});
 }
-async function dataNetworkFirst(request){
-  // Public market/FX/filing files change on GitHub. A cache-first handler
-  // intercepted fetch(...,{cache:'no-store'}) and froze iPhone quotes.
-  // Always try the network first; offline retains the newest verified cache.
+// The generated Pages bundle is a release snapshot, not the live data branch.
+ // Only these public reference files may bypass the Pages deployment cycle.
+function unityPublicDataSource(request){
+  const u=new URL(request.url);
+  const scope=self.registration?.scope||'';
+  if(scope!=='https://kontextron-oss.github.io/-unity-lab-pwa/'||
+     u.origin!=='https://kontextron-oss.github.io')return null;
+  const m=u.pathname.match(/^\/-unity-lab-pwa\/data\/(market|intraday|fx|fundamentals|sec-fundamentals|issuer-calendar|issuer-guidance|research|capital_events|unity-model-forecasts)\.json$/);
+  return m?'https://raw.githubusercontent.com/kontextron-oss/-unity-lab-pwa/main/data/'+m[1]+'.json'+u.search:null;
+}
+async function unitySnapshotStamp(response){
+  if(!response?.ok)return NaN;
   try{
-    const response=await fetch(request,{cache:'no-store'});
-    if(!response.ok)throw Error('HTTP '+response.status);
-    const type=(response.headers.get('content-type')||'').toLowerCase();
-    if(new URL(request.url).pathname.endsWith('.json')&&type.includes('text/html'))
-      throw Error('HTML statt Kursdaten');
-    return await cacheNetworkResponse(request,response);
-  }catch(_){
-    const current=await latestCache();
-    return await current.match(request,{ignoreSearch:true})||
-      await caches.match(request,{ignoreSearch:true})||
-      new Response('Offline',{status:503,statusText:'Offline'});
+    const doc=await response.clone().json();
+    if(doc?.schemaVersion!==1)return NaN;
+    return Date.parse(doc.generatedAt||doc.referenceDate||'');
+  }catch(_){return NaN;}
+}
+async function dataNetworkFirst(request){
+  const current=await latestCache();
+  let cached=await current.match(request,{ignoreSearch:true})||
+    await caches.match(request,{ignoreSearch:true});
+  const direct=unityPublicDataSource(request);
+  // A raw public branch read avoids GITHUB_TOKEN push/deployment suppression.
+  // Never transmit a holding, transaction, account, token or personal data.
+  for(const candidate of direct?[direct,request]:[request]){
+    try{
+      const response=await fetch(candidate,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const type=(response.headers.get('content-type')||'').toLowerCase();
+      if(new URL(request.url).pathname.endsWith('.json')&&type.includes('text/html'))
+        throw Error('HTML statt Kursdaten');
+      if(direct){
+        const stamp=await unitySnapshotStamp(response);
+        const oldStamp=await unitySnapshotStamp(cached);
+        if(!Number.isFinite(stamp))throw Error('Referenzdaten ohne gültigen Zeitstand');
+        if(Number.isFinite(oldStamp)&&stamp<oldStamp)continue;
+      }
+      return await cacheNetworkResponse(request,response);
+    }catch(_){}
   }
+  return cached||new Response('Offline',{status:503,statusText:'Offline'});
 }
 async function navigateNetworkFirst(request){
   try{

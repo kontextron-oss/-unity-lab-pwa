@@ -28,7 +28,7 @@ oldCache.set(key('./data/market.json'),new Response(oldData,{
  status:200,headers:{'content-type':'application/json'}}));
 currentCache.set(key('./data/market.json'),new Response(oldData,{
  status:200,headers:{'content-type':'application/json'}}));
-let offline=false,shouldReturnError=false,networkFetchCount=0,cachePuts=[];
+let offline=false,shouldReturnError=false,networkFetchCount=0,cachePuts=[],lastFetchUrl='';
 const cached={
  async match(request,opts){return matching(currentCache,request,opts)},
  async put(request,response){
@@ -42,7 +42,7 @@ const fakeCaches={
  async match(req){return matching(oldCache,req)||matching(currentCache,req)}
 };
 const fakeFetch=async(request,opts)=>{
- networkFetchCount++;
+ networkFetchCount++;lastFetchUrl=typeof request==='string'?request:request.url;
  assert.equal(opts?.cache,'no-store','market fetch must bypass Safari HTTP cache');
  if(offline)throw Error('Airplane mode');
  if(shouldReturnError)return new Response('Unavailable',{status:503});
@@ -69,6 +69,7 @@ function request(url){
  assert.equal(fresh.status,200);
  assert.equal((await fresh.json()).items.stock,'new','newly published market data must replace old cache');
  assert.equal(networkFetchCount,1,'must actually call the network');
+ assert.match(lastFetchUrl,/^https:\/\/raw\.githubusercontent\.com\/kontextron-oss\/-unity-lab-pwa\/main\/data\/market\.json/);
  assert.deepEqual(cachePuts,[key('./data/market.json')],
   'timestamped requests must not produce unbounded cache keys');
  offline=true;

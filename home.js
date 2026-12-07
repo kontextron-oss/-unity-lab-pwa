@@ -198,7 +198,7 @@ function unityCalculatedEntry(s){
       decision,a,price:Number(decision.valueEntryLimit),stop:stop>0?stop:NaN,valueLed:true};
   }
   if(!decision||!['positive','technical'].includes(decision.kind)||!(technical>0))return {ready:false,decision,a,price:NaN,stop:NaN};
-  const lower=Number(decision?.entryLower),raw=Math.min(technical,fair*.90);
+  const lower=Number(decision?.entryLower),discount=Number.isFinite(Number(decision?.minValueDiscount))?Number(decision.minValueDiscount):10,raw=Math.min(technical,fair*(1-discount/100));
   const bounded=Number.isFinite(fair)&&fair>0?raw:technical;
   const approval=typeof unityDecisionForStock==='function'?unityDecisionForStock(s,'strict'):null;
   const validLimit=Number.isFinite(bounded)&&bounded>0&&(!Number.isFinite(lower)||bounded>=lower);
@@ -621,6 +621,17 @@ function unityHomeDisplayedChange(s,x,display,range){
 }
 function unityHomeDecision(s){
   const {x,m,quality,technical,valid}=unityHomeQuote(s);
+  if(typeof unityDecisionForStock==='function'){
+    const d=unityDecisionForStock(s,'strict');
+    if(d){
+      const verifiedBuy=d.action==='BUY'&&d.reasonCode!=='risk-adjusted-entry';
+      const action=verifiedBuy?(d.reasonCode==='value-led-entry'?'Kaufen · Teilposition':'Kaufen'):
+        d.action==='SELL'?'Verkaufen':d.positionQty>0?'Halten':'Abwarten';
+      return {action,buy:verifiedBuy?action:'Kein neuer Einstieg',sell:d.action==='SELL'?'Verkaufen':'Kein bestätigter Verkauf',
+        reason:(d.why||[]).slice(0,2).join(' '),technical:m?.trend||'–',confidence:d.confidence,
+        index:m?.technicalIndex,rsi:m?.rsi,condition:d.trigger||d.invalidation};
+    }
+  }
   if(!x||!m)return {action:'Nicht bewertbar',buy:'Nicht entscheidbar',sell:'Nicht entscheidbar',reason:'Für diese Aktie fehlen ausreichend belastbare Kursdaten.',technical:'Keine Daten',confidence:'Keine ausreichende Datenbasis'};
   const a=unityCalc(s),gaps=a.veto||[],candidate=typeof unityCandidate==='function'?unityCandidate(s):null;
   if(!valid){
@@ -640,6 +651,19 @@ function unityHomeDecision(s){
 /* Decision colours are NOT price colours. Only a fully verified UNITY verdict may
    turn a row green/red; delayed EOD technical trends never authorize a trade. */
 function unityHomeSignal(s){
+  // One canonical investment decision; never mark a mere chart candidate green.
+  if(typeof unityDecisionForStock==='function'){
+    const d=unityDecisionForStock(s,'strict');
+    if(d){
+      const why=(d.why||[]).slice(0,2).join(' ');
+      if(d.action==='BUY'&&d.reasonCode!=='risk-adjusted-entry')
+        return {kind:'buy',label:d.reasonCode==='value-led-entry'?'Kaufen · Teilposition':'Kaufen',icon:'+',detail:why+' '+(d.trigger||''),rank:0};
+      if(d.action==='SELL')return {kind:'sell',label:'Verkaufen',icon:'−',detail:why,rank:1};
+      if(d.action==='HOLD'&&d.positionQty>0)return {kind:'hold',label:'Halten',icon:'=',detail:why,rank:2};
+      if(d.action==='BUY')return {kind:'wait',label:'Abwarten · technische Testchance',icon:'·',detail:'Unternehmens- oder Bewertungsbelege noch offen. '+why,rank:3};
+      return {kind:d.action==='BLOCKED'?'warning':'wait',label:d.positionQty>0?'Halten · Prüfung offen':'Abwarten',icon:d.action==='BLOCKED'?'!':'·',detail:why+' '+(d.trigger||''),rank:4};
+    }
+  }
   const {x,m,valid,technical,quality}=unityHomeQuote(s);
   const state=unityHomeDataState(s);
   // Confirmed issuer-calendar dates are an event veto everywhere in the home
@@ -703,13 +727,13 @@ function unityHome(){
     const complete=Number.isFinite(capital.total),shownTotal=complete?capital.total:capital.displayTotal;
     h+='<p class="home-wealth-kicker">'+(complete?'Gesamtvermögen · Testdepot':'Gesamtvermögen vorläufig · Testdepot')+'</p>'+
       '<div class="home-big-number" aria-label="'+(complete?'Fiktives Gesamtvermögen':'Vorläufiges fiktives Gesamtvermögen')+'">'+depotMoney(shownTotal)+'</div>'+
-      '<p class="home-value-label">'+(complete?(capital.indicative?'Indikativer Depotstand · nicht börslich verifizierte Kurse':'Freies Kapital + aktueller Depotwert · Simulation'):'Vorläufiger Gesamtwert · fehlende Kurse zum Einstand bewertet')+'</p>';
+      '<p class="home-value-label">'+(complete?(capital.indicative?'Indikativer Depotstand · nicht börslich verifizierte Kurse':'Freies Kapital + aktueller Depotwert · Simulation'):'Vorläufiger Gesamtwert · letzte verfügbare Marktwerte')+'</p>';
     if(complete){
       h+='<div class="home-wealth-profit '+gainClass+'"><b>Gewinn / Verlust gesamt: '+depotSignedMoney(capital.gain)+'</b>'+
         '<span>'+depotSignedPct(capital.gainPct)+' auf Nettoeinzahlungen</span></div>';
     }else{
       h+='<p class="home-wealth-warning">Für '+capital.missingCount+' gekaufte Position'+(capital.missingCount===1?'':'en')+
-        ' ('+esc(capital.missingNames.join(', '))+') fehlen verwendbare aktuelle Kursdaten oder EUR-Wechselkurse. <b>Der oben gezeigte Gesamtwert ist vorläufig.</b> Für nicht bewertbare Positionen wird nur ihr erfasster Einstand angesetzt. Ein aktueller Marktwert oder eine belastbare Gesamtrendite ist so nicht bestimmbar.</p>';
+        ' ('+esc(capital.missingNames.join(', '))+') fehlen verwendbare aktuelle Kursdaten oder EUR-Wechselkurse. <b>Der oben gezeigte Gesamtwert ist vorläufig.</b> Es werden ausschließlich letzte verfügbare Marktwerte verwendet. Ohne solche Daten bleibt der Gesamtwert offen. Eine aktuelle Gesamtrendite ist nicht bestimmbar.</p>';
     }
     h+='<div class="home-wealth-grid">'+
       '<div><small>Einzahlungen netto</small><b>'+depotMoney(capital.funded)+'</b></div>'+
@@ -746,7 +770,7 @@ function unityHome(){
         '<span class="home-holding-sub"><span>'+number(p.qty,4)+' Stk · Ø Einstand '+(Number.isFinite(p.avg)?depotMoney(p.avg):'–')+'</span>'+
         '<b class="'+cl+'">'+(valid?depotSignedPct(pct):'–')+'</b></span>'+
         '<span class="home-holding-sub"><span>Kurs: '+unit+'</span><span>Wert: <b>'+depotMoney(p.value)+'</b></span></span>'+
-        '<span class="home-holding-stamp">'+(p.market?'Kurs '+esc(p.market.date)+(p.market.indicative?' · indikativ':''):'Kurs-/FX-Prüfung offen')+' · Zur Analyse ›</span>'+
+        '<span class="home-holding-stamp">'+(p.market?'Kurs '+esc(p.market.date)+(p.market.indicative?' · indikativ':''):p.lastMarket?'Letzte Bewertung '+esc(p.lastMarket.date)+' · veraltet':'Kurs-/FX-Prüfung offen')+' · Zur Analyse ›</span>'+
         '</button><button type="button" class="home-position-reset" data-home-reset-position="'+esc(p.s.id)+'">Diese Position auf null setzen</button></div>';
     }
     h+='<p class="home-holdings-note">Positionsgewinne berücksichtigen die erfassten Kaufgebühren und werden in EUR bewertet. Gesamtvermögen und Depotwerte sind Simulationen.</p><section class="home-depot-reset"><h3>Testdepot verwalten</h3><p>Ein Reset betrifft nur den aktiven Testlauf. Aktienauswahl, Kurse, Analysen und frühere Testbuchungen bleiben erhalten.</p><button type="button" class="home-depot-reset-all" data-home-reset-all>Aktives Simulationsdepot auf null setzen</button></section></section>';
@@ -809,6 +833,7 @@ function unityHomeDetail(sid){
   if(x)h+=unityChartPanel(x);
   else h+='<p class="home-missing">'+(s.providerSymbol?(typeof unityDynamicErrors!=='undefined'&&unityDynamicErrors.get(s.providerSymbol.toUpperCase())?'Kursquelle derzeit nicht erreichbar: '+esc(unityDynamicErrors.get(s.providerSymbol.toUpperCase())):'Internationale Kursreihe wird geladen, sofern die externe Quelle erreichbar ist.'):'Kein überprüfbarer Tageskursverlauf vorhanden. Es wird keine Kurve erfunden.')+'</p>';
   if(typeof unityEntrySecurityPanel==='function')h+=unityEntrySecurityPanel();
+  h+='<section class="panel home-decision home-decision-'+esc(signal.kind)+'"><h3>UNITY-Entscheidung: '+esc(signal.label)+'</h3><p>'+esc(signal.detail)+'</p><small>Testdepot · keine Brokerorder</small></section>';
   if(['reached','blocked','watch'].includes(pullback.kind)){
     h+='<section class="home-pullback-detail home-pullback-'+pullback.kind+'"><strong>'+esc(pullback.label)+'</strong>'+
       '<p>'+esc(pullback.detail)+'</p>'+
@@ -817,7 +842,7 @@ function unityHomeDetail(sid){
   }
   h+='<section class="home-research-detail home-research-'+research.kind+'"><strong>Recherche-Indikator: '+esc(research.label)+'</strong><p>'+esc(research.detail)+'</p><small>Technische Vorauswahl, keine Kauf- oder Verkaufsfreigabe.</small></section>';
   if(typeof unityDecisionReadinessPanel==='function')h+=unityDecisionReadinessPanel(s);
-  if(typeof unityDecisionPanel==='function')h+=unityDecisionPanel(s);
+  if(typeof unityDecisionPanel==='function')h+='<details class="unity-secondary-check"><summary>Entscheidungsbelege und technische Testsimulation</summary>'+unityDecisionPanel(s)+'</details>';
   if(typeof unityReadinessDetail==='function')h+=unityReadinessDetail(s);
   if(typeof unityForesightPanel==='function')h+=unityForesightPanel(s);
   h+=unityZonePlanPanel(s);
@@ -926,7 +951,7 @@ document.addEventListener('change',e=>{
   const value=Math.max(70,Math.min(100,Math.round(Number(el.value)/5)*5));
   if(!Number.isFinite(value))return;
   put('settings',{id:'unity-entry-security-v1',value,updatedAt:new Date().toISOString()})
-    .then(()=>refresh()).catch(err=>alert(err.message||String(err)));
+    .then(async()=>{await refresh();if(typeof unityAutoAnalysisSchedule==='function')unityAutoAnalysisSchedule('security-change');}).catch(err=>alert(err.message||String(err)));
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;

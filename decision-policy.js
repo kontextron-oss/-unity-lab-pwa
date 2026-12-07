@@ -80,7 +80,7 @@ function unityEntrySecurity(){
   return Number.isFinite(n)?Math.max(70,Math.min(100,Math.round(n/5)*5)):80;
 }
 function unityEntryMinDiscount(security){
-  return security===100?Infinity:security>=95?25:security>=90?20:10+(security-70)*.5;
+  return security>=100?30:security>=95?25:security>=90?20:10+(security-70)*.5;
 }
 function unityDeepDecision(s,base=null,candidate=null){
   const a=base||(typeof unityCalc==='function'?unityCalc(s):null);
@@ -151,11 +151,11 @@ function unityDeepDecision(s,base=null,candidate=null){
     !!a?.f?.guidanceChecked&&confirmedEarnings&&
     Number.isFinite(earningsDays)&&earningsDays>Date.now()+7*86400000&&
     !!a?.f?.dataSource?.trim()&&!!a?.f?.thesis?.trim()&&!!a?.f?.risks?.trim();
-  const investmentReady=eligible&&fundamentalReady;
+  const security=unityEntrySecurity(),minValueDiscount=unityEntryMinDiscount(security);
+  const investmentReady=eligible&&fundamentalReady&&Number(a?.margin)>=minValueDiscount;
   const fairValue=unityPolicyNum(a?.f?.fairValue);
   const valueDiscountPct=technical&&Number.isFinite(fairValue)&&fairValue>0?
     (1-Number(a.t.last)/fairValue)*100:NaN;
-  const security=unityEntrySecurity(),minValueDiscount=unityEntryMinDiscount(security);
   const issuerRisk=issuerEvidence?.positionRisk;
   const adverseIssuer=issuerRisk?.verified===true&&['guidance-cut','thesis-broken','fundamental-deterioration'].includes(issuerRisk.kind);
   // Only noncritical score gaps (flows / alternatives) may remain open.
@@ -170,7 +170,7 @@ function unityDeepDecision(s,base=null,candidate=null){
     !essentialDataGaps.length&&!!a?.f?.dataSource?.trim()&&!!a?.f?.thesis?.trim()&&
     !!a?.f?.risks?.trim()&&!adverseIssuer&&Number.isFinite(filing.ratios.equityRatio)&&
     filing.ratios.equityRatio>=20;
-  const valueOpportunity=technical&&valueEvidenceReady&&!eligible&&
+  const valueOpportunity=technical&&valueEvidenceReady&&!investmentReady&&security<100&&
     Number.isFinite(valueDiscountPct)&&valueDiscountPct+1e-8>=minValueDiscount&&
     Number(a?.margin)+1e-8>=minValueDiscount&&
     stat.vol20<70&&stat.maxDrawdown<35&&a.t.rsi>=25&&a.t.rsi<=70&&!nearEarnings;
@@ -182,6 +182,7 @@ function unityDeepDecision(s,base=null,candidate=null){
     else if(nearEarnings){kind='wait';decision='ABWARTEN – Ergebnisrisiko';reason='Bestätigte Ergebnisveröffentlichung am '+String(earningsDate).slice(0,10)+'. Technische Signale überstimmen dieses Veto nicht.'}
     else if(adverseIssuer){kind='no';decision='NEIN – fundamentales Risikoveto';reason='Belegte Verschlechterung der Investmentthese oder Unternehmensprognose.'}
     else if(valueOpportunity){kind='value';decision='JA – Bewertungschance im Testdepot prüfen';reason='Quellengeprüfte Unternehmens- und Bewertungsbasis, mindestens '+minValueDiscount+' % Abschlag zum hinterlegten fairen Wert. Kein aktuelles Risikoveto; SMA50-Bestätigung ist nicht erforderlich.'}
+    else if(fundamentalReady&&Number(a?.margin)<minValueDiscount){kind='wait';decision='ABWARTEN – Bewertungsgrenze';reason='Der eingestellte Sicherheitsanspruch verlangt mindestens '+minValueDiscount+' % Bewertungsabschlag.'}
     else if(c?.status==='candidate'&&!inZone){kind='wait';decision='NEIN – Einstiegskurs abwarten';reason='Der Kurs liegt derzeit außerhalb der definierten SMA50-Kaufzone.'}
     else if(!eligible){kind='no';decision='NEIN – derzeit kein Einstieg';reason='Mindestens eine technische Risiko- oder Trendbedingung ist nicht erfüllt.'}
     else if(investmentReady){kind='positive';decision='JA – geprüften Einstieg im Testdepot prüfen';reason='Technik, Bewertung, dokumentierte Unternehmenskennzahlen, Earnings und Risikoregeln erfüllen die hinterlegten Kriterien. Keine reale Orderfreigabe.'}
@@ -196,13 +197,13 @@ function unityDeepDecision(s,base=null,candidate=null){
   // Missing evidence is neither silently ignored nor automatically treated as a
   // negative company verdict. It reduces the proposed test exposure. Explicit
   // risk/event vetos above still prevent every fresh entry.
-  const riskMultiplier=adverseIssuer?0:investmentReady?(a.score>=80&&a.margin>=20&&coverage===6?1:.5):
-    valueOpportunity?(valueDiscountPct>=20&&a.t.rsi>=30?.25:.1):eligible&&security<95?(coverage>=4?.5:.25):0;
+  const riskMultiplier=adverseIssuer||nearEarnings||(Number.isFinite(rr)&&rr<2)?0:investmentReady?(a.score>=80&&a.margin>=20&&coverage===6?1:.5):
+    valueOpportunity?(valueDiscountPct>=20&&a.t.rsi>=30?.25:.1):kind==='technical'&&eligible&&security<95?(coverage>=4?.5:.25):0;
   const riskTier=riskMultiplier>=1?'Normaler Einstieg':riskMultiplier>=.5?'Kleiner Einstieg':
     riskMultiplier>=.25?'Sehr kleine Testposition':riskMultiplier>0?'Früher Chanceneinstieg':'Kein Einstieg';
   const nextCondition=valueOpportunity?'Bewertungsgrenze bis '+unityPolicyFmt(valueEntryLimit,2)+' '+s.currency:
     !valueEvidenceReady?'Pflichtbelege für Bewertung, Qualität, Bilanz, Guidance, Ergebnisdatum und Chance/Risiko prüfen.':
-    !Number.isFinite(minValueDiscount)?'Defensiver Modus: technisch bestätigte Kaufzone erforderlich.':
+    security===100?'Defensiver Modus: mindestens 30 % Bewertungsabschlag und technisch bestätigte Kaufzone erforderlich.':
     'Bewertungsgrenze bis '+unityPolicyFmt(valueEntryLimit,2)+' '+s.currency+' oder bestätigte technische Kaufzone; Risiken erneut prüfen.';
   return {version:UNITY_POLICY_VERSION,s,kind,decision,reason,positives,problems,missing,
     technicalEligible:eligible,investmentReady,fundamentalReady,valueOpportunity,

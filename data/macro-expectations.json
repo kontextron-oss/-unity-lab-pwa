@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "scope": "Editorially verified dated expectations; not a continuous consensus feed. Captured prospectively by the next source run, never backdated.",
+  "items": {
+    "fed-2026-12-09": [
+      {
+        "metric": "fedUpper",
+        "unit": "percent",
+        "value": 4.25,
+        "publishedDay": "2026-12-02",
+        "kind": "economist-survey",
+        "sample": 93,
+        "source": "https://www.reuters.com/business/fed-raise-interest-rates-this-month-again-early-next-year-2026-12-02/"
+      }
+    ],
+    "bls-cpi-2026-12-10": [
+      {
+        "metric": "cpiMoM",
+        "unit": "percent",
+        "value": 0,
+        "publishedDay": "2026-12-04",
+        "kind": "survey-reported-by-bank",
+        "source": "https://www.usbank.com/content/dam/usbank/en/documents/pdfs/corporate-and-commercial-banking/econ-weekly-pdf-12-04-26.pdf#page=6"
+      },
+      {
+        "metric": "coreCpiMoM",
+        "unit": "percent",
+        "value": 0.2,
+        "publishedDay": "2026-12-04",
+        "kind": "survey-reported-by-bank",
+        "source": "https://www.usbank.com/content/dam/usbank/en/documents/pdfs/corporate-and-commercial-banking/econ-weekly-pdf-12-04-26.pdf#page=6"
+      }
+    ]
+  }
+}

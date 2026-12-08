@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T20:12:40+00:00",
+  "generatedAt": "2026-12-08T19:03:17+00:00",
   "source": "Amtliche EU-Veröffentlichungen · TED Search API v3",
   "sourceUrl": "https://docs.ted.europa.eu/api/latest/search.html",
   "sourceFailures": 0,
@@ -13,14 +13,77 @@
       "cpv": "31170000",
       "context": "Europäische Netztechnik und Transformatoren",
       "status": "available",
-      "checkedAt": "2026-12-07T20:12:40+00:00",
-      "querySince": "20261023",
+      "checkedAt": "2026-12-08T19:03:17+00:00",
+      "querySince": "20261024",
       "noticeType": "award-notice",
-      "sampleSize": 39,
-      "newSincePreviousScan": 4,
-      "totalMatchingNotices": 67,
+      "sampleSize": 38,
+      "newSincePreviousScan": 3,
+      "totalMatchingNotices": 68,
       "isComplete": false,
       "events": [
+        {
+          "id": "853206-2026",
+          "publishedAt": "2026-12-08",
+          "title": "Italia – Trasformatori – prj_130576",
+          "titleLanguage": "ita",
+          "buyer": "e-distribuzione S.p.A.",
+          "buyerCountry": "ITA",
+          "winner": "",
+          "winnerIdentityVerified": false,
+          "noticeType": "award-notice",
+          "winnerSelectedForAtLeastOneLot": true,
+          "lotResultCode": "selec-w",
+          "cpv": "31170000",
+          "publishedValue": 17914580.0,
+          "currency": "EUR",
+          "source": "EU TED · amtliche Bekanntmachung",
+          "url": "https://ted.europa.eu/en/notice/-/detail/853206-2026",
+          "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
+          "firstSeenAt": "2026-12-08T19:03:17+00:00",
+          "newSincePreviousScan": true
+        },
+        {
+          "id": "852540-2026",
+          "publishedAt": "2026-12-08",
+          "title": "Česko – Transformátory – VÝKONOVÉ TRANSFORMÁTORY VVN 40MVA 110±8x2%/23/(6,3)KV - TR PLZEŇ PAPÍRNA",
+          "titleLanguage": "ces",
+          "buyer": "ČEZ Distribuce, a. s.",
+          "buyerCountry": "CZE",
+          "winner": "ZREW Transformatory S.A.",
+          "winnerIdentityVerified": false,
+          "noticeType": "award-notice",
+          "winnerSelectedForAtLeastOneLot": true,
+          "lotResultCode": "selec-w",
+          "cpv": "31170000",
+          "publishedValue": null,
+          "currency": "",
+          "source": "EU TED · amtliche Bekanntmachung",
+          "url": "https://ted.europa.eu/en/notice/-/detail/852540-2026",
+          "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
+          "firstSeenAt": "2026-12-08T19:03:17+00:00",
+          "newSincePreviousScan": true
+        },
+        {
+          "id": "851925-2026",
+          "publishedAt": "2026-12-08",
+          "title": "Latvija – Transformatori – 330 kV 200 MVA un 125 MVA autotransformatoru un 330 kV 100 MVA transformatora piegāde",
+          "titleLanguage": "lav",
+          "buyer": "Akciju sabiedrība \"Augstsprieguma tīkls\"",
+          "buyerCountry": "LVA",
+          "winner": "Elprom Heavy Industries AD",
+          "winnerIdentityVerified": false,
+          "noticeType": "award-notice",
+          "winnerSelectedForAtLeastOneLot": true,
+          "lotResultCode": "selec-w",
+          "cpv": "31170000",
+          "publishedValue": 8339812.0,
+          "currency": "EUR",
+          "source": "EU TED · amtliche Bekanntmachung",
+          "url": "https://ted.europa.eu/en/notice/-/detail/851925-2026",
+          "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
+          "firstSeenAt": "2026-12-08T19:03:17+00:00",
+          "newSincePreviousScan": true
+        },
         {
           "id": "849934-2026",
           "publishedAt": "2026-12-07",
@@ -40,7 +103,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/849934-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-07T20:12:40+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "849811-2026",
@@ -61,7 +124,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/849811-2026",
           "interpretation": "TED: Ergebnisbekanntmachung; Vergabe/Zuschlag nicht bestätigt.",
           "firstSeenAt": "2026-12-07T20:12:40+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "849483-2026",
@@ -82,7 +145,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/849483-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-07T20:12:40+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "848172-2026",
@@ -103,7 +166,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/848172-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-07T20:12:40+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "842491-2026",
@@ -482,69 +545,6 @@
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-11-09T07:59:44+00:00",
           "newSincePreviousScan": false
-        },
-        {
-          "id": "776160-2026",
-          "publishedAt": "2026-11-09",
-          "title": "Eesti – Trafod – Uue 120MVA jõutrafo tootmine ja tarne BEJ",
-          "titleLanguage": "est",
-          "buyer": "Enefit OÜ",
-          "buyerCountry": "EST",
-          "winner": "Jiangsu Yawei Transformer Co.,Ltd.",
-          "winnerIdentityVerified": false,
-          "noticeType": "award-notice",
-          "winnerSelectedForAtLeastOneLot": true,
-          "lotResultCode": "selec-w",
-          "cpv": "31170000",
-          "publishedValue": 2634300.0,
-          "currency": "EUR",
-          "source": "EU TED · amtliche Bekanntmachung",
-          "url": "https://ted.europa.eu/en/notice/-/detail/776160-2026",
-          "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
-          "firstSeenAt": "2026-11-09T07:59:44+00:00",
-          "newSincePreviousScan": false
-        },
-        {
-          "id": "775087-2026",
-          "publishedAt": "2026-11-06",
-          "title": "Schweiz – Spannungsregelungssysteme – Herstellung und Lieferung von Sternpunkt- Erdungsdrosselspulen",
-          "titleLanguage": "",
-          "buyer": "Axpo Grid AG",
-          "buyerCountry": "CHE",
-          "winner": "DE_herzogenergy GmbH",
-          "winnerIdentityVerified": false,
-          "noticeType": "award-notice",
-          "winnerSelectedForAtLeastOneLot": true,
-          "lotResultCode": "selec-w",
-          "cpv": "31170000",
-          "publishedValue": 1848510.0,
-          "currency": "EUR",
-          "source": "EU TED · amtliche Bekanntmachung",
-          "url": "https://ted.europa.eu/en/notice/-/detail/775087-2026",
-          "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
-          "firstSeenAt": "2026-11-06T07:52:57+00:00",
-          "newSincePreviousScan": false
-        },
-        {
-          "id": "773940-2026",
-          "publishedAt": "2026-11-06",
-          "title": "Denmark – Construction work – Hesselø Offshore Wind Farm",
-          "titleLanguage": "eng",
-          "buyer": "Danish Energy Agency",
-          "buyerCountry": "DNK",
-          "winner": "Vattenfall Vindkraft Hesselø P/S",
-          "winnerIdentityVerified": false,
-          "noticeType": "award-notice",
-          "winnerSelectedForAtLeastOneLot": true,
-          "lotResultCode": "selec-w",
-          "cpv": "31170000",
-          "publishedValue": null,
-          "currency": "",
-          "source": "EU TED · amtliche Bekanntmachung",
-          "url": "https://ted.europa.eu/en/notice/-/detail/773940-2026",
-          "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
-          "firstSeenAt": "2026-11-06T07:52:57+00:00",
-          "newSincePreviousScan": false
         }
       ],
       "warning": "Begrenzter Stichprobenausschnitt jüngster Vergaben. Keine vollständige Branchenstatistik, keine Investmentzuflüsse, keine gesicherte Zuordnung zu börsennotierten Unternehmen."
@@ -554,12 +554,12 @@
       "cpv": "31320000",
       "context": "Europäische Kabel- und Netzbeschaffung",
       "status": "available",
-      "checkedAt": "2026-12-07T20:12:40+00:00",
-      "querySince": "20261023",
+      "checkedAt": "2026-12-08T19:03:17+00:00",
+      "querySince": "20261024",
       "noticeType": "award-notice",
       "sampleSize": 35,
-      "newSincePreviousScan": 2,
-      "totalMatchingNotices": 88,
+      "newSincePreviousScan": 0,
+      "totalMatchingNotices": 86,
       "isComplete": false,
       "events": [
         {
@@ -581,7 +581,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/849934-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-07T20:12:40+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "848172-2026",
@@ -602,7 +602,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/848172-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-07T20:12:40+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "839195-2026",
@@ -1095,12 +1095,12 @@
       "cpv": "42510000",
       "context": "Gebäude- und technische Kühl-/Wärmetechnik; nicht automatisch Rechenzentren",
       "status": "available",
-      "checkedAt": "2026-12-07T20:12:40+00:00",
-      "querySince": "20261023",
+      "checkedAt": "2026-12-08T19:03:17+00:00",
+      "querySince": "20261024",
       "noticeType": "award-notice",
       "sampleSize": 4,
       "newSincePreviousScan": 0,
-      "totalMatchingNotices": 163,
+      "totalMatchingNotices": 164,
       "isComplete": false,
       "events": [
         {

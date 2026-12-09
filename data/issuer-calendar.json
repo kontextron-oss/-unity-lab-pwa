@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T18:21:29Z",
+  "generatedAt": "2026-12-09T11:17:59Z",
   "source": "Offizielle IR-Kalenderseiten",
   "scope": "ISIN-gebundene bestätigte und vorläufige Ergebnistermine; keine Schätzung; letzte bekannte Termine nur als Warnhinweis.",
   "items": {
@@ -11,7 +11,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.microsoft.com/en-us/Investor/",
       "annualReportUrl": "https://www.microsoft.com/en-us/Investor/annual-reports.aspx",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
@@ -31,7 +31,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://investor.apple.com/investor-relations/default.aspx",
       "annualReportUrl": "https://investor.apple.com/sec-filings/default.aspx",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
@@ -51,7 +51,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://ir.amd.com/news-events/ir-calendar",
       "annualReportUrl": "https://ir.amd.com/financial-information/sec-filings",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
@@ -71,18 +71,18 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.adobe.com/investor-relations.html",
       "annualReportUrl": "https://www.adobe.com/investor-relations/sec-filings.html",
-      "checkedAt": "2026-12-08T18:21:29Z",
-      "nextEarnings": "2026-12-09",
+      "checkedAt": "2026-12-09T11:17:59Z",
+      "nextEarnings": "",
       "guidance": {
         "verified": false,
         "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
-      "status": "confirmed-future-earnings",
-      "eventLabel": "Q4 & FY2026 earnings call 2:00pm Pacific Time See all upcoming events Latest quarterly results",
+      "status": "no-confirmed-future-earnings",
+      "lastKnownEarnings": "2026-12-09",
+      "lastKnownCheckedAt": "2026-12-08T18:21:29Z",
       "earnings": {
-        "confirmed": true,
-        "tentative": false,
-        "date": "2026-12-09",
+        "confirmed": false,
+        "date": "",
         "sourceUrl": "https://www.adobe.com/investor-relations.html"
       }
     },
@@ -93,7 +93,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://investors.quantaservices.com/news-events/ir-calendar",
       "annualReportUrl": "https://investors.quantaservices.com/financial-information/sec-filings",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
@@ -113,7 +113,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.abb.com/global/en/company/investors/events/calendar",
       "annualReportUrl": "https://global.abb/group/en/investors/results-and-reports/annual-reports",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
@@ -136,7 +136,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.siemens.com/en-us/company/investor-relations/financial-calendar/",
       "annualReportUrl": "https://www.siemens.com/de-de/company/investor-relations/annual-reports/",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "2027-02-11",
       "guidance": {
         "verified": false,
@@ -158,7 +158,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.jenoptik.com/investors/events",
       "annualReportUrl": "https://www.jenoptik.com/investors/annual-report-2025",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "2027-02-11",
       "guidance": {
         "verified": false,
@@ -180,18 +180,19 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.se.com/ww/en/about-us/investor-relations/financial-results//",
       "annualReportUrl": "https://www.se.com/ww/en/about-us/investor-relations/regulatory-information/annual-reports/",
-      "checkedAt": "2026-12-08T18:21:29Z",
-      "nextEarnings": "2027-02-18",
+      "checkedAt": "2026-12-09T11:17:59Z",
+      "nextEarnings": "",
       "guidance": {
         "verified": false,
         "reason": "Guidance muss separat aus einer Unternehmensveröffentlichung belegt sein."
       },
-      "status": "confirmed-future-earnings",
-      "eventLabel": "Full-Year Results NA NA NA NA NA",
+      "status": "source-unavailable",
+      "error": "HTTP Error 403: Forbidden",
+      "lastKnownEarnings": "2027-02-18",
+      "lastKnownCheckedAt": "2026-12-08T18:21:29Z",
       "earnings": {
-        "confirmed": true,
-        "tentative": false,
-        "date": "2027-02-18",
+        "confirmed": false,
+        "date": "",
         "sourceUrl": "https://www.se.com/ww/en/about-us/investor-relations/financial-results//"
       }
     },
@@ -202,7 +203,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.omterra.com/content/omterra/de/de/home/investor-relations/financial-calendar-events.html",
       "annualReportUrl": "https://www.omterra.com/de/de/home/investor-relations.html",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "2027-02-11",
       "guidance": {
         "verified": false,
@@ -224,7 +225,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.infineon.com/about/events",
       "annualReportUrl": "https://www.infineon.com/about/investor/reports-presentations/financial-results",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
@@ -246,7 +247,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.gevernova.com/investors/events",
       "annualReportUrl": "https://www.gevernova.com/investors",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "2027-01-27",
       "guidance": {
         "verified": false,
@@ -268,7 +269,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://www.eaton.com/us/en-us/company/investor-relations/financial-presentations-webcasts.html",
       "annualReportUrl": "https://www.eaton.com/us/en-us/company/investor-relations.html",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,
@@ -289,7 +290,7 @@
       "source": "Offizielle Investor-Relations-Kalenderseite",
       "sourceUrl": "https://investors.vertiv.com/events-presentations/events-presentations/default.aspx",
       "annualReportUrl": "https://investors.vertiv.com/",
-      "checkedAt": "2026-12-08T18:21:29Z",
+      "checkedAt": "2026-12-09T11:17:59Z",
       "nextEarnings": "",
       "guidance": {
         "verified": false,

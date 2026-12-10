@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T20:43:11Z",
+  "generatedAt": "2026-12-10T04:21:31Z",
   "scope": "Public macro calendar pilot and snapshot heartbeat; no private data, no consensus or release-result inference",
   "coverage": "partial",
   "sources": {
     "fed": {
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "status": "ok",
-      "checkedAt": "2026-12-09T20:43:11Z",
+      "checkedAt": "2026-12-10T04:21:31Z",
       "count": 10
     },
     "ecb": {
       "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
       "status": "ok",
-      "checkedAt": "2026-12-09T20:43:11Z",
+      "checkedAt": "2026-12-10T04:21:31Z",
       "count": 9
     },
     "bls-2026-12": {
       "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
       "status": "ok",
-      "checkedAt": "2026-12-09T20:43:11Z",
+      "checkedAt": "2026-12-10T04:21:31Z",
       "count": 2
     },
     "bls-2027-01": {
       "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
       "status": "ok",
-      "checkedAt": "2026-12-09T20:43:11Z",
+      "checkedAt": "2026-12-10T04:21:31Z",
       "count": 4
     }
   },
@@ -40,7 +40,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "bls-cpi-2026-12-10",
@@ -52,7 +52,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2026-12",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "bls-ppi-2026-12-15",
@@ -64,7 +64,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2026-12",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "ecb-2026-12-17",
@@ -76,7 +76,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "bls-jolts-2027-01-05",
@@ -88,7 +88,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "bls-jobs-2027-01-08",
@@ -100,7 +100,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "bls-cpi-2027-01-13",
@@ -112,7 +112,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "bls-ppi-2027-01-14",
@@ -124,7 +124,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "fed-2027-01-26",
@@ -136,7 +136,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "fed-2027-01-27",
@@ -148,7 +148,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "ecb-2027-02-04",
@@ -160,7 +160,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "fed-2027-03-17",
@@ -172,7 +172,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "ecb-2027-03-18",
@@ -184,7 +184,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "fed-2027-04-28",
@@ -196,7 +196,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "ecb-2027-04-29",
@@ -208,7 +208,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "fed-2027-06-09",
@@ -220,7 +220,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "ecb-2027-06-10",
@@ -232,7 +232,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "ecb-2027-07-22",
@@ -244,7 +244,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "fed-2027-07-28",
@@ -256,7 +256,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "ecb-2027-09-09",
@@ -268,7 +268,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "fed-2027-09-15",
@@ -280,7 +280,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "fed-2027-10-27",
@@ -292,7 +292,7 @@
       "kind": "strategy",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "ecb-2027-10-28",
@@ -304,7 +304,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "fed-2027-11-17",
@@ -316,7 +316,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     },
     {
       "id": "ecb-2027-12-16",
@@ -328,12 +328,12 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-09T20:43:11Z"
+      "checkedAt": "2026-12-10T04:21:31Z"
     }
   ],
   "health": {
     "market": {
-      "generatedAt": "2026-12-09T06:05:34+00:00",
+      "generatedAt": "2026-12-09T20:59:22+00:00",
       "status": "recent",
       "items": 121,
       "flagged": 0,
@@ -341,7 +341,7 @@
       "scope": "snapshot age, not live quote certification"
     },
     "intraday": {
-      "generatedAt": "2026-12-09T04:20:55+00:00",
+      "generatedAt": "2026-12-09T22:19:12+00:00",
       "status": "recent",
       "items": 12,
       "flagged": 0,
@@ -357,15 +357,15 @@
       "scope": "snapshot age, not live quote certification"
     },
     "issuer-calendar": {
-      "generatedAt": "2026-12-09T11:17:59Z",
+      "generatedAt": "2026-12-10T02:59:01Z",
       "status": "recent",
       "items": 14,
-      "flagged": 10,
+      "flagged": 9,
       "failedSymbols": null,
       "scope": "snapshot age, not live quote certification"
     },
     "research": {
-      "generatedAt": "2026-12-08T18:52:50+00:00",
+      "generatedAt": "2026-12-09T21:27:17+00:00",
       "status": "recent",
       "items": 14,
       "flagged": 10,
@@ -381,7 +381,7 @@
       "scope": "snapshot age, not live quote certification"
     },
     "sec-fundamentals": {
-      "generatedAt": "2026-12-08T20:30:02Z",
+      "generatedAt": "2026-12-09T23:29:25Z",
       "status": "recent",
       "items": 8,
       "flagged": 0,
@@ -399,31 +399,31 @@
   },
   "marketScan": {
     "scope": "public price-only prefilter, no private holdings, no fundamental approval",
-    "sourceGeneratedAt": "2026-12-09T06:05:34+00:00",
+    "sourceGeneratedAt": "2026-12-09T20:59:22+00:00",
     "valid": 120,
     "staleOrInvalid": 1,
-    "up": 45,
-    "down": 55,
-    "neutral": 20,
+    "up": 46,
+    "down": 57,
+    "neutral": 17,
     "items": {
       "CH0012221716": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "currency": "CHF",
         "exchange": "Swiss",
-        "price": 69.2,
-        "ma50": 71.9652,
-        "ma200": 76.5837,
-        "return20": 0.319,
+        "price": 69.6,
+        "ma50": 71.7688,
+        "ma200": 76.5747,
+        "return20": -1.556,
         "trend": "down"
       },
       "FR0000121972": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "Paris",
-        "price": 228.05,
-        "ma50": 245.559,
-        "ma200": 266.496,
-        "return20": -2.709,
+        "price": 229.89999,
+        "ma50": 242.927,
+        "ma200": 266.03175,
+        "return20": -5.196,
         "trend": "down"
       },
       "IE00B8KQN827": {
@@ -437,13 +437,13 @@
         "trend": "down"
       },
       "DE000ENER6Y0": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 126.6,
-        "ma50": 130.316,
-        "ma200": 150.5993,
-        "return20": 2.015,
+        "price": 128.7,
+        "ma50": 129.6512,
+        "ma200": 150.2187,
+        "return20": -3.058,
         "trend": "down"
       },
       "US92537N1081": {
@@ -457,53 +457,53 @@
         "trend": "down"
       },
       "DE000A0D6554": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 37.7,
-        "ma50": 38.016,
-        "ma200": 41.2452,
-        "return20": -12.244,
+        "price": 38.62,
+        "ma50": 37.9832,
+        "ma200": 41.2009,
+        "return20": -7.74,
         "trend": "down"
       },
       "IT0004176001": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "Milan",
-        "price": 104.6,
-        "ma50": 110.2456,
-        "ma200": 122.6424,
-        "return20": -2.243,
+        "price": 102.25,
+        "ma50": 109.3846,
+        "ma200": 122.6579,
+        "return20": -8.542,
         "trend": "down"
       },
       "FR0010307819": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "Paris",
-        "price": 131.0,
-        "ma50": 133.223,
-        "ma200": 139.80875,
-        "return20": -2.202,
+        "price": 133.10001,
+        "ma50": 132.818,
+        "ma200": 139.59175,
+        "return20": -3.968,
         "trend": "down"
       },
       "DE0007236101": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 265.04999,
-        "ma50": 267.646,
-        "ma200": 261.43825,
-        "return20": -2.196,
+        "price": 267.04999,
+        "ma50": 267.136,
+        "ma200": 261.618,
+        "return20": -3.592,
         "trend": "up"
       },
       "CH1101098163": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "CHF",
         "exchange": "Swiss",
-        "price": 780.0,
-        "ma50": 774.09,
-        "ma200": 790.01,
-        "return20": 3.175,
+        "price": 781.0,
+        "ma50": 772.5,
+        "ma200": 789.675,
+        "return20": 1.825,
         "trend": "down"
       },
       "US36828A1016": {
@@ -547,53 +547,53 @@
         "trend": "down"
       },
       "FR0000044448": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "Paris",
-        "price": 122.0,
-        "ma50": 124.878,
-        "ma200": 135.513,
-        "return20": -3.021,
+        "price": 98.6,
+        "ma50": 124.032,
+        "ma200": 135.4085,
+        "return20": -25.809,
         "trend": "down"
       },
       "DE0006231004": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 45.395,
-        "ma50": 51.498,
-        "ma200": 57.71075,
-        "return20": -6.643,
+        "price": 46.225,
+        "ma50": 50.9618,
+        "ma200": 57.70773,
+        "return20": -11.31,
         "trend": "down"
       },
       "DE000A2NB601": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 35.82,
-        "ma50": 37.802,
-        "ma200": 37.7581,
-        "return20": -3.968,
-        "trend": "neutral"
+        "price": 36.26,
+        "ma50": 37.57,
+        "ma200": 37.8352,
+        "return20": -5.079,
+        "trend": "down"
       },
       "DE0007037129": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 60.16,
-        "ma50": 58.0816,
-        "ma200": 57.4651,
-        "return20": 2.662,
+        "price": 59.62,
+        "ma50": 58.1096,
+        "ma200": 57.5211,
+        "return20": 0.709,
         "trend": "up"
       },
       "DE000A0Z23Q5": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 83.6,
-        "ma50": 72.314,
-        "ma200": 61.378,
-        "return20": 19.943,
+        "price": 88.7,
+        "ma50": 73.57,
+        "ma200": 61.6175,
+        "return20": 9.642,
         "trend": "up"
       },
       "JP3436100006": {
@@ -607,33 +607,33 @@
         "trend": "down"
       },
       "DE0007664039": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 63.7,
-        "ma50": 67.9388,
-        "ma200": 78.74175,
-        "return20": -9.259,
+        "price": 64.58,
+        "ma50": 67.672,
+        "ma200": 78.3688,
+        "return20": -6.892,
         "trend": "down"
       },
       "DE0007664005": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 63.75,
-        "ma50": 67.718,
-        "ma200": 79.783,
-        "return20": -8.537,
+        "price": 64.2,
+        "ma50": 67.431,
+        "ma200": 79.4025,
+        "return20": -6.482,
         "trend": "down"
       },
       "DE0006083405": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 92.6,
-        "ma50": 89.484,
-        "ma200": 83.04,
-        "return20": -0.857,
+        "price": 93.8,
+        "ma50": 89.728,
+        "ma200": 83.1115,
+        "return20": 0.752,
         "trend": "up"
       },
       "US0846707026": {
@@ -677,23 +677,23 @@
         "trend": "up"
       },
       "ES0113211835": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "MCE",
-        "price": 21.88,
-        "ma50": 22.8062,
-        "ma200": 21.73347,
-        "return20": -6.054,
+        "price": 22.22,
+        "ma50": 22.6876,
+        "ma200": 21.75452,
+        "return20": -5.887,
         "trend": "up"
       },
       "LU1673108939": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 1.927,
-        "ma50": 1.58468,
-        "ma200": 2.10816,
-        "return20": 12.69,
+        "price": 2.016,
+        "ma50": 1.59644,
+        "ma200": 2.09721,
+        "return20": 21.008,
         "trend": "down"
       },
       "US0231351067": {
@@ -707,23 +707,23 @@
         "trend": "up"
       },
       "DE0005810055": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 318.20001,
-        "ma50": 311.47,
-        "ma200": 271.558,
-        "return20": 1.016,
+        "price": 322.20001,
+        "ma50": 312.814,
+        "ma200": 272.4655,
+        "return20": -1.618,
         "trend": "up"
       },
       "DE0008404005": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 471.60001,
-        "ma50": 444.394,
-        "ma200": 412.5085,
-        "return20": 3.195,
+        "price": 472.20001,
+        "ma50": 446.456,
+        "ma200": 413.385,
+        "return20": 1.855,
         "trend": "up"
       },
       "INE018A01030": {
@@ -737,13 +737,13 @@
         "trend": "neutral"
       },
       "DE0008232125": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 8.838,
-        "ma50": 7.99156,
-        "ma200": 8.17009,
-        "return20": 1.656,
+        "price": 8.826,
+        "ma50": 8.03544,
+        "ma200": 8.16545,
+        "return20": -0.608,
         "trend": "neutral"
       },
       "US0298991011": {
@@ -757,23 +757,23 @@
         "trend": "up"
       },
       "DE000A1EWWW0": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 172.3,
-        "ma50": 163.827,
-        "ma200": 157.5265,
-        "return20": -3.446,
+        "price": 170.05,
+        "ma50": 164.819,
+        "ma200": 157.62625,
+        "return20": -3.981,
         "trend": "up"
       },
       "DE000BASF111": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 51.62,
-        "ma50": 51.9908,
-        "ma200": 50.93415,
-        "return20": -4.141,
+        "price": 52.15,
+        "ma50": 52.067,
+        "ma200": 50.962,
+        "return20": -4.277,
         "trend": "up"
       },
       "SG1V61937297": {
@@ -807,33 +807,33 @@
         "trend": "up"
       },
       "DE0007164600": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 189.22,
-        "ma50": 199.0846,
-        "ma200": 168.30715,
-        "return20": -10.598,
+        "price": 193.22,
+        "ma50": 199.3482,
+        "ma200": 168.51205,
+        "return20": -8.405,
         "trend": "up"
       },
       "GB00BDR05C01": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "GBP",
         "exchange": "LSE",
-        "price": 1285.5,
-        "ma50": 1222.88,
-        "ma200": 1235.1875,
-        "return20": 2.389,
+        "price": 1255.0,
+        "ma50": 1227.96,
+        "ma200": 1233.995,
+        "return20": 0.561,
         "trend": "neutral"
       },
       "FR0000120073": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "Paris",
-        "price": 195.0,
-        "ma50": 181.4564,
-        "ma200": 170.34374,
-        "return20": 2.924,
+        "price": 192.96001,
+        "ma50": 182.3976,
+        "ma200": 170.65175,
+        "return20": 0.416,
         "trend": "up"
       },
       "US55354G1004": {
@@ -867,13 +867,13 @@
         "trend": "down"
       },
       "DE000BAY0017": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 54.82,
-        "ma50": 49.9972,
-        "ma200": 44.79925,
-        "return20": -3.179,
+        "price": 54.9,
+        "ma50": 50.2446,
+        "ma200": 44.92598,
+        "return20": -3.277,
         "trend": "up"
       },
       "JP3854600008": {
@@ -897,43 +897,43 @@
         "trend": "down"
       },
       "DE0006047004": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
         "price": 188.2,
-        "ma50": 162.39,
-        "ma200": 170.1465,
-        "return20": 4.469,
+        "ma50": 164.18,
+        "ma200": 170.1275,
+        "return20": 3.978,
         "trend": "neutral"
       },
       "DE0005140008": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 30.31,
-        "ma50": 30.5322,
-        "ma200": 29.97225,
-        "return20": -6.638,
+        "price": 30.82,
+        "ma50": 30.4833,
+        "ma200": 29.97142,
+        "return20": -8.396,
         "trend": "up"
       },
       "DE0005181606": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
         "price": 2.6,
-        "ma50": 3.0276,
-        "ma200": 3.84105,
-        "return20": -9.722,
+        "ma50": 2.9956,
+        "ma200": 3.8138,
+        "return20": -9.091,
         "trend": "down"
       },
       "PLPKPCR00011": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "PLN",
         "exchange": "Warsaw",
-        "price": 8.69,
-        "ma50": 9.8545,
-        "ma200": 11.68543,
-        "return20": -11.955,
+        "price": 8.68,
+        "ma50": 9.7896,
+        "ma200": 11.64,
+        "return20": -12.851,
         "trend": "down"
       },
       "US90353T1007": {
@@ -947,23 +947,23 @@
         "trend": "down"
       },
       "DE000A3E5A59": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 0.15,
-        "ma50": 0.33091,
-        "ma200": 1.1908,
-        "return20": 18.483,
+        "price": 0.12,
+        "ma50": 0.29399,
+        "ma200": 1.16705,
+        "return20": -7.834,
         "trend": "down"
       },
       "DE0005664809": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 2.924,
-        "ma50": 2.8258,
-        "ma200": 3.95216,
-        "return20": -6.938,
+        "price": 2.878,
+        "ma50": 2.81936,
+        "ma200": 3.92211,
+        "return20": -8.924,
         "trend": "down"
       },
       "CA37956B1013": {
@@ -1007,13 +1007,13 @@
         "trend": "up"
       },
       "GB00BKDRYJ47": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "GBP",
         "exchange": "LSE",
-        "price": 281.20001,
-        "ma50": 283.212,
-        "ma200": 329.989,
-        "return20": -2.021,
+        "price": 284.79999,
+        "ma50": 282.336,
+        "ma200": 329.322,
+        "return20": -0.767,
         "trend": "down"
       },
       "KYG9830T1067": {
@@ -1027,263 +1027,263 @@
         "trend": "down"
       },
       "DE000SHL1006": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 44.81,
-        "ma50": 42.0276,
-        "ma200": 38.08995,
-        "return20": 3.823,
+        "price": 44.28,
+        "ma50": 42.2726,
+        "ma200": 38.11165,
+        "return20": 1.746,
         "trend": "up"
       },
       "DE0006599905": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 158.55,
-        "ma50": 146.436,
-        "ma200": 132.6725,
-        "return20": 6.267,
+        "price": 157.10001,
+        "ma50": 147.233,
+        "ma200": 132.9795,
+        "return20": 3.628,
         "trend": "up"
       },
       "DE0005439004": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 73.84,
-        "ma50": 69.9348,
-        "ma200": 68.7575,
-        "return20": 1.848,
+        "price": 75.94,
+        "ma50": 70.238,
+        "ma200": 68.7735,
+        "return20": 2.125,
         "trend": "up"
       },
       "DE0005200000": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 82.8,
-        "ma50": 81.2412,
-        "ma200": 77.41275,
-        "return20": -1.779,
+        "price": 80.36,
+        "ma50": 81.3856,
+        "ma200": 77.15395,
+        "return20": -4.719,
         "trend": "up"
       },
       "DE0005557508": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 27.39,
-        "ma50": 26.2388,
-        "ma200": 28.028,
-        "return20": 4.702,
+        "price": 26.96,
+        "ma50": 26.2698,
+        "ma200": 27.9633,
+        "return20": 2.94,
         "trend": "down"
       },
       "DE000CBK1001": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 30.95,
-        "ma50": 37.285,
-        "ma200": 36.9449,
-        "return20": -22.04,
-        "trend": "neutral"
+        "price": 31.39,
+        "ma50": 36.8846,
+        "ma200": 36.90315,
+        "return20": -21.838,
+        "trend": "down"
       },
       "DE0007030009": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 778.09998,
-        "ma50": 893.716,
-        "ma200": 1150.135,
-        "return20": -7.961,
+        "price": 789.59998,
+        "ma50": 886.592,
+        "ma200": 1141.2505,
+        "return20": -0.567,
         "trend": "down"
       },
       "DE000A1ML7J1": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 18.24,
-        "ma50": 16.9137,
-        "ma200": 20.30063,
-        "return20": 5.862,
+        "price": 18.375,
+        "ma50": 16.9567,
+        "ma200": 20.1987,
+        "return20": 8.056,
         "trend": "down"
       },
       "DE0005785802": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 38.32,
-        "ma50": 39.203,
-        "ma200": 39.6185,
-        "return20": -6.468,
+        "price": 37.75,
+        "ma50": 39.144,
+        "ma200": 39.60425,
+        "return20": -7.498,
         "trend": "down"
       },
       "DE0005552004": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 60.16,
-        "ma50": 58.1168,
-        "ma200": 53.3798,
-        "return20": 2.592,
+        "price": 60.84,
+        "ma50": 58.262,
+        "ma200": 53.4863,
+        "return20": 1.535,
         "trend": "up"
       },
       "DE0005190003": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 57.64,
-        "ma50": 56.4688,
-        "ma200": 65.8072,
-        "return20": -2.073,
+        "price": 56.92,
+        "ma50": 56.5476,
+        "ma200": 65.4845,
+        "return20": -1.828,
         "trend": "down"
       },
       "DE000A1DAHH0": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 56.84,
-        "ma50": 60.2196,
-        "ma200": 58.31355,
-        "return20": -7.094,
+        "price": 56.8,
+        "ma50": 60.1208,
+        "ma200": 58.35805,
+        "return20": -4.409,
         "trend": "neutral"
       },
       "DE000ENAG999": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 19.505,
-        "ma50": 18.3392,
-        "ma200": 18.45342,
-        "return20": 1.827,
+        "price": 19.55,
+        "ma50": 18.4419,
+        "ma200": 18.45068,
+        "return20": 3.879,
         "trend": "neutral"
       },
       "DE000DTR0CK8": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 45.34,
-        "ma50": 41.6096,
-        "ma200": 42.7683,
-        "return20": 8.547,
+        "price": 46.01,
+        "ma50": 41.758,
+        "ma200": 42.79785,
+        "return20": 8.694,
         "trend": "neutral"
       },
       "DE000A0D9PT0": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 343.60001,
-        "ma50": 347.486,
-        "ma200": 338.044,
-        "return20": -3.266,
+        "price": 352.29999,
+        "ma50": 346.376,
+        "ma200": 337.82,
+        "return20": -1.647,
         "trend": "up"
       },
       "DE0007165631": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 303.39999,
-        "ma50": 280.032,
-        "ma200": 242.1245,
-        "return20": 3.444,
+        "price": 305.79999,
+        "ma50": 281.884,
+        "ma200": 242.7935,
+        "return20": 3.802,
         "trend": "up"
       },
       "DE000SYM9999": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 99.04,
-        "ma50": 95.8994,
-        "ma200": 85.64295,
-        "return20": 4.96,
+        "price": 97.38,
+        "ma50": 96.1258,
+        "ma200": 85.85495,
+        "return20": 2.033,
         "trend": "up"
       },
       "DE000PAH0038": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 23.1,
-        "ma50": 24.6032,
-        "ma200": 28.7714,
-        "return20": -11.596,
+        "price": 23.3,
+        "ma50": 24.5106,
+        "ma200": 28.6413,
+        "return20": -7.503,
         "trend": "down"
       },
       "NL0000235190": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "Paris",
-        "price": 198.46001,
-        "ma50": 195.3636,
-        "ma200": 188.7709,
-        "return20": -3.66,
+        "price": 201.7,
+        "ma50": 195.7112,
+        "ma200": 188.9084,
+        "return20": -4.271,
         "trend": "up"
       },
       "DE0006048432": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 89.0,
-        "ma50": 81.6136,
-        "ma200": 73.7464,
-        "return20": 6.332,
+        "price": 88.92,
+        "ma50": 82.2408,
+        "ma200": 73.8062,
+        "return20": 1.507,
         "trend": "up"
       },
       "DE0007100000": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 37.515,
-        "ma50": 39.8933,
-        "ma200": 46.4513,
-        "return20": -10.38,
+        "price": 36.81,
+        "ma50": 39.7432,
+        "ma200": 46.23007,
+        "return20": -11.119,
         "trend": "down"
       },
       "DE000ZAL1111": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 28.58,
-        "ma50": 26.5124,
-        "ma200": 24.1086,
-        "return20": 4.269,
+        "price": 28.65,
+        "ma50": 26.7672,
+        "ma200": 24.1882,
+        "return20": 3.243,
         "trend": "up"
       },
       "DE0008402215": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 299.39999,
-        "ma50": 283.176,
-        "ma200": 259.449,
-        "return20": 3.599,
+        "price": 299.20001,
+        "ma50": 284.996,
+        "ma200": 259.886,
+        "return20": 1.561,
         "trend": "up"
       },
       "DE0008430026": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 582.59998,
-        "ma50": 558.436,
-        "ma200": 521.745,
-        "return20": 2.933,
+        "price": 585.0,
+        "ma50": 561.616,
+        "ma200": 522.069,
+        "return20": 2.74,
         "trend": "up"
       },
       "IE00B4L5Y983": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 127.75,
-        "ma50": 129.4074,
-        "ma200": 123.42678,
-        "return20": -0.541,
+        "price": 128.325,
+        "ma50": 129.3689,
+        "ma200": 123.56483,
+        "return20": -2.008,
         "trend": "up"
       },
       "DE0005933931": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 212.60001,
-        "ma50": 211.082,
-        "ma200": 206.42435,
-        "return20": -1.756,
+        "price": 214.10001,
+        "ma50": 211.272,
+        "ma200": 206.4651,
+        "return20": -2.527,
         "trend": "up"
       },
       "@AMD": {
@@ -1297,43 +1297,43 @@
         "trend": "neutral"
       },
       "@DWS.DE": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 65.5,
-        "ma50": 65.936,
-        "ma200": 64.95325,
-        "return20": -2.019,
+        "price": 66.9,
+        "ma50": 65.735,
+        "ma200": 65.015,
+        "return20": -1.762,
         "trend": "up"
       },
       "@TKA.DE": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 11.165,
-        "ma50": 12.37253,
-        "ma200": 11.54789,
-        "return20": -9.412,
+        "price": 10.505,
+        "ma50": 12.19717,
+        "ma200": 11.54473,
+        "return20": -15.893,
         "trend": "neutral"
       },
       "@RBI.VI": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "Vienna",
-        "price": 59.2,
-        "ma50": 58.677,
-        "ma200": 53.18125,
-        "return20": -3.11,
+        "price": 60.15,
+        "ma50": 58.523,
+        "ma200": 53.34685,
+        "return20": -6.308,
         "trend": "up"
       },
       "@VOD.L": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "GBP",
         "exchange": "LSE",
-        "price": 108.45,
-        "ma50": 115.942,
-        "ma200": 115.0771,
-        "return20": -7.268,
+        "price": 109.95,
+        "ma50": 115.39,
+        "ma200": 115.00835,
+        "return20": -6.306,
         "trend": "neutral"
       },
       "@ARKK": {
@@ -1387,33 +1387,33 @@
         "trend": "neutral"
       },
       "@SPY5.DE": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 664.12,
-        "ma50": 679.0744,
-        "ma200": 644.8314,
-        "return20": -0.969,
+        "price": 667.56,
+        "ma50": 678.6336,
+        "ma200": 645.6246,
+        "return20": -2.606,
         "trend": "up"
       },
       "@ANX.PA": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "Paris",
-        "price": 4.647,
-        "ma50": 206.65169,
-        "ma200": 260.84392,
-        "return20": -98.364,
+        "price": 4.715,
+        "ma50": 194.52812,
+        "ma200": 258.46953,
+        "return20": -98.395,
         "trend": "down"
       },
       "@UBSG.SW": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "currency": "CHF",
         "exchange": "Swiss",
-        "price": 37.66,
-        "ma50": 39.1306,
-        "ma200": 38.3129,
-        "return20": -7.15,
+        "price": 38.14,
+        "ma50": 39.0876,
+        "ma200": 38.3436,
+        "return20": -7.427,
         "trend": "neutral"
       },
       "@NVDA": {
@@ -1447,33 +1447,33 @@
         "trend": "neutral"
       },
       "@VWRL.L": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "GBP",
         "exchange": "LSE",
-        "price": 134.34,
-        "ma50": 137.0024,
-        "ma200": 134.44415,
-        "return20": -0.563,
-        "trend": "neutral"
+        "price": 134.67999,
+        "ma50": 136.7646,
+        "ma200": 134.51655,
+        "return20": -2.356,
+        "trend": "up"
       },
       "@DANSKE.CO": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "DKK",
         "exchange": "Copenhagen",
-        "price": 369.89999,
-        "ma50": 359.766,
-        "ma200": 349.775,
-        "return20": 1.565,
+        "price": 373.60001,
+        "ma50": 359.55,
+        "ma200": 350.0905,
+        "return20": 0.701,
         "trend": "up"
       },
       "@KBC.BR": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "Brussels",
-        "price": 108.55,
-        "ma50": 116.767,
-        "ma200": 118.327,
-        "return20": -10.029,
+        "price": 109.7,
+        "ma50": 115.887,
+        "ma200": 118.26675,
+        "return20": -9.226,
         "trend": "down"
       },
       "@META": {
@@ -1517,23 +1517,23 @@
         "trend": "up"
       },
       "@SZG.DE": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 49.9,
-        "ma50": 47.3796,
-        "ma200": 50.34815,
-        "return20": -2.348,
+        "price": 48.84,
+        "ma50": 47.3008,
+        "ma200": 50.2902,
+        "return20": -3.383,
         "trend": "down"
       },
       "@WUW.DE": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 13.5,
-        "ma50": 13.282,
-        "ma200": 14.3966,
-        "return20": 2.273,
+        "price": 13.62,
+        "ma50": 13.2852,
+        "ma200": 14.3671,
+        "return20": 2.406,
         "trend": "down"
       },
       "@TATASTEEL.NS": {
@@ -1557,53 +1557,53 @@
         "trend": "neutral"
       },
       "@NAS.OL": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "NOK",
         "exchange": "Oslo",
-        "price": 13.45,
-        "ma50": 12.2619,
-        "ma200": 13.6489,
-        "return20": 1.204,
+        "price": 13.415,
+        "ma50": 12.3093,
+        "ma200": 13.61328,
+        "return20": -1.36,
         "trend": "down"
       },
       "@JUN3.DE": {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 20.48,
-        "ma50": 21.7256,
-        "ma200": 24.7472,
-        "return20": -11.724,
+        "price": 20.5,
+        "ma50": 21.592,
+        "ma200": 24.6293,
+        "return20": -10.088,
         "trend": "down"
       },
       "@SOL-USD": {
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "currency": "USD",
         "exchange": "CCC",
-        "price": 59.24806,
-        "ma50": 82.45585,
-        "ma200": 86.65519,
-        "return20": -21.113,
+        "price": 59.65034,
+        "ma50": 81.55033,
+        "ma200": 86.53191,
+        "return20": -18.978,
         "trend": "down"
       },
       "@ADA-USD": {
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "currency": "USD",
         "exchange": "CCC",
-        "price": 0.12932,
-        "ma50": 0.17012,
-        "ma200": 0.1912,
-        "return20": -16.675,
+        "price": 0.12756,
+        "ma50": 0.16831,
+        "ma200": 0.19063,
+        "return20": -15.769,
         "trend": "down"
       },
       "@ETC-USD": {
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "currency": "USD",
         "exchange": "CCC",
-        "price": 4.74039,
-        "ma50": 6.41867,
-        "ma200": 7.24445,
-        "return20": -21.135,
+        "price": 4.65878,
+        "ma50": 6.35635,
+        "ma200": 7.22387,
+        "return20": -21.43,
         "trend": "down"
       }
     }

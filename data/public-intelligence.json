@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T10:21:03Z",
+  "generatedAt": "2026-12-11T05:48:02Z",
   "scope": "Public macro calendar pilot and snapshot heartbeat; no private data, no consensus or release-result inference",
   "coverage": "partial",
   "sources": {
     "fed": {
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "status": "ok",
-      "checkedAt": "2026-12-10T10:21:03Z",
+      "checkedAt": "2026-12-11T05:48:02Z",
       "count": 10
     },
     "ecb": {
       "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
       "status": "ok",
-      "checkedAt": "2026-12-10T10:21:03Z",
+      "checkedAt": "2026-12-11T05:48:02Z",
       "count": 9
     },
     "bls-2026-12": {
       "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
       "status": "ok",
-      "checkedAt": "2026-12-10T10:21:03Z",
+      "checkedAt": "2026-12-11T05:48:02Z",
       "count": 2
     },
     "bls-2027-01": {
       "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
       "status": "ok",
-      "checkedAt": "2026-12-10T10:21:03Z",
+      "checkedAt": "2026-12-11T05:48:02Z",
       "count": 4
     }
   },
@@ -40,7 +40,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "bls-cpi-2026-12-10",
@@ -52,7 +52,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2026-12",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "bls-ppi-2026-12-15",
@@ -64,7 +64,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2026-12",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "ecb-2026-12-17",
@@ -76,7 +76,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "bls-jolts-2027-01-05",
@@ -88,7 +88,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "bls-jobs-2027-01-08",
@@ -100,7 +100,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "bls-cpi-2027-01-13",
@@ -112,7 +112,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "bls-ppi-2027-01-14",
@@ -124,7 +124,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "fed-2027-01-26",
@@ -136,7 +136,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "fed-2027-01-27",
@@ -148,7 +148,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "ecb-2027-02-04",
@@ -160,7 +160,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "fed-2027-03-17",
@@ -172,7 +172,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "ecb-2027-03-18",
@@ -184,7 +184,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "fed-2027-04-28",
@@ -196,7 +196,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "ecb-2027-04-29",
@@ -208,7 +208,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "fed-2027-06-09",
@@ -220,7 +220,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "ecb-2027-06-10",
@@ -232,7 +232,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "ecb-2027-07-22",
@@ -244,7 +244,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "fed-2027-07-28",
@@ -256,7 +256,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "ecb-2027-09-09",
@@ -268,7 +268,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "fed-2027-09-15",
@@ -280,7 +280,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "fed-2027-10-27",
@@ -292,7 +292,7 @@
       "kind": "strategy",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "ecb-2027-10-28",
@@ -304,7 +304,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "fed-2027-11-17",
@@ -316,7 +316,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     },
     {
       "id": "ecb-2027-12-16",
@@ -328,12 +328,12 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-10T10:21:03Z"
+      "checkedAt": "2026-12-11T05:48:02Z"
     }
   ],
   "health": {
     "market": {
-      "generatedAt": "2026-12-10T09:56:31+00:00",
+      "generatedAt": "2026-12-10T11:17:29+00:00",
       "status": "recent",
       "items": 121,
       "flagged": 0,
@@ -341,7 +341,7 @@
       "scope": "snapshot age, not live quote certification"
     },
     "intraday": {
-      "generatedAt": "2026-12-09T22:19:12+00:00",
+      "generatedAt": "2026-12-11T03:54:45+00:00",
       "status": "recent",
       "items": 12,
       "flagged": 0,
@@ -357,7 +357,7 @@
       "scope": "snapshot age, not live quote certification"
     },
     "issuer-calendar": {
-      "generatedAt": "2026-12-10T02:59:01Z",
+      "generatedAt": "2026-12-10T22:38:51Z",
       "status": "recent",
       "items": 14,
       "flagged": 9,
@@ -365,7 +365,7 @@
       "scope": "snapshot age, not live quote certification"
     },
     "research": {
-      "generatedAt": "2026-12-09T21:27:17+00:00",
+      "generatedAt": "2026-12-10T23:15:50+00:00",
       "status": "recent",
       "items": 14,
       "flagged": 10,
@@ -373,15 +373,15 @@
       "scope": "snapshot age, not live quote certification"
     },
     "fundamentals": {
-      "generatedAt": "2026-12-07T20:58:33+00:00",
+      "generatedAt": "2026-12-11T00:34:34+00:00",
       "status": "recent",
       "items": 4,
-      "flagged": 0,
+      "flagged": 1,
       "failedSymbols": null,
       "scope": "snapshot age, not live quote certification"
     },
     "sec-fundamentals": {
-      "generatedAt": "2026-12-09T23:29:25Z",
+      "generatedAt": "2026-12-11T01:36:30Z",
       "status": "recent",
       "items": 8,
       "flagged": 0,
@@ -399,12 +399,12 @@
   },
   "marketScan": {
     "scope": "public price-only prefilter, no private holdings, no fundamental approval",
-    "sourceGeneratedAt": "2026-12-10T09:56:31+00:00",
+    "sourceGeneratedAt": "2026-12-10T11:17:29+00:00",
     "valid": 120,
     "staleOrInvalid": 1,
-    "up": 45,
+    "up": 46,
     "down": 57,
-    "neutral": 18,
+    "neutral": 17,
     "items": {
       "CH0012221716": {
         "date": "2026-12-09",
@@ -727,13 +727,13 @@
         "trend": "up"
       },
       "INE018A01030": {
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "currency": "INR",
         "exchange": "NSE",
-        "price": 4137.5,
-        "ma50": 3924.77801,
-        "ma200": 3952.977,
-        "return20": -1.135,
+        "price": 4113.0,
+        "ma50": 3929.51401,
+        "ma200": 3952.5345,
+        "return20": -2.35,
         "trend": "neutral"
       },
       "DE0008232125": {
@@ -1267,23 +1267,23 @@
         "trend": "up"
       },
       "IE00B4L5Y983": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 127.59,
-        "ma50": 129.3851,
-        "ma200": 123.49338,
-        "return20": -0.824,
+        "price": 128.325,
+        "ma50": 129.3689,
+        "ma200": 123.56483,
+        "return20": -2.008,
         "trend": "up"
       },
       "DE0005933931": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 212.3,
-        "ma50": 211.143,
-        "ma200": 206.44035,
-        "return20": -2.211,
+        "price": 214.10001,
+        "ma50": 211.272,
+        "ma200": 206.4651,
+        "return20": -2.527,
         "trend": "up"
       },
       "@AMD": {
@@ -1387,23 +1387,23 @@
         "trend": "neutral"
       },
       "@SPY5.DE": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "XETRA",
-        "price": 663.88,
-        "ma50": 678.8456,
-        "ma200": 645.2138,
-        "return20": -1.211,
+        "price": 667.56,
+        "ma50": 678.6336,
+        "ma200": 645.6246,
+        "return20": -2.606,
         "trend": "up"
       },
       "@ANX.PA": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "currency": "EUR",
         "exchange": "Paris",
-        "price": 4.6565,
-        "ma50": 200.61082,
-        "ma200": 259.65345,
-        "return20": -98.365,
+        "price": 4.715,
+        "ma50": 194.52812,
+        "ma200": 258.46953,
+        "return20": -98.395,
         "trend": "down"
       },
       "@UBSG.SW": {
@@ -1447,14 +1447,14 @@
         "trend": "neutral"
       },
       "@VWRL.L": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "currency": "GBP",
         "exchange": "LSE",
-        "price": 134.10001,
-        "ma50": 136.8768,
-        "ma200": 134.47965,
-        "return20": -1.106,
-        "trend": "neutral"
+        "price": 134.67999,
+        "ma50": 136.7646,
+        "ma200": 134.51655,
+        "return20": -2.356,
+        "trend": "up"
       },
       "@DANSKE.CO": {
         "date": "2026-12-09",
@@ -1537,23 +1537,23 @@
         "trend": "down"
       },
       "@TATASTEEL.NS": {
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "currency": "INR",
         "exchange": "NSE",
-        "price": 163.75,
-        "ma50": 174.3574,
-        "ma200": 191.31265,
-        "return20": -11.415,
+        "price": 162.16,
+        "ma50": 173.8412,
+        "ma200": 191.0944,
+        "return20": -14.328,
         "trend": "down"
       },
       "@SBIN.NS": {
-        "date": "2026-12-09",
+        "date": "2026-12-10",
         "currency": "INR",
         "exchange": "NSE",
-        "price": 1132.5,
-        "ma50": 1030.194,
-        "ma200": 1042.82825,
-        "return20": 8.685,
+        "price": 1130.5,
+        "ma50": 1033.144,
+        "ma200": 1042.44025,
+        "return20": 6.53,
         "trend": "neutral"
       },
       "@NAS.OL": {

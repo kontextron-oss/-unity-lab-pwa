@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T02:38:48+00:00",
+  "generatedAt": "2026-12-16T17:34:30+00:00",
   "source": "Amtliche EU-Veröffentlichungen · TED Search API v3",
   "sourceUrl": "https://docs.ted.europa.eu/api/latest/search.html",
   "sourceFailures": 0,
@@ -13,11 +13,11 @@
       "cpv": "31170000",
       "context": "Europäische Netztechnik und Transformatoren",
       "status": "available",
-      "checkedAt": "2026-12-16T02:38:48+00:00",
+      "checkedAt": "2026-12-16T17:34:30+00:00",
       "querySince": "20261101",
       "noticeType": "award-notice",
       "sampleSize": 38,
-      "newSincePreviousScan": 8,
+      "newSincePreviousScan": 0,
       "totalMatchingNotices": 70,
       "isComplete": false,
       "events": [
@@ -40,7 +40,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/874811-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "873602-2026",
@@ -61,7 +61,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/873602-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "873253-2026",
@@ -82,7 +82,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/873253-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "872644-2026",
@@ -103,7 +103,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/872644-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "872405-2026",
@@ -124,7 +124,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/872405-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "872367-2026",
@@ -145,7 +145,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/872367-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "871252-2026",
@@ -166,7 +166,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/871252-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "871084-2026",
@@ -187,7 +187,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/871084-2026",
           "interpretation": "TED: Ergebnisbekanntmachung; Vergabe/Zuschlag nicht bestätigt.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "867660-2026",
@@ -554,11 +554,11 @@
       "cpv": "31320000",
       "context": "Europäische Kabel- und Netzbeschaffung",
       "status": "available",
-      "checkedAt": "2026-12-16T02:38:48+00:00",
+      "checkedAt": "2026-12-16T17:34:30+00:00",
       "querySince": "20261101",
       "noticeType": "award-notice",
       "sampleSize": 24,
-      "newSincePreviousScan": 4,
+      "newSincePreviousScan": 1,
       "totalMatchingNotices": 92,
       "isComplete": false,
       "events": [
@@ -581,7 +581,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/872697-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "863720-2026",
@@ -771,6 +771,27 @@
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-11-30T19:43:24+00:00",
           "newSincePreviousScan": false
+        },
+        {
+          "id": "824348-2026",
+          "publishedAt": "2026-11-26",
+          "title": "Schweiz – Stromverteilerkabel – Niederspannungs- und Mittelspannungskabel nach DIN VDE Norm",
+          "titleLanguage": "deu",
+          "buyer": "Elektrizitätswerke des Kantons Zürich",
+          "buyerCountry": "CHE",
+          "winner": "DE_Studer Cables AG",
+          "winnerIdentityVerified": false,
+          "noticeType": "award-notice",
+          "winnerSelectedForAtLeastOneLot": true,
+          "lotResultCode": "selec-w",
+          "cpv": "31320000",
+          "publishedValue": 55495.8,
+          "currency": "CHF",
+          "source": "EU TED · amtliche Bekanntmachung",
+          "url": "https://ted.europa.eu/en/notice/-/detail/824348-2026",
+          "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
+          "firstSeenAt": "2026-12-16T17:34:30+00:00",
+          "newSincePreviousScan": true
         },
         {
           "id": "823804-2026",
@@ -1022,28 +1043,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/820883-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
-        },
-        {
-          "id": "820723-2026",
-          "publishedAt": "2026-11-26",
-          "title": "Schweiz – Stromverteilerkabel – Niederspannungs- und Mittelspannungskabel nach DIN VDE Norm",
-          "titleLanguage": "deu",
-          "buyer": "Elektrizitätswerke des Kantons Zürich",
-          "buyerCountry": "CHE",
-          "winner": "",
-          "winnerIdentityVerified": false,
-          "noticeType": "award-notice",
-          "winnerSelectedForAtLeastOneLot": true,
-          "lotResultCode": "selec-w",
-          "cpv": "31320000",
-          "publishedValue": 237127.22,
-          "currency": "CHF",
-          "source": "EU TED · amtliche Bekanntmachung",
-          "url": "https://ted.europa.eu/en/notice/-/detail/820723-2026",
-          "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
-          "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "820524-2026",
@@ -1064,7 +1064,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/820524-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-16T02:38:48+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         }
       ],
       "warning": "Begrenzter Stichprobenausschnitt jüngster Vergaben. Keine vollständige Branchenstatistik, keine Investmentzuflüsse, keine gesicherte Zuordnung zu börsennotierten Unternehmen."
@@ -1074,7 +1074,7 @@
       "cpv": "42510000",
       "context": "Gebäude- und technische Kühl-/Wärmetechnik; nicht automatisch Rechenzentren",
       "status": "available",
-      "checkedAt": "2026-12-16T02:38:48+00:00",
+      "checkedAt": "2026-12-16T17:34:30+00:00",
       "querySince": "20261101",
       "noticeType": "award-notice",
       "sampleSize": 5,

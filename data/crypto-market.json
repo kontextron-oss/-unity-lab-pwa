@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T05:19:32Z",
+  "generatedAt": "2026-12-18T12:42:06Z",
   "refresh": "GitHub Actions · alle 2 Stunden",
   "source": "Kraken · USD-Spotmarkt",
   "assets": {
     "ADA": {
       "ticker": "ADA",
       "currency": "USD",
-      "price": 0.1271,
-      "volume24": 28347646.67141539,
+      "price": 0.126412,
+      "volume24": 20277857.78694871,
       "marketCap": 0,
       "date": "2026-12-18",
-      "fetchedAt": "2026-12-18T05:19:32Z",
+      "fetchedAt": "2026-12-18T12:42:06Z",
       "source": "Kraken · USD-Spotmarkt",
       "venue": "Kraken Spot",
       "points": [
@@ -3617,19 +3617,19 @@
         },
         {
           "date": "2026-12-18",
-          "close": 0.1271,
-          "volume": 4911490.25412713
+          "close": 0.126412,
+          "volume": 8324888.31145671
         }
       ]
     },
     "SOL": {
       "ticker": "SOL",
       "currency": "USD",
-      "price": 55.43,
-      "volume24": 340738.06800176,
+      "price": 55.29,
+      "volume24": 314243.76666567,
       "marketCap": 0,
       "date": "2026-12-18",
-      "fetchedAt": "2026-12-18T05:19:32Z",
+      "fetchedAt": "2026-12-18T12:42:06Z",
       "source": "Kraken · USD-Spotmarkt",
       "venue": "Kraken Spot",
       "points": [
@@ -7235,19 +7235,19 @@
         },
         {
           "date": "2026-12-18",
-          "close": 55.45,
-          "volume": 58092.65666731
+          "close": 55.29,
+          "volume": 111972.97744961
         }
       ]
     },
     "ETC": {
       "ticker": "ETC",
       "currency": "USD",
-      "price": 4.699,
-      "volume24": 14553.34267588,
+      "price": 4.677,
+      "volume24": 15065.87710818,
       "marketCap": 0,
       "date": "2026-12-18",
-      "fetchedAt": "2026-12-18T05:19:32Z",
+      "fetchedAt": "2026-12-18T12:42:06Z",
       "source": "Kraken · USD-Spotmarkt",
       "venue": "Kraken Spot",
       "points": [
@@ -10853,8 +10853,8 @@
         },
         {
           "date": "2026-12-18",
-          "close": 4.699,
-          "volume": 6326.77008712
+          "close": 4.677,
+          "volume": 8867.71019611
         }
       ]
     }

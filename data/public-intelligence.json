@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T19:58:12Z",
+  "generatedAt": "2026-12-22T21:24:50Z",
   "scope": "Public macro calendar pilot and snapshot heartbeat; no private data, no consensus or release-result inference",
   "coverage": "partial",
   "sources": {
     "fed": {
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "status": "ok",
-      "checkedAt": "2026-12-22T19:58:12Z",
+      "checkedAt": "2026-12-22T21:24:50Z",
       "count": 9
     },
     "ecb": {
       "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
       "status": "ok",
-      "checkedAt": "2026-12-22T19:58:12Z",
+      "checkedAt": "2026-12-22T21:24:50Z",
       "count": 7
     },
     "bls-2026-12": {
       "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
       "status": "unavailable",
-      "checkedAt": "2026-12-22T19:58:12Z",
+      "checkedAt": "2026-12-22T21:24:50Z",
       "lastSuccessAt": "2026-12-17T22:55:35Z",
       "error": "no relevant dates parsed"
     },
     "bls-2027-01": {
       "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
       "status": "ok",
-      "checkedAt": "2026-12-22T19:58:12Z",
+      "checkedAt": "2026-12-22T21:24:50Z",
       "count": 4
     }
   },
@@ -41,7 +41,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "bls-jobs-2027-01-08",
@@ -53,7 +53,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "bls-cpi-2027-01-13",
@@ -65,7 +65,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "bls-ppi-2027-01-14",
@@ -77,7 +77,7 @@
       "kind": "release",
       "tentative": false,
       "sourceKey": "bls-2027-01",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "fed-2027-01-26",
@@ -89,7 +89,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "fed-2027-01-27",
@@ -101,7 +101,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "ecb-2027-02-04",
@@ -113,7 +113,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "fed-2027-03-17",
@@ -125,7 +125,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "ecb-2027-03-18",
@@ -137,7 +137,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "fed-2027-04-28",
@@ -149,7 +149,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "ecb-2027-04-29",
@@ -161,7 +161,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "fed-2027-06-09",
@@ -173,7 +173,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "ecb-2027-06-10",
@@ -185,7 +185,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "ecb-2027-07-22",
@@ -197,7 +197,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "fed-2027-07-28",
@@ -209,7 +209,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "ecb-2027-09-09",
@@ -221,7 +221,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "fed-2027-09-15",
@@ -233,7 +233,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "fed-2027-10-27",
@@ -245,7 +245,7 @@
       "kind": "strategy",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "fed-2027-11-17",
@@ -257,7 +257,7 @@
       "kind": "rate",
       "tentative": true,
       "sourceKey": "fed",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     },
     {
       "id": "ecb-2027-12-16",
@@ -269,7 +269,7 @@
       "kind": "rate",
       "tentative": false,
       "sourceKey": "ecb",
-      "checkedAt": "2026-12-22T19:58:12Z"
+      "checkedAt": "2026-12-22T21:24:50Z"
     }
   ],
   "health": {
@@ -282,7 +282,7 @@
       "scope": "snapshot age, not live quote certification"
     },
     "intraday": {
-      "generatedAt": "2026-12-22T14:55:12+00:00",
+      "generatedAt": "2026-12-22T20:47:15+00:00",
       "status": "recent",
       "items": 12,
       "flagged": 0,
@@ -290,7 +290,7 @@
       "scope": "snapshot age, not live quote certification"
     },
     "fx": {
-      "generatedAt": "2026-12-21T22:44:38+00:00",
+      "generatedAt": "2026-12-22T21:02:49+00:00",
       "status": "recent",
       "items": 0,
       "flagged": 0,
@@ -1553,6 +1553,11 @@
     {
       "date": "2026-12-21",
       "eurPerUsd": 0.933968431867,
+      "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+    },
+    {
+      "date": "2026-12-22",
+      "eurPerUsd": 0.935453695042,
       "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
     }
   ]

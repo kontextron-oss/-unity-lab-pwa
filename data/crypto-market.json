@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T01:01:30Z",
+  "generatedAt": "2026-12-31T09:24:09Z",
   "refresh": "GitHub Actions · alle 2 Stunden",
   "source": "Kraken · USD-Spotmarkt",
   "assets": {
     "ADA": {
       "ticker": "ADA",
       "currency": "USD",
-      "price": 0.13103,
-      "volume24": 21421313.66451681,
+      "price": 0.129254,
+      "volume24": 24890780.84839688,
       "marketCap": 0,
       "date": "2026-12-31",
-      "fetchedAt": "2026-12-31T01:01:30Z",
+      "fetchedAt": "2026-12-31T09:24:09Z",
       "source": "Kraken · USD-Spotmarkt",
       "venue": "Kraken Spot",
       "points": [
@@ -3617,19 +3617,19 @@
         },
         {
           "date": "2026-12-31",
-          "close": 0.130799,
-          "volume": 5160745.67243006
+          "close": 0.129254,
+          "volume": 12912732.75321524
         }
       ]
     },
     "SOL": {
       "ticker": "SOL",
       "currency": "USD",
-      "price": 61.86,
-      "volume24": 391446.97865844,
+      "price": 60.54,
+      "volume24": 384062.89010946,
       "marketCap": 0,
       "date": "2026-12-31",
-      "fetchedAt": "2026-12-31T01:01:30Z",
+      "fetchedAt": "2026-12-31T09:24:09Z",
       "source": "Kraken · USD-Spotmarkt",
       "venue": "Kraken Spot",
       "points": [
@@ -7235,19 +7235,19 @@
         },
         {
           "date": "2026-12-31",
-          "close": 61.82,
-          "volume": 51201.04353362
+          "close": 60.54,
+          "volume": 153689.6629796
         }
       ]
     },
     "ETC": {
       "ticker": "ETC",
       "currency": "USD",
-      "price": 4.869,
-      "volume24": 18708.78280597,
+      "price": 4.848,
+      "volume24": 31354.31301707,
       "marketCap": 0,
       "date": "2026-12-31",
-      "fetchedAt": "2026-12-31T01:01:30Z",
+      "fetchedAt": "2026-12-31T09:24:09Z",
       "source": "Kraken · USD-Spotmarkt",
       "venue": "Kraken Spot",
       "points": [
@@ -10853,8 +10853,8 @@
         },
         {
           "date": "2026-12-31",
-          "close": 4.869,
-          "volume": 1594.72868136
+          "close": 4.848,
+          "volume": 16521.50383089
         }
       ]
     }

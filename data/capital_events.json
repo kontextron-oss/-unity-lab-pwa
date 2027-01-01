@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T14:53:13+00:00",
+  "generatedAt": "2027-01-01T15:22:43+00:00",
   "source": "Amtliche EU-Veröffentlichungen · TED Search API v3",
   "sourceUrl": "https://docs.ted.europa.eu/api/latest/search.html",
   "sourceFailures": 0,
@@ -13,12 +13,12 @@
       "cpv": "31170000",
       "context": "Europäische Netztechnik und Transformatoren",
       "status": "available",
-      "checkedAt": "2026-12-31T14:53:13+00:00",
-      "querySince": "20261116",
+      "checkedAt": "2027-01-01T15:22:43+00:00",
+      "querySince": "20261117",
       "noticeType": "award-notice",
       "sampleSize": 38,
-      "newSincePreviousScan": 2,
-      "totalMatchingNotices": 76,
+      "newSincePreviousScan": 0,
+      "totalMatchingNotices": 72,
       "isComplete": false,
       "events": [
         {
@@ -40,7 +40,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/913102-2026",
           "interpretation": "TED: Ergebnisbekanntmachung; Vergabe/Zuschlag nicht bestätigt.",
           "firstSeenAt": "2026-12-31T14:53:13+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "912942-2026",
@@ -61,7 +61,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/912942-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-31T14:53:13+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "909629-2026",
@@ -554,12 +554,12 @@
       "cpv": "31320000",
       "context": "Europäische Kabel- und Netzbeschaffung",
       "status": "available",
-      "checkedAt": "2026-12-31T14:53:13+00:00",
-      "querySince": "20261116",
+      "checkedAt": "2027-01-01T15:22:43+00:00",
+      "querySince": "20261117",
       "noticeType": "award-notice",
       "sampleSize": 5,
       "newSincePreviousScan": 0,
-      "totalMatchingNotices": 127,
+      "totalMatchingNotices": 125,
       "isComplete": false,
       "events": [
         {
@@ -675,12 +675,12 @@
       "cpv": "42510000",
       "context": "Gebäude- und technische Kühl-/Wärmetechnik; nicht automatisch Rechenzentren",
       "status": "available",
-      "checkedAt": "2026-12-31T14:53:13+00:00",
-      "querySince": "20261116",
+      "checkedAt": "2027-01-01T15:22:43+00:00",
+      "querySince": "20261117",
       "noticeType": "award-notice",
       "sampleSize": 6,
-      "newSincePreviousScan": 1,
-      "totalMatchingNotices": 172,
+      "newSincePreviousScan": 0,
+      "totalMatchingNotices": 163,
       "isComplete": false,
       "events": [
         {
@@ -702,7 +702,7 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/911600-2026",
           "interpretation": "TED: Gewinner mindestens eines Loses ausgewählt; keine bestätigte Wirkung auf UNITY-Unternehmen.",
           "firstSeenAt": "2026-12-31T14:53:13+00:00",
-          "newSincePreviousScan": true
+          "newSincePreviousScan": false
         },
         {
           "id": "898942-2026",
